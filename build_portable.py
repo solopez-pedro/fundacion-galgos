@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Compiles the modular fundacion-galgos-v2 project (Phases 1-14 · OMEGA v3.3)
+Compiles the modular fundacion-galgos-v2 project (Phases 1-15.2 · OMEGA v3.6)
 into a single, zero-dependency portable HTML file at dist/index.html,
 running automated QA checks (ESM stripping, collision detection, i18n audit,
 script-tag sanitization, and optional Node.js syntax verification).
@@ -29,6 +29,7 @@ JS_ORDER = [
     "data/loyalty.js",
     "assets/svgs.js",
     "core/store.js",
+    "core/formBridge.js",
     "core/i18n.js",
     "core/ui.js",
     "core/pitchMode.js",
@@ -150,7 +151,7 @@ def build():
     out.write_text(html, encoding="utf-8")
 
     print("=" * 56)
-    print(f"OMEGA v3.3 Build Complete -> {out} ({out.stat().st_size:,} bytes)")
+    print(f"OMEGA v3.6 Build Complete -> {out} ({out.stat().st_size:,} bytes)")
     print(f"  [QA] Modules bundled : {len(JS_ORDER)} JS + {len(CSS_ORDER)} CSS")
     print(f"  [QA] JS syntax check : {syntax_msg}")
     print(f"  [QA] Symbol clashes  : {len(collisions)}")

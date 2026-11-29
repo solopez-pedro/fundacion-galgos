@@ -2,6 +2,7 @@ import { FOUNDATION } from './data/foundation.js';
 import { COMMERCE } from './data/commerce.js';
 import { SVGS } from './assets/svgs.js';
 import { store } from './core/store.js';
+import { submitToFormBridge } from './core/formBridge.js';
 import { applyStaticI18n, getLang, pick } from './core/i18n.js';
 import { initGlobalUI, openOverlay, closeOverlay, showToast } from './core/ui.js';
 import { initPitchMode, renderPitchSheet, loadFullExecutiveDemo } from './core/pitchMode.js';
@@ -136,33 +137,41 @@ function initShellInteractions() {
     btn.addEventListener('click', () => closeOverlay(btn.dataset.closeModal));
   });
 
-  document.getElementById('dangerAlertForm')?.addEventListener('submit', (e) => {
+  document.getElementById('dangerAlertForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const loc = document.getElementById('alertLocation').value.trim();
     const details = document.getElementById('alertDetails').value.trim();
     const ruc = document.getElementById('alertRuc').value.trim();
-    store.update(st => {
-      st.submissions.alerts.unshift({
-        id: 'ALT-' + Date.now().toString().slice(-4),
-        loc, details, ruc,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-    });
+    const entry = {
+      id: 'ALT-' + Date.now().toString().slice(-4),
+      loc, details, ruc,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    store.update(st => { st.submissions.alerts.unshift(entry); });
     e.target.reset();
     closeOverlay('dangerAlertModal');
-    showToast(getLang() === 'es' ? `Alerta confidencial registrada en ${loc}.` : `Confidential alert logged for ${loc}.`);
+    const res = await submitToFormBridge('danger_alert_ley21020', entry);
+    showToast(
+      getLang() === 'es'
+        ? `Alerta confidencial registrada en ${loc}${res.delivered ? ' (enviada al servidor ✓)' : ''}.`
+        : `Confidential alert logged for ${loc}${res.delivered ? ' (synced ✓)' : ''}.`
+    );
   });
 
-  document.getElementById('fosterForm')?.addEventListener('submit', (e) => {
+  document.getElementById('fosterForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('fosterName').value.trim();
     const track = document.getElementById('fosterTrack').value;
-    store.update(st => {
-      st.submissions.fosters.unshift({ name, track, date: new Date().toISOString().slice(0, 10) });
-    });
+    const entry = { name, track, date: new Date().toISOString().slice(0, 10) };
+    store.update(st => { st.submissions.fosters.unshift(entry); });
     e.target.reset();
     closeOverlay('fosterModal');
-    showToast(getLang() === 'es' ? `¡Postulación guardada para ${name}!` : `Application saved for ${name}!`);
+    const res = await submitToFormBridge('foster_application', entry);
+    showToast(
+      getLang() === 'es'
+        ? `¡Postulación guardada para ${name}${res.delivered ? ' (enviada ✓)' : ''}!`
+        : `Application saved for ${name}${res.delivered ? ' (synced ✓)' : ''}!`
+    );
   });
 
   document.getElementById('resetDemoBtn')?.addEventListener('click', () => {

@@ -14,6 +14,13 @@
 
 
 
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fundación Galgos Chile — Monthly Shield & Loyalty Hub" />
+  <meta property="og:description" content="Bilingual fundraising & loyalty platform raising donor retention from 35% to 65% with Pitch Mode 2.0 and Merch Lab." />
+  <meta property="og:url" content="https://solopez-pedro.github.io/fundacion-galgos/" />
+  <meta property="og:image" content="https://solopez-pedro.github.io/fundacion-galgos/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
 /* --- styles/tokens.css --- */
 /* ==========================================================================
@@ -4935,6 +4942,74 @@ class ReactiveStore {
   }
 }
 const store = new ReactiveStore();
+
+/* --- core/formBridge.js --- */
+/* ==========================================================================
+   FORM BRIDGE (Phase 15.2 · OMEGA v3.6)
+   Connects public forms (Ley 21.020 Alert, Foster, Adoption, CSR) to a real
+   endpoint (Formspree or Google Apps Script Web App) with automatic offline
+   fallback to localStorage so demos never fail without Wi-Fi.
+   ========================================================================== */
+const FORM_BRIDGE_CONFIG = {
+  // Paste your Formspree URL (e.g. 'https://formspree.io/f/xxxxxxx')
+  // OR your Google Apps Script Web App URL ('https://script.google.com/macros/s/.../exec')
+  endpointUrl: '',
+  timeoutMs: 6500
+};
+
+const QUEUE_KEY = 'fgc_omega_offline_form_queue';
+
+function enqueueOffline(entry) {
+  try {
+    const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+    q.unshift({ ...entry, queuedAt: new Date().toISOString() });
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(0, 50)));
+  } catch {}
+}
+async function submitToFormBridge(formType, payload) {
+  const url = (FORM_BRIDGE_CONFIG.endpointUrl || '').trim();
+  const body = {
+    formType,
+    source: 'fundacion-galgos-omega-v3.6',
+    submittedAt: new Date().toISOString(),
+    ...payload
+  };
+
+  if (!url) {
+    return { delivered: false, mode: 'local-demo' };
+  }
+
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    enqueueOffline(body);
+    return { delivered: false, mode: 'offline-queued' };
+  }
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), FORM_BRIDGE_CONFIG.timeoutMs) : null;
+
+  try {
+    const isAppsScript = url.includes('script.google.com');
+    const res = await fetch(url, {
+      method: 'POST',
+      mode: isAppsScript ? 'no-cors' : 'cors',
+      headers: isAppsScript
+        ? { 'Content-Type': 'text/plain;charset=utf-8' }
+        : { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller ? controller.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
+    if (isAppsScript || res.ok) {
+      return { delivered: true, mode: isAppsScript ? 'apps-script' : 'formspree' };
+    }
+    enqueueOffline(body);
+    return { delivered: false, mode: 'http-fallback', status: res.status };
+  } catch {
+    if (timer) clearTimeout(timer);
+    enqueueOffline(body);
+    return { delivered: false, mode: 'network-fallback' };
+  }
+}
 
 /* --- core/i18n.js --- */
 const DICT = {
@@ -9968,33 +10043,41 @@ function initShellInteractions() {
     btn.addEventListener('click', () => closeOverlay(btn.dataset.closeModal));
   });
 
-  document.getElementById('dangerAlertForm')?.addEventListener('submit', (e) => {
+  document.getElementById('dangerAlertForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const loc = document.getElementById('alertLocation').value.trim();
     const details = document.getElementById('alertDetails').value.trim();
     const ruc = document.getElementById('alertRuc').value.trim();
-    store.update(st => {
-      st.submissions.alerts.unshift({
-        id: 'ALT-' + Date.now().toString().slice(-4),
-        loc, details, ruc,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-    });
+    const entry = {
+      id: 'ALT-' + Date.now().toString().slice(-4),
+      loc, details, ruc,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    store.update(st => { st.submissions.alerts.unshift(entry); });
     e.target.reset();
     closeOverlay('dangerAlertModal');
-    showToast(getLang() === 'es' ? `Alerta confidencial registrada en ${loc}.` : `Confidential alert logged for ${loc}.`);
+    const res = await submitToFormBridge('danger_alert_ley21020', entry);
+    showToast(
+      getLang() === 'es'
+        ? `Alerta confidencial registrada en ${loc}${res.delivered ? ' (enviada al servidor ✓)' : ''}.`
+        : `Confidential alert logged for ${loc}${res.delivered ? ' (synced ✓)' : ''}.`
+    );
   });
 
-  document.getElementById('fosterForm')?.addEventListener('submit', (e) => {
+  document.getElementById('fosterForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('fosterName').value.trim();
     const track = document.getElementById('fosterTrack').value;
-    store.update(st => {
-      st.submissions.fosters.unshift({ name, track, date: new Date().toISOString().slice(0, 10) });
-    });
+    const entry = { name, track, date: new Date().toISOString().slice(0, 10) };
+    store.update(st => { st.submissions.fosters.unshift(entry); });
     e.target.reset();
     closeOverlay('fosterModal');
-    showToast(getLang() === 'es' ? `¡Postulación guardada para ${name}!` : `Application saved for ${name}!`);
+    const res = await submitToFormBridge('foster_application', entry);
+    showToast(
+      getLang() === 'es'
+        ? `¡Postulación guardada para ${name}${res.delivered ? ' (enviada ✓)' : ''}!`
+        : `Application saved for ${name}${res.delivered ? ' (synced ✓)' : ''}!`
+    );
   });
 
   document.getElementById('resetDemoBtn')?.addEventListener('click', () => {
