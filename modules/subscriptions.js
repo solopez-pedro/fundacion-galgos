@@ -1,0 +1,374 @@
+import { COMMERCE } from '../data/commerce.js';
+import { LOYALTY, grantPoints } from '../data/loyalty.js';
+import { FOUNDATION } from '../data/foundation.js';
+import { store } from '../core/store.js';
+import { getLang, pick } from '../core/i18n.js';
+import { formatCLP, showToast } from '../core/ui.js';
+
+function getPlan(id) {
+  return COMMERCE.plans.find(p => p.id === id) || COMMERCE.plans[1];
+}
+
+function getSelectedAmount(plan, mode) {
+  return mode === 'monthly' ? plan.monthlyCLP : plan.onetimeCLP;
+}
+
+function updateWalletCardPreviewOnly() {
+  const s = store.get();
+  const lang = getLang();
+  const plan = getPlan(s.selectedPlanId);
+  const isMonthly = s.billingMode === 'monthly';
+  const currentAmt = getSelectedAmount(plan, s.billingMode);
+
+  const card = document.getElementById('walletCard');
+  if (card) card.classList.toggle('onetime-style', !isMonthly);
+
+  const perkLabel = !isMonthly
+    ? (lang === 'es' ? 'Comprobante Único' : 'One-Time Receipt')
+    : (plan.hasStoreDiscount
+        ? (s.memberDiscountActive && s.activeMemberTier === plan.id
+            ? (lang === 'es' ? '15% OFF ACTIVO ✓' : '15% OFF ACTIVE ✓')
+            : (lang === 'es' ? '15% OFF en Tienda' : '15% Boutique OFF'))
+        : (lang === 'es' ? 'Socio Preventivo' : 'Standard Member'));
+
+  const tierEl = document.getElementById('wcTier');
+  const nameEl = document.getElementById('wcName');
+  const dogEl = document.getElementById('wcDog');
+  const idEl = document.getElementById('wcId');
+  const amtEl = document.getElementById('wcAmount');
+  const perkEl = document.getElementById('wcPerk');
+  const supEl = document.getElementById('wcSupportLbl');
+
+  if (tierEl) tierEl.textContent = isMonthly ? pick(plan.name) : (lang === 'es' ? 'Aporte Único' : 'One-Time Supporter');
+  if (nameEl) nameEl.textContent = s.donorName.trim() || (lang === 'es' ? 'Socio Galgos' : 'Galgo Supporter');
+  if (supEl) supEl.textContent = lang === 'es' ? 'Apoyando a:' : 'Supporting:';
+  if (dogEl) dogEl.textContent = s.selectedDogName;
+  if (idEl) {
+    idEl.textContent = isMonthly
+      ? `FGC-2026-${String(s.subscribers + (s.activeMemberTier ? 0 : 1)).padStart(4, '0')}`
+      : `GIFT-2026-${String(s.oneTimeDonationsCount + 1).padStart(3, '0')}`;
+  }
+  if (amtEl) {
+    amtEl.textContent = isMonthly
+      ? `$${currentAmt.toLocaleString('es-CL')}/${lang === 'es' ? 'mes' : 'mo'}`
+      : `$${currentAmt.toLocaleString('es-CL')} ${lang === 'es' ? 'único' : 'once'}`;
+  }
+  if (perkEl) perkEl.textContent = perkLabel;
+}
+
+export function renderSubscriptions() {
+  const s = store.get();
+  const lang = getLang();
+  const plan = getPlan(s.selectedPlanId);
+  const isMonthly = s.billingMode === 'monthly';
+
+  document.getElementById('btnModeMonthly')?.classList.toggle('active', isMonthly);
+  document.getElementById('btnModeOnetime')?.classList.toggle('active', !isMonthly);
+  document.getElementById('retentionNudge')?.classList.toggle('show', !isMonthly);
+
+  const grid = document.getElementById('plansGrid');
+  if (grid) {
+    grid.innerHTML = COMMERCE.plans.map(p => {
+      const price = getSelectedAmount(p, s.billingMode);
+      const isSelected = p.id === s.selectedPlanId;
+      const pName = pick(p.name);
+      return `
+        <article class="glass-card interactive plan-card ${p.featured ? 'featured' : ''} ${isSelected ? 'selected-tier' : ''}">
+          ${p.featured ? `<span class="plan-ribbon">${lang === 'es' ? 'Más Popular · 15% OFF' : 'Most Popular · 15% OFF'}</span>` : ''}
+          <div>
+            <span class="micro-label" style="color:${p.hasStoreDiscount ? 'var(--teal)' : 'var(--text-muted)'};">${pick(p.tagline)}</span>
+            <h3 style="font-size:1.35rem; margin-top:4px;">${pName}</h3>
+            <div class="plan-price">$${price.toLocaleString('es-CL')} <span>${isMonthly ? (lang === 'es' ? 'CLP / mes' : 'CLP / mo') : (lang === 'es' ? 'CLP único' : 'CLP once')}</span></div>
+            <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px;">${pick(p.impactShort)}</p>
+            <ul class="plan-perks">
+              ${p.perks.map(pk => {
+                const txt = pick(pk);
+                const ok = isMonthly ? pk.included : (pk.included && !pk.en.includes('15% OFF') && !pk.en.includes('Monthly'));
+                return `<li><span class="${ok ? 'perk-check' : 'perk-lock'}">${ok ? '✓' : '·'}</span><span style="opacity:${ok ? '1' : '0.6'};">${txt}</span></li>`;
+              }).join('')}
+            </ul>
+          </div>
+          <button type="button" class="btn ${p.featured ? 'btn-primary' : 'btn-glass'}" style="width:100%;" data-choose-plan="${p.id}">
+            ${isSelected ? (lang === 'es' ? 'Seleccionado — Configura Abajo ↓' : 'Selected — Configure Below ↓') : `${lang === 'es' ? 'Elegir' : 'Choose'} ${pName}`}
+          </button>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-choose-plan]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        store.update(st => { st.selectedPlanId = btn.dataset.choosePlan; });
+        document.getElementById('checkoutCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
+
+  const checkoutTitle = document.getElementById('checkoutTitle');
+  const checkoutSub = document.getElementById('checkoutSub');
+  const submitBtn = document.getElementById('checkoutSubmitBtn');
+  const planSelect = document.getElementById('donorPlanSelect');
+  const dogSelect = document.getElementById('donorDogSelect');
+  const nameInput = document.getElementById('donorNameInput');
+  const emailInput = document.getElementById('donorEmailInput');
+
+  if (planSelect) {
+    planSelect.innerHTML = COMMERCE.plans.map(p => {
+      const amt = getSelectedAmount(p, s.billingMode);
+      const unit = isMonthly ? (lang === 'es' ? 'CLP/mes' : 'CLP/mo') : (lang === 'es' ? 'CLP único' : 'CLP once');
+      return `<option value="${p.id}" ${p.id === s.selectedPlanId ? 'selected' : ''}>${pick(p.name)} ($${amt.toLocaleString('es-CL')} ${unit})</option>`;
+    }).join('');
+  }
+  if (dogSelect && !dogSelect.options.length) {
+    dogSelect.innerHTML = FOUNDATION.packDogs.map(d =>
+      `<option value="${d.name}" ${d.name === s.selectedDogName ? 'selected' : ''}>${d.name}</option>`
+    ).join('');
+  } else if (dogSelect) {
+    dogSelect.value = s.selectedDogName;
+  }
+
+  if (nameInput && document.activeElement !== nameInput && nameInput.value !== s.donorName) nameInput.value = s.donorName;
+  if (emailInput && document.activeElement !== emailInput && emailInput.value !== s.donorEmail) emailInput.value = s.donorEmail;
+
+  const currentAmt = getSelectedAmount(plan, s.billingMode);
+  if (checkoutTitle) {
+    checkoutTitle.textContent = isMonthly
+      ? (lang === 'es' ? 'Activa tu Escudo Mensual' : 'Activate Monthly Shield')
+      : (lang === 'es' ? 'Completar Aporte Único' : 'Complete One-Time Gift');
+  }
+  if (checkoutSub) {
+    checkoutSub.textContent = isMonthly
+      ? (plan.hasStoreDiscount
+          ? (lang === 'es'
+              ? 'Suma tu aporte real al simulador, genera tu Tarjeta PNG y desbloquea 15% OFF automático en la Tienda.'
+              : 'Updates your live simulator MRR, issues your Wallet Card PNG, and unlocks 15% OFF in the Boutique.')
+          : (lang === 'es'
+              ? 'Suma tu aporte al simulador y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
+              : 'Updates your live simulator MRR and issues your Wallet Card PNG. Upgrade to Guardian ($12k) anytime for 15% OFF.'))
+      : (lang === 'es'
+          ? 'Registra un aporte aislado sin sumar suscriptores recurrentes ni activar el 15% OFF mensual.'
+          : 'Logs a single transfer receipt without adding a recurring subscriber or activating the 15% monthly boutique perk.');
+  }
+  if (submitBtn) {
+    submitBtn.textContent = isMonthly
+      ? `${lang === 'es' ? 'Activar' : 'Activate'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
+      : `${lang === 'es' ? 'Enviar Aporte Único' : 'Send One-Time Gift'} (${formatCLP(currentAmt)})`;
+    submitBtn.className = `btn ${isMonthly ? 'btn-primary' : 'btn-coral'}`;
+  }
+
+  // Daily Coffee Equivalence Strip ("lo que un café diario cuesta")
+  const coffeeEl = document.getElementById('coffeeEquivGrid');
+  if (coffeeEl) {
+    const unitLbl = lang === 'es' ? 'CLP/mes' : 'CLP/mo';
+    const items = [
+      {
+        planId: 'friend',
+        cost: lang === 'es' ? '≈ 1 café / semana' : '≈ 1 coffee / week',
+        title: `$5.000 ${unitLbl}`,
+        desc: lang === 'es' ? '1 ciclo antiparasitario + registro de microchip.' : '1 antiparasitic cycle + microchip tracking.'
+      },
+      {
+        planId: 'guardian',
+        cost: lang === 'es' ? '≈ 2 cafés / semana' : '≈ 2 coffees / week',
+        title: `$12.000 ${unitLbl}`,
+        desc: lang === 'es' ? 'Alimento alto en proteína + 15% OFF Tienda.' : 'High-protein sighthound food + 15% Boutique OFF.'
+      },
+      {
+        planId: 'protector',
+        cost: lang === 'es' ? '≈ 1 salida / mes' : '≈ 1 dinner / month',
+        title: `$25.000 ${unitLbl}`,
+        desc: lang === 'es' ? 'Anestesia segura (propofol) y cirugías clínicas.' : 'Sighthound-safe anesthesia & clinical surgeries.'
+      }
+    ];
+    coffeeEl.innerHTML = items.map(it => `
+      <button type="button" class="coffee-card ${s.selectedPlanId === it.planId ? 'active' : ''}" data-coffee-plan="${it.planId}">
+        <span class="micro-label" style="color:var(--coral-deep);">${it.cost}</span>
+        <strong style="display:block; color:var(--teal); font-size:1.05rem; margin:3px 0;">${it.title}</strong>
+        <small style="color:var(--text-secondary); font-size:0.8rem;">${it.desc}</small>
+      </button>
+    `).join('');
+    coffeeEl.querySelectorAll('[data-coffee-plan]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        store.update(st => { st.billingMode = 'monthly'; st.selectedPlanId = btn.dataset.coffeePlan; });
+      });
+    });
+  }
+
+  updateWalletCardPreviewOnly();
+
+  const receipt = document.getElementById('onetimeReceiptBox');
+  if (receipt) {
+    if (s.lastOneTimeReceipt) {
+      receipt.classList.add('show');
+      document.getElementById('onetimeReceiptText').innerHTML = lang === 'es'
+        ? `<strong>¡Gracias por tu aporte único de ${formatCLP(s.lastOneTimeReceipt.amount)}!</strong>
+           <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Los aportes únicos no suman previsibilidad mensual ni activan el 15% OFF en Tienda. Puedes pasar al plan Guardián ($12.000/mes) cuando quieras.</div>`
+        : `<strong>Thank you for your ${formatCLP(s.lastOneTimeReceipt.amount)} one-time gift!</strong>
+           <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">One-time transfers do not add recurring predictability or unlock 15% Boutique pricing. Switch to a $12.000 CLP/mo Guardian Shield anytime.</div>`;
+    } else {
+      receipt.classList.remove('show');
+    }
+  }
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+export function downloadWalletCardPNG() {
+  const s = store.get();
+  const lang = getLang();
+  const plan = getPlan(s.selectedPlanId);
+  const isMonthly = s.billingMode === 'monthly';
+  const amt = getSelectedAmount(plan, s.billingMode);
+
+  const c = document.createElement('canvas');
+  c.width = 960; c.height = 560;
+  const ctx = c.getContext('2d');
+
+  const g = ctx.createLinearGradient(0, 0, 960, 560);
+  if (isMonthly) {
+    g.addColorStop(0, '#09353B'); g.addColorStop(0.55, '#0F5D61'); g.addColorStop(1, '#E36B36');
+  } else {
+    g.addColorStop(0, '#273D47'); g.addColorStop(0.6, '#4E6A75'); g.addColorStop(1, '#E88754');
+  }
+  drawRoundedRect(ctx, 0, 0, 960, 560, 40);
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  const orb = ctx.createRadialGradient(840, 80, 10, 840, 80, 260);
+  orb.addColorStop(0, 'rgba(199, 242, 90, 0.36)');
+  orb.addColorStop(1, 'rgba(199, 242, 90, 0)');
+  ctx.fillStyle = orb;
+  ctx.fillRect(0, 0, 960, 560);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = "700 26px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText('FUNDACIÓN GALGOS CHILE', 56, 82);
+
+  drawRoundedRect(ctx, 616, 46, 288, 48, 24);
+  ctx.fillStyle = isMonthly ? '#C7F25A' : 'rgba(255,255,255,0.22)';
+  ctx.fill();
+  ctx.fillStyle = isMonthly ? '#0B252E' : '#FFFFFF';
+  ctx.font = "700 18px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  const badgeText = isMonthly ? pick(plan.name).toUpperCase() : (lang === 'es' ? 'APORTE ÚNICO' : 'ONE-TIME SUPPORTER');
+  ctx.fillText(badgeText, 642, 77);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = "700 56px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(s.donorName.trim() || 'Galgo Supporter', 56, 232);
+
+  ctx.fillStyle = '#D9FF74';
+  ctx.font = "600 25px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText((lang === 'es' ? 'Apoyando a: ' : 'Supporting: ') + s.selectedDogName, 56, 288);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.24)';
+  ctx.fillRect(56, 386, 848, 2);
+
+  const perkText = !isMonthly
+    ? (lang === 'es' ? 'APORTE ÚNICO' : 'SINGLE GIFT')
+    : (plan.hasStoreDiscount
+        ? (lang === 'es' ? '15% OFF TIENDA' : '15% BOUTIQUE OFF')
+        : (lang === 'es' ? 'NIVEL PREVENTIVO' : 'PREVENTIVE TIER'));
+
+  ctx.fillStyle = 'rgba(255,255,255,0.72)';
+  ctx.font = "600 16px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText('ID', 56, 434);
+  ctx.fillText(isMonthly ? (lang === 'es' ? 'ESCUDO MENSUAL' : 'MONTHLY SHIELD') : (lang === 'es' ? 'CONTRIBUCIÓN' : 'CONTRIBUTION'), 360, 434);
+  ctx.fillText(lang === 'es' ? 'BENEFICIO' : 'MEMBER PERK', 660, 434);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = "700 26px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillText(document.getElementById('wcId')?.textContent || 'FGC-2026', 56, 474);
+  ctx.fillText(`$${amt.toLocaleString('es-CL')} ${isMonthly ? (lang === 'es' ? 'CLP/mes' : 'CLP/mo') : 'CLP'}`, 360, 474);
+  ctx.fillStyle = (isMonthly && plan.hasStoreDiscount) ? '#D9FF74' : '#FFFFFF';
+  ctx.fillText(perkText, 660, 474);
+
+  const link = document.createElement('a');
+  link.download = `galgos_chile_${isMonthly ? plan.id : 'gift'}_card.png`;
+  link.href = c.toDataURL('image/png');
+  link.click();
+  showToast(lang === 'es' ? '¡Tarjeta Digital PNG descargada!' : 'Digital Card PNG downloaded!');
+}
+
+export function initSubscriptions() {
+  document.getElementById('btnModeMonthly')?.addEventListener('click', () => {
+    store.update(st => { st.billingMode = 'monthly'; });
+  });
+  document.getElementById('btnModeOnetime')?.addEventListener('click', () => {
+    store.update(st => { st.billingMode = 'onetime'; });
+  });
+  document.getElementById('nudgeSwitchBtn')?.addEventListener('click', () => {
+    store.update(st => { st.billingMode = 'monthly'; });
+    showToast(getLang() === 'es' ? 'Cambiado a Escudo Mensual — 3× mayor estabilidad clínica.' : 'Switched to Monthly Shield — 3× higher rescue planning power!');
+  });
+  document.getElementById('upgradeFromReceiptBtn')?.addEventListener('click', () => {
+    store.update(st => {
+      st.billingMode = 'monthly';
+      st.selectedPlanId = 'guardian';
+      st.lastOneTimeReceipt = null;
+    });
+    showToast(getLang() === 'es' ? 'Cambiado a Guardián Galgo ($12.000 CLP/mes).' : 'Switched to Galgo Guardian ($12.000 CLP/mo)!');
+  });
+
+  document.getElementById('donorNameInput')?.addEventListener('input', (e) => {
+    store.updateSilent(st => { st.donorName = e.target.value; });
+    updateWalletCardPreviewOnly();
+  });
+  document.getElementById('donorEmailInput')?.addEventListener('input', (e) => {
+    store.updateSilent(st => { st.donorEmail = e.target.value; });
+  });
+  document.getElementById('donorPlanSelect')?.addEventListener('change', (e) => {
+    store.update(st => { st.selectedPlanId = e.target.value; });
+  });
+  document.getElementById('donorDogSelect')?.addEventListener('change', (e) => {
+    store.update(st => { st.selectedDogName = e.target.value; });
+  });
+
+  document.getElementById('downloadWalletBtn')?.addEventListener('click', downloadWalletCardPNG);
+
+  document.getElementById('membershipForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const s = store.get();
+    const lang = getLang();
+    const plan = getPlan(s.selectedPlanId);
+
+    if (s.billingMode === 'monthly') {
+      store.update(st => {
+        st.subscribers += 1;
+        st.simSubscribers = st.subscribers;
+        st.contractedMonthlyMRRDelta += plan.monthlyCLP;
+        st.activeMemberTier = plan.id;
+        st.memberDiscountActive = Boolean(plan.hasStoreDiscount);
+        st.lastOneTimeReceipt = null;
+        grantPoints(st, LOYALTY.rules.welcomeBonusPts, 'bonus', {
+          en: `Monthly Shield Activated (${plan.name.en})`,
+          es: `Escudo Mensual Activado (${plan.name.es})`
+        }, 1);
+      });
+      const pName = pick(plan.name);
+      const msg = plan.hasStoreDiscount
+        ? (lang === 'es' ? `¡${pName} activado! +${formatCLP(plan.monthlyCLP)}/mes en simulador y 15% OFF desbloqueado.` : `${pName} activated! +${formatCLP(plan.monthlyCLP)}/mo added & 15% Boutique OFF unlocked.`)
+        : (lang === 'es' ? `¡${pName} activado! +${formatCLP(plan.monthlyCLP)}/mes en simulador. (Sube a Guardián para 15% OFF.)` : `${pName} activated! +${formatCLP(plan.monthlyCLP)}/mo added. (Upgrade to Guardian for 15% OFF.)`);
+      showToast(msg);
+    } else {
+      store.update(st => {
+        st.oneTimeDonationsCount += 1;
+        st.oneTimeTotalCLP += plan.onetimeCLP;
+        st.lastOneTimeReceipt = { amount: plan.onetimeCLP, planName: pick(plan.name) };
+      });
+      showToast(lang === 'es'
+        ? `Aporte único de ${formatCLP(plan.onetimeCLP)} registrado (sin sumar socio recurrente).`
+        : `One-time gift of ${formatCLP(plan.onetimeCLP)} received! Recurring count unchanged.`);
+    }
+  });
+}
