@@ -408,7 +408,7 @@
 }
 .map-node { cursor: pointer; }
 .map-node .hub-dot { transition: transform 0.2s ease, fill 0.2s ease; }
-.map-node:hover .hub-dot { fill: #D9FF74; }
+.map-node:hover .hub-dot { fill: #DAFF75; }
 .pulse-ring {
   animation: mapPulse 2.2s infinite;
   transform-box: fill-box;
@@ -518,7 +518,7 @@
   z-index: 4;
   backdrop-filter: blur(10px);
 }
-.ba-pill.left { left: 12px; background: rgba(11, 37, 46, 0.82); color: #D9FF74; }
+.ba-pill.left { left: 12px; background: rgba(11, 37, 46, 0.82); color: #DAFF75; }
 .ba-pill.right { right: 12px; background: rgba(255, 255, 255, 0.92); color: var(--teal); }
 
 /* Meet the Pack Cards */
@@ -594,19 +594,19 @@
 }
 .region-poly:hover {
   fill: #1F9196;
-  stroke: #C7F25A;
+  stroke: #C4F052;
   stroke-width: 2;
 }
 .region-poly.active {
   fill: #239F9E;
-  stroke: #C7F25A;
+  stroke: #C4F052;
   stroke-width: 2.4;
   filter: drop-shadow(0 0 10px rgba(199, 242, 90, 0.35));
 }
 .map-node .hub-card { transition: stroke 0.2s ease, fill 0.2s ease; }
 .map-node:hover .hub-card, .map-node.active .hub-card {
   fill: rgba(11, 43, 52, 0.94);
-  stroke: #C7F25A;
+  stroke: #C4F052;
   stroke-width: 1.8;
 }
 
