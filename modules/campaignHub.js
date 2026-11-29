@@ -2,6 +2,7 @@ import { CAMPAIGN } from '../data/campaign.js';
 import { LOYALTY, grantPoints } from '../data/loyalty.js';
 import { COMMERCE } from '../data/commerce.js';
 import { store } from '../core/store.js';
+import { submitToFormBridge } from '../core/formBridge.js';
 import { getLang, pick } from '../core/i18n.js';
 import { openOverlay, closeOverlay, showToast, formatCLP } from '../core/ui.js';
 
@@ -98,7 +99,6 @@ export function renderCampaignHub() {
     });
   }
 
-
   // 4. Live Confirmed CSR Allies Strip (Baseline + Session Pledges)
   const csrWall = document.getElementById('liveCsrAlliesGrid');
   if (csrWall) {
@@ -116,7 +116,6 @@ export function renderCampaignHub() {
       </div>
     `).join('');
   }
-
 
   // 5. Volunteer Squads (Zero-Cost Foster, Content Squad & Field)
   const squadsEl = document.getElementById('volunteerSquadsGrid');
@@ -161,24 +160,33 @@ export function initCampaignHub() {
 
   document.getElementById('openCsrModalBtn')?.addEventListener('click', () => openOverlay('csrModal'));
 
-  document.getElementById('csrForm')?.addEventListener('submit', (e) => {
+  document.getElementById('csrForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const org = document.getElementById('csrOrgInput').value.trim();
     const tierId = document.getElementById('csrTierSelect').value;
     const email = document.getElementById('csrEmailInput').value.trim();
     const tier = COMMERCE.csrTiers.find(t => t.id === tierId) || COMMERCE.csrTiers[0];
     const lang = getLang();
+    const entry = {
+      id: 'CSR-' + Date.now().toString().slice(-4),
+      org,
+      tier: tier.name,
+      amount: tier.amountCLP,
+      email,
+      date: new Date().toISOString().slice(0, 10)
+    };
 
     store.update(st => {
       st.csrSponsors += 1;
-      st.submissions.csr.unshift({ org, tier: tier.name, amount: tier.amountCLP, email });
+      st.submissions.csr.unshift(entry);
     });
     e.target.reset();
     closeOverlay('csrModal');
+    const res = await submitToFormBridge('csr_pledge', entry);
     showToast(
       lang === 'es'
-        ? `¡Gracias ${org}! Auspicio ${tier.name} registrado (${store.get().csrSponsors}/5 aliados).`
-        : `Thank you ${org}! ${tier.name} logged (${store.get().csrSponsors}/5 CSR allies).`
+        ? `¡Gracias ${org}! Auspicio ${tier.name} registrado (${store.get().csrSponsors}/5 aliados)${res.delivered ? ' (enviado ✓)' : ''}.`
+        : `Thank you ${org}! ${tier.name} logged (${store.get().csrSponsors}/5 CSR allies)${res.delivered ? ' (synced ✓)' : ''}.`
     );
   });
 

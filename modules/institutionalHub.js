@@ -2,6 +2,7 @@ import { FOUNDATION } from '../data/foundation.js';
 import { INSTITUTIONAL } from '../data/institutional.js';
 import { SVGS } from '../assets/svgs.js';
 import { store } from '../core/store.js';
+import { submitToFormBridge } from '../core/formBridge.js';
 import { getLang, pick } from '../core/i18n.js';
 import { openOverlay, closeOverlay, showToast } from '../core/ui.js';
 
@@ -68,7 +69,6 @@ export function renderInstitutionalHub() {
       </div>
     `;
   }
-
 
   // 1B. 2018–2026 Heritage Timeline
   const tlEl = document.getElementById('heritageTimelineGrid');
@@ -207,7 +207,6 @@ export function renderInstitutionalHub() {
   if (adoptSel && !adoptSel.options.length) {
     adoptSel.innerHTML = FOUNDATION.packDogs.map(d => `<option value="${d.name}">${d.name}</option>`).join('');
   }
-
 }
 
 export function initInstitutionalHub() {
@@ -221,25 +220,30 @@ export function initInstitutionalHub() {
     openOverlay('dangerAlertModal');
   });
 
-  document.getElementById('adoptionForm')?.addEventListener('submit', (e) => {
+  document.getElementById('adoptionForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('adoptNameInput').value.trim();
     const dog = document.getElementById('adoptDogSelect').value;
     const home = document.getElementById('adoptHomeSelect').value;
     const email = document.getElementById('adoptEmailInput').value.trim();
+    const entry = {
+      id: 'ADP-' + Date.now().toString().slice(-4),
+      name,
+      dog,
+      home,
+      email,
+      date: new Date().toISOString().slice(0, 10)
+    };
     store.update(st => {
-      st.submissions.adoptions.unshift({
-        name, dog, home, email,
-        date: new Date().toISOString().slice(0, 10)
-      });
+      st.submissions.adoptions.unshift(entry);
     });
     e.target.reset();
     closeOverlay('adoptionModal');
+    const res = await submitToFormBridge('adoption_application', entry);
     showToast(
       getLang() === 'es'
-        ? `¡Postulación de adopción recibida por ${dog}! Te contactaremos pronto.`
-        : `Adoption application received for ${dog}! Our team will contact you soon.`
+        ? `¡Postulación de adopción recibida por ${dog}${res.delivered ? ' (enviada ✓)' : ''}! Te contactaremos pronto.`
+        : `Adoption application received for ${dog}${res.delivered ? ' (synced ✓)' : ''}! Our team will contact you soon.`
     );
   });
-
 }
