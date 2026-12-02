@@ -41,12 +41,10 @@ function handleEventAction(eventId) {
 export function renderCampaignHub() {
   const s = store.get();
   const lang = getLang();
-  const g = CAMPAIGN.smartGoals;
 
-  // 1. 3-Month Summer Calendar Strip (SMART KPIs live in Pitch Mode 2.0)
   const roadmapEl = document.getElementById('summerRoadmapGrid');
   if (roadmapEl) {
-    roadmapEl.innerHTML = CAMPAIGN.phases.map((ph, i) => `
+    roadmapEl.innerHTML = CAMPAIGN.phases.map(ph => `
       <div class="roadmap-step">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <strong style="color:var(--teal); font-size:1.05rem;">${pick(ph.month)}</strong>
@@ -57,7 +55,6 @@ export function renderCampaignHub() {
     `).join('');
   }
 
-  // 3. 6-Event Calendar with Category Filters
   document.querySelectorAll('[data-ev-filter]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.evFilter === s.eventFilter);
   });
@@ -99,7 +96,6 @@ export function renderCampaignHub() {
     });
   }
 
-  // 4. Live Confirmed CSR Allies Strip (Baseline + Session Pledges)
   const csrWall = document.getElementById('liveCsrAlliesGrid');
   if (csrWall) {
     const combined = [
@@ -117,7 +113,6 @@ export function renderCampaignHub() {
     `).join('');
   }
 
-  // 5. Volunteer Squads (Zero-Cost Foster, Content Squad & Field)
   const squadsEl = document.getElementById('volunteerSquadsGrid');
   if (squadsEl) {
     squadsEl.innerHTML = CAMPAIGN.volunteerSquads.map(sq => `
@@ -142,7 +137,6 @@ export function renderCampaignHub() {
     });
   }
 
-  // Populate CSR Tier dropdown
   const csrSel = document.getElementById('csrTierSelect');
   if (csrSel && !csrSel.options.length) {
     csrSel.innerHTML = COMMERCE.csrTiers.map(t =>
@@ -190,12 +184,19 @@ export function initCampaignHub() {
     );
   });
 
-  document.getElementById('artContestForm')?.addEventListener('submit', (e) => {
+  document.getElementById('artContestForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const artist = document.getElementById('artArtistInput').value.trim();
     const title = document.getElementById('artTitleInput').value.trim();
     const medium = document.getElementById('artCatSelect').value;
     const lang = getLang();
+    const entry = {
+      id: 'ART-' + Date.now().toString().slice(-4),
+      artist,
+      title,
+      medium,
+      date: new Date().toISOString().slice(0, 10)
+    };
 
     store.update(st => {
       st.submissions.art.unshift({ artist, title, medium });
@@ -207,10 +208,11 @@ export function initCampaignHub() {
     });
     e.target.reset();
     closeOverlay('artContestModal');
+    const res = await submitToFormBridge('art_contest_entry', entry);
     showToast(
       lang === 'es'
-        ? `¡Obra "${title}" de ${artist} inscrita en #RunFreeArt2026!`
-        : `Artwork "${title}" by ${artist} entered in #RunFreeArt2026!`
+        ? `¡Obra "${title}" de ${artist} inscrita en #RunFreeArt2026${res.delivered ? ' (enviada ✓)' : ''}!`
+        : `Artwork "${title}" by ${artist} entered in #RunFreeArt2026${res.delivered ? ' (synced ✓)' : ''}!`
     );
   });
 }

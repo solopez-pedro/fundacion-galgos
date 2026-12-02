@@ -6295,23 +6295,22 @@ function renderSubscriptions() {
     checkoutSub.textContent = isMonthly
       ? (plan.hasStoreDiscount
           ? (lang === 'es'
-              ? 'Suma tu aporte real al simulador, genera tu Tarjeta PNG y desbloquea 15% OFF automático en la Tienda.'
-              : 'Updates your live simulator MRR, issues your Wallet Card PNG, and unlocks 15% OFF in the Boutique.')
+              ? 'Registra tu compromiso en línea, genera tu Tarjeta PNG y desbloquea 15% OFF automático en la Tienda.'
+              : 'Logs your live pledge, issues your Wallet Card PNG, and unlocks 15% OFF in the Boutique.')
           : (lang === 'es'
-              ? 'Suma tu aporte al simulador y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
-              : 'Updates your live simulator MRR and issues your Wallet Card PNG. Upgrade to Guardian ($12k) anytime for 15% OFF.'))
+              ? 'Registra tu compromiso y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
+              : 'Logs your live pledge and issues your Wallet Card PNG. Upgrade to Guardian ($12k) anytime for 15% OFF.'))
       : (lang === 'es'
           ? 'Registra un aporte aislado sin sumar suscriptores recurrentes ni activar el 15% OFF mensual.'
-          : 'Logs a single transfer receipt without adding a recurring subscriber or activating the 15% monthly boutique perk.');
+          : 'Logs a single transfer commitment without adding a recurring subscriber or activating the 15% monthly boutique perk.');
   }
   if (submitBtn) {
     submitBtn.textContent = isMonthly
-      ? `${lang === 'es' ? 'Activar' : 'Activate'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
-      : `${lang === 'es' ? 'Enviar Aporte Único' : 'Send One-Time Gift'} (${formatCLP(currentAmt)})`;
+      ? `${lang === 'es' ? 'Registrar' : 'Register'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
+      : `${lang === 'es' ? 'Registrar Aporte Único' : 'Log One-Time Gift'} (${formatCLP(currentAmt)})`;
     submitBtn.className = `btn ${isMonthly ? 'btn-primary' : 'btn-coral'}`;
   }
 
-  // Daily Coffee Equivalence Strip ("lo que un café diario cuesta")
   const coffeeEl = document.getElementById('coffeeEquivGrid');
   if (coffeeEl) {
     const unitLbl = lang === 'es' ? 'CLP/mes' : 'CLP/mo';
@@ -6356,9 +6355,9 @@ function renderSubscriptions() {
     if (s.lastOneTimeReceipt) {
       receipt.classList.add('show');
       document.getElementById('onetimeReceiptText').innerHTML = lang === 'es'
-        ? `<strong>¡Gracias por tu aporte único de ${formatCLP(s.lastOneTimeReceipt.amount)}!</strong>
+        ? `<strong>¡Gracias por registrar tu aporte único de ${formatCLP(s.lastOneTimeReceipt.amount)}!</strong>
            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Los aportes únicos no suman previsibilidad mensual ni activan el 15% OFF en Tienda. Puedes pasar al plan Guardián ($12.000/mes) cuando quieras.</div>`
-        : `<strong>Thank you for your ${formatCLP(s.lastOneTimeReceipt.amount)} one-time gift!</strong>
+        : `<strong>Thank you for logging your ${formatCLP(s.lastOneTimeReceipt.amount)} one-time gift!</strong>
            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">One-time transfers do not add recurring predictability or unlock 15% Boutique pricing. Switch to a $12.000 CLP/mo Guardian Shield anytime.</div>`;
     } else {
       receipt.classList.remove('show');
@@ -6392,7 +6391,7 @@ function downloadWalletCardPNG() {
 
   const g = ctx.createLinearGradient(0, 0, 960, 560);
   if (isMonthly) {
-    g.addColorStop(0, '#09353B'); g.addColorStop(0.55, '#0F5D61'); g.addColorStop(1, '#E36B36');
+    g.addColorStop(0, '#073438'); g.addColorStop(0.55, '#0B585B'); g.addColorStop(1, '#EA662E');
   } else {
     g.addColorStop(0, '#273D47'); g.addColorStop(0.6, '#4E6A75'); g.addColorStop(1, '#E88754');
   }
@@ -6401,29 +6400,29 @@ function downloadWalletCardPNG() {
   ctx.fill();
 
   const orb = ctx.createRadialGradient(840, 80, 10, 840, 80, 260);
-  orb.addColorStop(0, 'rgba(199, 242, 90, 0.36)');
-  orb.addColorStop(1, 'rgba(199, 242, 90, 0)');
+  orb.addColorStop(0, 'rgba(196, 240, 82, 0.36)');
+  orb.addColorStop(1, 'rgba(196, 240, 82, 0)');
   ctx.fillStyle = orb;
   ctx.fillRect(0, 0, 960, 560);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = "700 26px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 26px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('FUNDACIÓN GALGOS CHILE', 56, 82);
 
   drawRoundedRect(ctx, 616, 46, 288, 48, 24);
-  ctx.fillStyle = isMonthly ? '#C7F25A' : 'rgba(255,255,255,0.22)';
+  ctx.fillStyle = isMonthly ? '#C4F052' : 'rgba(255,255,255,0.22)';
   ctx.fill();
-  ctx.fillStyle = isMonthly ? '#0B252E' : '#FFFFFF';
-  ctx.font = "700 18px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillStyle = isMonthly ? '#092129' : '#FFFFFF';
+  ctx.font = "700 18px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   const badgeText = isMonthly ? pick(plan.name).toUpperCase() : (lang === 'es' ? 'APORTE ÚNICO' : 'ONE-TIME SUPPORTER');
   ctx.fillText(badgeText, 642, 77);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = "700 56px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 56px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(s.donorName.trim() || 'Galgo Supporter', 56, 232);
 
-  ctx.fillStyle = '#D9FF74';
-  ctx.font = "600 25px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillStyle = '#DAFF75';
+  ctx.font = "600 25px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText((lang === 'es' ? 'Apoyando a: ' : 'Supporting: ') + s.selectedDogName, 56, 288);
 
   ctx.fillStyle = 'rgba(255,255,255,0.24)';
@@ -6436,16 +6435,16 @@ function downloadWalletCardPNG() {
         : (lang === 'es' ? 'NIVEL PREVENTIVO' : 'PREVENTIVE TIER'));
 
   ctx.fillStyle = 'rgba(255,255,255,0.72)';
-  ctx.font = "600 16px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('ID', 56, 434);
   ctx.fillText(isMonthly ? (lang === 'es' ? 'ESCUDO MENSUAL' : 'MONTHLY SHIELD') : (lang === 'es' ? 'CONTRIBUCIÓN' : 'CONTRIBUTION'), 360, 434);
   ctx.fillText(lang === 'es' ? 'BENEFICIO' : 'MEMBER PERK', 660, 434);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = "700 26px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 26px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(document.getElementById('wcId')?.textContent || 'FGC-2026', 56, 474);
   ctx.fillText(`$${amt.toLocaleString('es-CL')} ${isMonthly ? (lang === 'es' ? 'CLP/mes' : 'CLP/mo') : 'CLP'}`, 360, 474);
-  ctx.fillStyle = (isMonthly && plan.hasStoreDiscount) ? '#D9FF74' : '#FFFFFF';
+  ctx.fillStyle = (isMonthly && plan.hasStoreDiscount) ? '#DAFF75' : '#FFFFFF';
   ctx.fillText(perkText, 660, 474);
 
   const link = document.createElement('a');
@@ -6490,11 +6489,14 @@ function initSubscriptions() {
 
   document.getElementById('downloadWalletBtn')?.addEventListener('click', downloadWalletCardPNG);
 
-  document.getElementById('membershipForm')?.addEventListener('submit', (e) => {
+  document.getElementById('membershipForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const s = store.get();
     const lang = getLang();
     const plan = getPlan(s.selectedPlanId);
+    const donorName = (s.donorName || '').trim() || 'Socio Galgos';
+    const donorEmail = (s.donorEmail || '').trim();
+    const memberCardId = document.getElementById('wcId')?.textContent || ('SUB-' + Date.now().toString().slice(-4));
 
     if (s.billingMode === 'monthly') {
       store.update(st => {
@@ -6509,10 +6511,24 @@ function initSubscriptions() {
           es: `Escudo Mensual Activado (${plan.name.es})`
         }, 1);
       });
+
+      const res = await submitToFormBridge('subscription_intent', {
+        id: memberCardId,
+        name: donorName,
+        email: donorEmail,
+        mode: 'monthly',
+        planId: plan.id,
+        planName: plan.name.es,
+        dog: s.selectedDogName,
+        amount: plan.monthlyCLP,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
       const pName = pick(plan.name);
+      const syncTag = res.delivered ? (lang === 'es' ? ' (registrado en planilla ✓)' : ' (synced ✓)') : '';
       const msg = plan.hasStoreDiscount
-        ? (lang === 'es' ? `¡${pName} activado! +${formatCLP(plan.monthlyCLP)}/mes en simulador y 15% OFF desbloqueado.` : `${pName} activated! +${formatCLP(plan.monthlyCLP)}/mo added & 15% Boutique OFF unlocked.`)
-        : (lang === 'es' ? `¡${pName} activado! +${formatCLP(plan.monthlyCLP)}/mes en simulador. (Sube a Guardián para 15% OFF.)` : `${pName} activated! +${formatCLP(plan.monthlyCLP)}/mo added. (Upgrade to Guardian for 15% OFF.)`);
+        ? (lang === 'es' ? `¡${pName} activado! +${formatCLP(plan.monthlyCLP)}/mes y 15% OFF desbloqueado${syncTag}.` : `${pName} activated! +${formatCLP(plan.monthlyCLP)}/mo & 15% OFF unlocked${syncTag}.`)
+        : (lang === 'es' ? `¡${pName} activado! +${formatCLP(plan.monthlyCLP)}/mes${syncTag}.` : `${pName} activated! +${formatCLP(plan.monthlyCLP)}/mo${syncTag}.`);
       showToast(msg);
     } else {
       store.update(st => {
@@ -6520,9 +6536,23 @@ function initSubscriptions() {
         st.oneTimeTotalCLP += plan.onetimeCLP;
         st.lastOneTimeReceipt = { amount: plan.onetimeCLP, planName: pick(plan.name) };
       });
+
+      const res = await submitToFormBridge('onetime_gift_intent', {
+        id: memberCardId,
+        name: donorName,
+        email: donorEmail,
+        mode: 'onetime',
+        planId: plan.id,
+        planName: plan.name.es,
+        dog: s.selectedDogName,
+        amount: plan.onetimeCLP,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      const syncTag = res.delivered ? (lang === 'es' ? ' (enviado ✓)' : ' (synced ✓)') : '';
       showToast(lang === 'es'
-        ? `Aporte único de ${formatCLP(plan.onetimeCLP)} registrado (sin sumar socio recurrente).`
-        : `One-time gift of ${formatCLP(plan.onetimeCLP)} received! Recurring count unchanged.`);
+        ? `Aporte único de ${formatCLP(plan.onetimeCLP)} registrado${syncTag}.`
+        : `One-time gift of ${formatCLP(plan.onetimeCLP)} logged${syncTag}!`);
     }
   });
 }
@@ -7057,7 +7087,6 @@ function computeCartSummary(s) {
   const netTotal = Math.max(0, afterMember - couponDiscount);
   const ptsInfo = computeOrderPoints(netTotal, s);
 
-  // Hypothetical Guardian upgrade comparison (15% OFF + 1.5x points)
   const guardDisc = Math.round(subtotal * 0.15);
   const guardAfterMember = Math.max(0, subtotal - guardDisc);
   const guardCouponDisc = couponEligible ? Math.min(couponObj.amountCLP, guardAfterMember) : 0;
@@ -7161,7 +7190,7 @@ function renderOrderReceiptModal() {
 
   body.innerHTML = `
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-      <span class="badge-pill acid">✓ ${lang === 'es' ? 'Pedido Demo Confirmado' : 'Demo Order Confirmed'}</span>
+      <span class="badge-pill acid">✓ ${r.synced ? (lang === 'es' ? 'Pedido Registrado en Planilla' : 'Order Synced Live') : (lang === 'es' ? 'Pedido Confirmado' : 'Order Confirmed')}</span>
       <span class="badge-pill teal">#${r.orderId}</span>
       ${r.leveledUp ? `<span class="badge-pill coral">★ ${lang === 'es' ? '¡Subiste de Rango!' : 'Rank Up!'}</span>` : ''}
     </div>
@@ -7202,7 +7231,7 @@ function renderOrderReceiptModal() {
       ${r.memberDiscount > 0 ? `<div class="receipt-row" style="color:var(--success);"><span>${lang === 'es' ? 'Descuento Socio (15% OFF)' : 'Guardian Member (15% OFF)'}</span><strong>-${formatCLP(r.memberDiscount)}</strong></div>` : ''}
       ${r.couponDiscount > 0 ? `<div class="receipt-row" style="color:var(--teal);"><span>${lang === 'es' ? 'Cupón Puntos' : 'Points Coupon'} (${r.couponCode})</span><strong>-${formatCLP(r.couponDiscount)}</strong></div>` : ''}
       <div class="receipt-row receipt-total">
-        <span>${lang === 'es' ? 'Total Neto Pagado' : 'Net Total Paid'}</span>
+        <span>${lang === 'es' ? 'Total Neto Registrado' : 'Net Order Total'}</span>
         <strong>${formatCLP(r.netTotal)}</strong>
       </div>
     </div>
@@ -7254,7 +7283,6 @@ function renderCartConcept() {
   const tierLabel = pick(LOYALTY.multipliers[tierKey].label);
   const couponCostPts = LOYALTY.rewards.find(r => r.id === 'rw_coupon3k')?.costPts || 500;
 
-  // 1. Cart items list or Demo quick-fill empty state
   if (!s.cart.length) {
     itemsEl.innerHTML = `
       <div style="text-align:center; padding:24px 14px; background:var(--bg-soft); border-radius:var(--radius-md); border:1px solid var(--glass-border);">
@@ -7306,7 +7334,6 @@ function renderCartConcept() {
     });
   }
 
-  // 2. Live Points Earned Preview Banner
   if (ptsEl) {
     if (s.cart.length > 0) {
       ptsEl.style.display = 'flex';
@@ -7324,7 +7351,6 @@ function renderCartConcept() {
     }
   }
 
-  // 3. Member Coupons Selector + Manual Code Input + Margin Guardrail Notice
   if (couponZone) {
     const unused = (s.loyalty?.activeCoupons || []).filter(c => !c.used);
     if (s.cart.length > 0) {
@@ -7365,9 +7391,9 @@ function renderCartConcept() {
         ${chipsHtml}
         <form id="bagCouponForm" style="display:flex; gap:6px; margin-top:6px;">
           <input id="bagCouponInput" type="text" value="${summary.couponObj ? summary.couponObj.code : ''}"
-            placeholder="${lang === 'es' ? 'Código (ej. GALGO3K-DEMO)' : 'Code (e.g. GALGO3K-DEMO)'}"
-            style="flex:1; padding:7px 10px; font-size:0.78rem; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF;" />
-          <button type="submit" class="btn btn-glass btn-sm" style="min-height:32px; padding:4px 12px; font-size:0.76rem;">
+                 placeholder="${lang === 'es' ? 'Código (ej. GALGO3K-DEMO)' : 'Code (e.g. GALGO3K-DEMO)'}"
+                 style="flex:1; padding:8px 10px; font-size:16px; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF;" />
+          <button type="submit" class="btn btn-glass btn-sm" style="min-height:44px; padding:4px 12px; font-size:0.78rem;">
             ${lang === 'es' ? 'Aplicar' : 'Apply'}
           </button>
         </form>
@@ -7392,7 +7418,6 @@ function renderCartConcept() {
     }
   }
 
-  // 4. Smart Retention Upsell Comparator (CLP Savings + 1.5x Extra Points)
   if (nudgeEl) {
     if (!s.memberDiscountActive && summary.subtotal > 0) {
       nudgeEl.style.display = 'block';
@@ -7427,7 +7452,6 @@ function renderCartConcept() {
     }
   }
 
-  // 5. Totals Breakdown
   if (subEl) subEl.textContent = formatCLP(summary.subtotal);
   if (discEl) discEl.textContent = '-' + formatCLP(summary.memberDiscount);
   if (discRow) discRow.style.opacity = s.memberDiscountActive ? '1' : '0.45';
@@ -7445,7 +7469,7 @@ function renderCartConcept() {
 function initCartConcept() {
   document.getElementById('bagDemoFillBtn')?.addEventListener('click', fillDemoCart);
 
-  document.getElementById('bagCheckoutBtn')?.addEventListener('click', () => {
+  document.getElementById('bagCheckoutBtn')?.addEventListener('click', async () => {
     const s = store.get();
     const lang = getLang();
     if (!s.cart.length) {
@@ -7458,6 +7482,22 @@ function initCartConcept() {
     const itemsSummary = s.cart.map(i => `${i.qty}× ${i.name}`).join(', ');
     const prevRankId = getMemberRankInfo(s.loyalty.lifetimePoints).current.id;
     const usedCouponCode = (summary.couponEligible && summary.couponObj) ? summary.couponObj.code : null;
+    const customerName = (s.donorName || '').trim() || 'Visitante Tienda';
+    const customerEmail = (s.donorEmail || '').trim();
+
+    const bridgeRes = await submitToFormBridge('boutique_order', {
+      id: orderId,
+      name: customerName,
+      email: customerEmail,
+      itemsSummary,
+      units: summary.units,
+      subtotal: summary.subtotal,
+      discount: summary.memberDiscount + summary.couponDiscount,
+      couponCode: usedCouponCode || '',
+      amount: summary.netTotal,
+      pointsEarned: summary.ptsInfo.earned,
+      date: new Date().toISOString().slice(0, 10)
+    });
 
     store.update(st => {
       st.merchSold += summary.units;
@@ -7502,7 +7542,8 @@ function initCartConcept() {
         leveledUp: newRankInfo.current.id !== prevRankId,
         rankName: newRankInfo.current.name,
         rankPct: newRankInfo.progressPct,
-        nextRank: newRankInfo.next
+        nextRank: newRankInfo.next,
+        synced: Boolean(bridgeRes.delivered)
       };
 
       st.cart = [];
@@ -8565,12 +8606,10 @@ function handleEventAction(eventId) {
 function renderCampaignHub() {
   const s = store.get();
   const lang = getLang();
-  const g = CAMPAIGN.smartGoals;
 
-  // 1. 3-Month Summer Calendar Strip (SMART KPIs live in Pitch Mode 2.0)
   const roadmapEl = document.getElementById('summerRoadmapGrid');
   if (roadmapEl) {
-    roadmapEl.innerHTML = CAMPAIGN.phases.map((ph, i) => `
+    roadmapEl.innerHTML = CAMPAIGN.phases.map(ph => `
       <div class="roadmap-step">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <strong style="color:var(--teal); font-size:1.05rem;">${pick(ph.month)}</strong>
@@ -8581,7 +8620,6 @@ function renderCampaignHub() {
     `).join('');
   }
 
-  // 3. 6-Event Calendar with Category Filters
   document.querySelectorAll('[data-ev-filter]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.evFilter === s.eventFilter);
   });
@@ -8623,7 +8661,6 @@ function renderCampaignHub() {
     });
   }
 
-  // 4. Live Confirmed CSR Allies Strip (Baseline + Session Pledges)
   const csrWall = document.getElementById('liveCsrAlliesGrid');
   if (csrWall) {
     const combined = [
@@ -8641,7 +8678,6 @@ function renderCampaignHub() {
     `).join('');
   }
 
-  // 5. Volunteer Squads (Zero-Cost Foster, Content Squad & Field)
   const squadsEl = document.getElementById('volunteerSquadsGrid');
   if (squadsEl) {
     squadsEl.innerHTML = CAMPAIGN.volunteerSquads.map(sq => `
@@ -8666,7 +8702,6 @@ function renderCampaignHub() {
     });
   }
 
-  // Populate CSR Tier dropdown
   const csrSel = document.getElementById('csrTierSelect');
   if (csrSel && !csrSel.options.length) {
     csrSel.innerHTML = COMMERCE.csrTiers.map(t =>
@@ -8713,12 +8748,19 @@ function initCampaignHub() {
     );
   });
 
-  document.getElementById('artContestForm')?.addEventListener('submit', (e) => {
+  document.getElementById('artContestForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const artist = document.getElementById('artArtistInput').value.trim();
     const title = document.getElementById('artTitleInput').value.trim();
     const medium = document.getElementById('artCatSelect').value;
     const lang = getLang();
+    const entry = {
+      id: 'ART-' + Date.now().toString().slice(-4),
+      artist,
+      title,
+      medium,
+      date: new Date().toISOString().slice(0, 10)
+    };
 
     store.update(st => {
       st.submissions.art.unshift({ artist, title, medium });
@@ -8730,10 +8772,11 @@ function initCampaignHub() {
     });
     e.target.reset();
     closeOverlay('artContestModal');
+    const res = await submitToFormBridge('art_contest_entry', entry);
     showToast(
       lang === 'es'
-        ? `¡Obra "${title}" de ${artist} inscrita en #RunFreeArt2026!`
-        : `Artwork "${title}" by ${artist} entered in #RunFreeArt2026!`
+        ? `¡Obra "${title}" de ${artist} inscrita en #RunFreeArt2026${res.delivered ? ' (enviada ✓)' : ''}!`
+        : `Artwork "${title}" by ${artist} entered in #RunFreeArt2026${res.delivered ? ' (synced ✓)' : ''}!`
     );
   });
 }

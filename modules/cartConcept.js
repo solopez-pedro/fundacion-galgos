@@ -8,6 +8,7 @@ import {
   applyDemoMemberPreset
 } from '../data/loyalty.js';
 import { store } from '../core/store.js';
+import { submitToFormBridge } from '../core/formBridge.js';
 import { getLang, pick } from '../core/i18n.js';
 import { formatCLP, openOverlay, closeOverlay, showToast } from '../core/ui.js';
 
@@ -45,7 +46,6 @@ export function computeCartSummary(s) {
   const netTotal = Math.max(0, afterMember - couponDiscount);
   const ptsInfo = computeOrderPoints(netTotal, s);
 
-  // Hypothetical Guardian upgrade comparison (15% OFF + 1.5x points)
   const guardDisc = Math.round(subtotal * 0.15);
   const guardAfterMember = Math.max(0, subtotal - guardDisc);
   const guardCouponDisc = couponEligible ? Math.min(couponObj.amountCLP, guardAfterMember) : 0;
@@ -150,7 +150,7 @@ export function renderOrderReceiptModal() {
 
   body.innerHTML = `
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-      <span class="badge-pill acid">✓ ${lang === 'es' ? 'Pedido Demo Confirmado' : 'Demo Order Confirmed'}</span>
+      <span class="badge-pill acid">✓ ${r.synced ? (lang === 'es' ? 'Pedido Registrado en Planilla' : 'Order Synced Live') : (lang === 'es' ? 'Pedido Confirmado' : 'Order Confirmed')}</span>
       <span class="badge-pill teal">#${r.orderId}</span>
       ${r.leveledUp ? `<span class="badge-pill coral">★ ${lang === 'es' ? '¡Subiste de Rango!' : 'Rank Up!'}</span>` : ''}
     </div>
@@ -191,7 +191,7 @@ export function renderOrderReceiptModal() {
       ${r.memberDiscount > 0 ? `<div class="receipt-row" style="color:var(--success);"><span>${lang === 'es' ? 'Descuento Socio (15% OFF)' : 'Guardian Member (15% OFF)'}</span><strong>-${formatCLP(r.memberDiscount)}</strong></div>` : ''}
       ${r.couponDiscount > 0 ? `<div class="receipt-row" style="color:var(--teal);"><span>${lang === 'es' ? 'Cupón Puntos' : 'Points Coupon'} (${r.couponCode})</span><strong>-${formatCLP(r.couponDiscount)}</strong></div>` : ''}
       <div class="receipt-row receipt-total">
-        <span>${lang === 'es' ? 'Total Neto Pagado' : 'Net Total Paid'}</span>
+        <span>${lang === 'es' ? 'Total Neto Registrado' : 'Net Order Total'}</span>
         <strong>${formatCLP(r.netTotal)}</strong>
       </div>
     </div>
@@ -244,7 +244,6 @@ export function renderCartConcept() {
   const tierLabel = pick(LOYALTY.multipliers[tierKey].label);
   const couponCostPts = LOYALTY.rewards.find(r => r.id === 'rw_coupon3k')?.costPts || 500;
 
-  // 1. Cart items list or Demo quick-fill empty state
   if (!s.cart.length) {
     itemsEl.innerHTML = `
       <div style="text-align:center; padding:24px 14px; background:var(--bg-soft); border-radius:var(--radius-md); border:1px solid var(--glass-border);">
@@ -296,7 +295,6 @@ export function renderCartConcept() {
     });
   }
 
-  // 2. Live Points Earned Preview Banner
   if (ptsEl) {
     if (s.cart.length > 0) {
       ptsEl.style.display = 'flex';
@@ -314,7 +312,6 @@ export function renderCartConcept() {
     }
   }
 
-  // 3. Member Coupons Selector + Manual Code Input + Margin Guardrail Notice
   if (couponZone) {
     const unused = (s.loyalty?.activeCoupons || []).filter(c => !c.used);
     if (s.cart.length > 0) {
@@ -355,9 +352,9 @@ export function renderCartConcept() {
         ${chipsHtml}
         <form id="bagCouponForm" style="display:flex; gap:6px; margin-top:6px;">
           <input id="bagCouponInput" type="text" value="${summary.couponObj ? summary.couponObj.code : ''}"
-            placeholder="${lang === 'es' ? 'Código (ej. GALGO3K-DEMO)' : 'Code (e.g. GALGO3K-DEMO)'}"
-            style="flex:1; padding:7px 10px; font-size:0.78rem; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF;" />
-          <button type="submit" class="btn btn-glass btn-sm" style="min-height:32px; padding:4px 12px; font-size:0.76rem;">
+                 placeholder="${lang === 'es' ? 'Código (ej. GALGO3K-DEMO)' : 'Code (e.g. GALGO3K-DEMO)'}"
+                 style="flex:1; padding:8px 10px; font-size:16px; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF;" />
+          <button type="submit" class="btn btn-glass btn-sm" style="min-height:44px; padding:4px 12px; font-size:0.78rem;">
             ${lang === 'es' ? 'Aplicar' : 'Apply'}
           </button>
         </form>
@@ -382,7 +379,6 @@ export function renderCartConcept() {
     }
   }
 
-  // 4. Smart Retention Upsell Comparator (CLP Savings + 1.5x Extra Points)
   if (nudgeEl) {
     if (!s.memberDiscountActive && summary.subtotal > 0) {
       nudgeEl.style.display = 'block';
@@ -417,7 +413,6 @@ export function renderCartConcept() {
     }
   }
 
-  // 5. Totals Breakdown
   if (subEl) subEl.textContent = formatCLP(summary.subtotal);
   if (discEl) discEl.textContent = '-' + formatCLP(summary.memberDiscount);
   if (discRow) discRow.style.opacity = s.memberDiscountActive ? '1' : '0.45';
@@ -436,7 +431,7 @@ export function renderCartConcept() {
 export function initCartConcept() {
   document.getElementById('bagDemoFillBtn')?.addEventListener('click', fillDemoCart);
 
-  document.getElementById('bagCheckoutBtn')?.addEventListener('click', () => {
+  document.getElementById('bagCheckoutBtn')?.addEventListener('click', async () => {
     const s = store.get();
     const lang = getLang();
     if (!s.cart.length) {
@@ -449,6 +444,22 @@ export function initCartConcept() {
     const itemsSummary = s.cart.map(i => `${i.qty}× ${i.name}`).join(', ');
     const prevRankId = getMemberRankInfo(s.loyalty.lifetimePoints).current.id;
     const usedCouponCode = (summary.couponEligible && summary.couponObj) ? summary.couponObj.code : null;
+    const customerName = (s.donorName || '').trim() || 'Visitante Tienda';
+    const customerEmail = (s.donorEmail || '').trim();
+
+    const bridgeRes = await submitToFormBridge('boutique_order', {
+      id: orderId,
+      name: customerName,
+      email: customerEmail,
+      itemsSummary,
+      units: summary.units,
+      subtotal: summary.subtotal,
+      discount: summary.memberDiscount + summary.couponDiscount,
+      couponCode: usedCouponCode || '',
+      amount: summary.netTotal,
+      pointsEarned: summary.ptsInfo.earned,
+      date: new Date().toISOString().slice(0, 10)
+    });
 
     store.update(st => {
       st.merchSold += summary.units;
@@ -493,7 +504,8 @@ export function initCartConcept() {
         leveledUp: newRankInfo.current.id !== prevRankId,
         rankName: newRankInfo.current.name,
         rankPct: newRankInfo.progressPct,
-        nextRank: newRankInfo.next
+        nextRank: newRankInfo.next,
+        synced: Boolean(bridgeRes.delivered)
       };
 
       st.cart = [];
