@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Compiles the modular fundacion-galgos-v2 project (OMEGA v4.0-atelier · Bloque 3)
+Compiles the modular fundacion-galgos-v2 project (OMEGA v4.0-atelier · Bloque 4)
 into a single, zero-dependency portable HTML file at dist/index.html,
 running automated QA checks (ESM stripping, collision detection, i18n audit,
-numeric input check, script-tag sanitization, and Node.js syntax verification).
+numeric input check, SEO/LLMO + JSON-LD validation, script sanitization,
+and Node.js syntax verification).
 """
+import json
 import re
 import shutil
 import subprocess
@@ -98,6 +100,28 @@ def audit_i18n(html: str, i18n_path: Path) -> tuple[int, list[str]]:
     return len(html_keys), missing
 
 
+def audit_seo_llmo(html: str) -> str:
+    llms_ok = (ROOT / "llms.txt").exists()
+    robots_ok = (ROOT / "robots.txt").exists()
+    sitemap_ok = (ROOT / "sitemap.xml").exists()
+    ld_match = re.search(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>', html, flags=re.I)
+    ld_ok = False
+    if ld_match:
+        try:
+            data = json.loads(ld_match.group(1))
+            raw = json.dumps(data)
+            ld_ok = ('"NGO"' in raw and '"FAQPage"' in raw)
+        except Exception:
+            ld_ok = False
+    parts = [
+        f"llms.txt={'OK' if llms_ok else 'MISSING'}",
+        f"robots.txt={'OK' if robots_ok else 'MISSING'}",
+        f"sitemap={'OK' if sitemap_ok else 'MISSING'}",
+        f"JSON-LD={'OK' if ld_ok else 'MISSING'}",
+    ]
+    return " · ".join(parts)
+
+
 def verify_js_syntax_with_node(js_bundle: str) -> tuple[bool, str]:
     node_bin = shutil.which("node")
     if not node_bin:
@@ -143,6 +167,7 @@ def build():
     collisions = check_top_level_collisions(stripped_modules)
     i18n_total, i18n_missing = audit_i18n(html, ROOT / "core" / "i18n.js")
     num_inputs = len(re.findall(r'<input[^>]+type=["\']number["\']', html, flags=re.I))
+    seo_status = audit_seo_llmo(html)
     syntax_ok, syntax_msg = verify_js_syntax_with_node(js_bundle)
 
     script_tag = '<script type="module" src="./main.js"></script>'
@@ -162,6 +187,7 @@ def build():
         print(f"       WARN: {w}")
     print(f"  [QA] i18n keys audit : {i18n_total} HTML keys ({len(i18n_missing)} missing)")
     print(f"  [QA] type=\"number\"   : {num_inputs} in HTML (WebAtelier W6 target: 0)")
+    print(f"  [QA] SEO/LLMO audit  : {seo_status}")
     if i18n_missing:
         print("       MISSING:", ", ".join(i18n_missing[:8]))
     print("=" * 56)
