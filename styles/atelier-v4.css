@@ -329,3 +329,7 @@
   border: 1px solid var(--glass-border);
   box-shadow: 0 0 0 3px var(--bevel-bg);
 }
+
+/* 10. WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
+.skip-link{position:fixed;top:-120px;left:16px;z-index:1500;padding:12px 18px;min-height:44px;border-radius:999px;background:var(--teal);color:#FFFFFF;font-weight:700;text-decoration:none;box-shadow:var(--focus-ring);transition:top 160ms ease;}
+.skip-link:focus{top:16px;}

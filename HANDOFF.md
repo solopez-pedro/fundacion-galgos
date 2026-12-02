@@ -1,16 +1,14 @@
-# HANDOFF.md — Estado de Continuidad (`v4-atelier`)
+# HANDOFF.md — Cierre de Ciclo `OMEGA v4.0-atelier` (Bloque 5 · Fase W10)
 
-1. **Rama y versión activa:** `v4-atelier` (`OMEGA v4.0-atelier` — Bloque 4 completado; `main` congelado en `v3.7`).
-2. **Qué se completó en esta sesión (Bloque 4 · Fases W8–W9):**
-   - **SEO / AEO / GEO / LLMO (Fase W8):**
-     - Creado `llms.txt` canónico con arquitectura, línea base financiera ($1.102.500 CLP/mes = 210 socios), reglas de Puntos Galgo y los 7 flujos operativos.
-     - Creado `robots.txt` permisivo para buscadores y rastreadores generativos (`GPTBot`, `ChatGPT-User`, `OAI-SearchBot`, `Google-Extended`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai`, `CCBot`) y `sitemap.xml`.
-     - Inyectado bloque **Schema.org JSON-LD** (`NGO` + `WebSite` + `FAQPage` con las 6 preguntas frecuentes oficiales de `galgos.cl`) en `index.html` y preservado en `dist/index.html`.
-   - **Auditoría Anti-AI & Pantalla Multi-Viewport (Fase W9):**
-     - Implementado `scripts/anti-ai-dom-auditor.js` (compatible tanto con navegador `runAntiAiAndQualityAudit(document)` como con CLI Node.js sin dependencias externas).
-     - Integrado en `build_portable.py` y en `.github/workflows/qa-build.yml` para bloquear merges en `main` o `v4-atelier` si aparecen degradados en titulares, emojis en encabezados, `<input type="number">`, enlaces rotos, falta de JSON-LD/LLMO o regresiones táctiles/TV.
+1. **Rama y versión activa:** `v4-atelier` completado al 100% (**Bloques 1 al 5 · Fases W1–W10**); listo para merge `--no-ff` a `main` y tag `v4.0-atelier`.
+2. **Qué se completó en esta sesión (Bloque 5 · Fase W10):**
+   - Creado el validador final automatizado **`scripts/validate-18d.js`** que audita las 18 dimensiones WebAtelier v2.6.0 y separa validaciones estáticas comprobadas de mediciones pendientes en servidor real.
+   - Integrado `validate-18d.js` como tercer gate en **`.github/workflows/qa-build.yml`** (junto a `build_portable.py` y `anti-ai-dom-auditor.js`).
+   - Agregado enlace accesible **`skip-link`** (`Saltar al contenido`) en `index.html` y `styles/atelier-v4.css` para cerrar el criterio `CRITICAL_REJECT` de Accesibilidad WCAG 2.2 AA (Dimensión 10).
+   - Emitido reporte formal **`docs/memory/qa-report-18d.md`** y actualizado **`README.md`** a `OMEGA v4.0-atelier`.
 3. **Qué falta por ejecutar (Siguiente paso exacto):**
-   - **Bloque 5 (Fase W10 — Validación 18 dimensiones QA & Merge a `main`):** Ejecutar la auditoría completa de 18 dimensiones WebAtelier, cerrar memoria final y fusionar `v4-atelier` → `main` (dejando lista la Fase 15.3 para conectar el dominio del Student Pack).
-4. **Decisiones abiertas:** Dominio propio (Fase 15.3) se conecta tras fusionar `v4-atelier` → `main`.
-5. **Verificación pendiente por el usuario:** Aplicar `v4.0-block4` en rama `v4-atelier` desde Termux y verificar el check verde en GitHub Actions (`OMEGA QA & WebAtelier Anti-AI Gate`).
-6. **Riesgos conocidos:** Ninguno bloqueante; `core/formBridge.js` permanece intacto.
+   - Ejecutar el merge `v4-atelier` → `main` en Termux, devolver GitHub Pages a `main` y confirmar el check verde de los 3 gates en GitHub Actions.
+   - **Fase 15.3 (Student Pack):** Conectar dominio propio gratuito (`.me` / `.tech`) a GitHub Pages y actualizar URLs canónicas en `index.html`, `llms.txt`, `robots.txt` y `sitemap.xml`.
+4. **Decisiones abiertas:** Dominio definitivo a elegir en el GitHub Student Developer Pack (Fase 15.3) y eventual migración a Supabase/pasarela chilena (Fase 16, opcional).
+5. **Verificación pendiente por el usuario:** Correr el comando de Bloque 5 + merge a `main`, comprobar los 3 envíos nuevos en `Fundacion_Galgos_Formularios_Live` (y limpiar filas de prueba antes de la defensa) y pasar PageSpeed Insights sobre la URL en vivo.
+6. **Riesgos conocidos:** Ninguno bloqueante. `core/formBridge.js` mantiene su URL `/exec` intacta; `dist/index.html` ofrece respaldo 100% offline para la defensa oral.

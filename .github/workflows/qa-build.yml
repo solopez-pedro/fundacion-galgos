@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Setup Node.js (JS syntax & Anti-AI DOM audit)
+      - name: Setup Node.js (JS syntax, Anti-AI & 18D QA audit)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -28,3 +28,6 @@ jobs:
 
       - name: Run WebAtelier Anti-AI & Screen Hygiene Audit (W8-W9)
         run: node scripts/anti-ai-dom-auditor.js
+
+      - name: Run WebAtelier 18-Dimension Final Validation Gate (W10)
+        run: node scripts/validate-18d.js

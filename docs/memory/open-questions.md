@@ -1,4 +1,4 @@
-# Open Questions
+# Open Questions (Post-v4.0)
 
-- [ ] Definir el dominio exacto a reclamar con GitHub Student Developer Pack (`.me` / `.tech`) para Fase 15.3 tras el merge de `v4-atelier` → `main`.
-- [ ] Confirmar si en Fase 16 (opcional) se migrarán cuentas y pagos a Supabase + Reveniu/Flow.
+- [ ] **Fase 15.3 (Student Pack):** Elegir el dominio gratuito definitivo (ej. `.me` o `.tech`) para apuntarlo vía DNS/CNAME a GitHub Pages y actualizar `llms.txt`, `robots.txt`, `sitemap.xml` y JSON-LD.
+- [ ] **Fase 16 (Opcional):** Definir si tras el curso universitario se migrará a cuentas persistentes en Supabase + cobro real en CLP (Reveniu / Flow / Mercado Pago).
