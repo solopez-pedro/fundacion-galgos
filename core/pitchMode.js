@@ -142,7 +142,7 @@ export function renderPitchSheet() {
           </ul>
         </div>
         <div class="member-subcard">
-          <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Motor de Retención + Lealtad v3.3' : 'Retention + Loyalty Engine v3.3'}</span>
+          <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Motor de Retención + Lealtad v4.0-atelier' : 'Retention + Loyalty Engine v4.0-atelier'}</span>
           <ul class="member-rules-list">
             <li><strong>Escudo Mensual:</strong> $5k / $12k / $25k CLP (valor de un café diario).</li>
             <li><strong>Loyalty Guardrails:</strong> ${lang === 'es' ? '500 pts = $3k (mín. $20k, 1/pedido) o 1 Vacuna Solidaria.' : '500 pts = $3k ($20k min, 1/order) or 1 Solidarity Vaccine.'}</li>
@@ -300,7 +300,7 @@ export function renderPitchSheet() {
   body.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding-right:34px;">
       <div>
-        <span class="badge-pill coral">${lang === 'es' ? 'Pitch Mode 2.0 · Deck Ejecutivo (OMEGA v3.3)' : 'Pitch Mode 2.0 · Executive Deck (OMEGA v3.3)'}</span>
+        <span class="badge-pill coral">${lang === 'es' ? 'Pitch Mode 2.0 · Deck Ejecutivo (v4.0-atelier)' : 'Pitch Mode 2.0 · Executive Deck (v4.0-atelier)'}</span>
         <h2 style="font-size:1.55rem; margin:8px 0 4px;">${lang === 'es' ? 'Presentación Estratégica — Fundación Galgos Chile' : 'Executive Strategy Deck — Fundación Galgos Chile'}</h2>
       </div>
       <span class="micro-label" style="margin-top:6px;">Keys: P · 1–4 · Space · D · Esc</span>

@@ -1,0 +1,188 @@
+/* ==========================================================================
+   OMEGA v4.0-atelier ARCHITECTURAL LAYER (WebAtelier v2.6.0 · Fases W3–W5)
+   60-30-10 Editorial Discipline · Bento Asymmetric Grids · Concentric Bevels
+   ========================================================================== */
+
+/* 1. Hero Editorial Discipline — Replace 3-Color Rainbow Gradient with Single Petrol Accent */
+.hero {
+  padding: clamp(28px, 4vw, 52px) 0 clamp(32px, 4.5vw, 56px);
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 4.8vw, 3.85rem);
+  letter-spacing: -0.03em;
+}
+.hero h1 .accent-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--teal);
+}
+.hero-lead {
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.62;
+}
+
+/* Concentric Double-Bevel Hero KPI Chips & Quick Shield Widget */
+.kpi-chip {
+  background: #FFFFFF;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.shield-widget {
+  background: #FFFFFF;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow:
+    0 0 0 1px #FFFFFF inset,
+    0 0 0 6px var(--bevel-bg),
+    var(--glass-shadow);
+}
+.amt-btn {
+  min-height: 58px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  border: 1.5px solid transparent;
+}
+.amt-btn.active {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  box-shadow: 0 6px 16px rgba(11, 88, 91, 0.12);
+}
+.amt-btn.active strong {
+  color: var(--teal);
+}
+
+/* 2. Anti-Cliché Bento Asymmetric Grids (Desktop > 980px) */
+/* 4-Pillar Dock: 7/5 + 5/7 Editorial Bento Rhythm instead of 4 identical boxes */
+@media (min-width: 981px) {
+  #pillarsGrid.grid-4 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #pillarsGrid .pillar-card:nth-child(1) { grid-column: span 7; }
+  #pillarsGrid .pillar-card:nth-child(2) { grid-column: span 5; }
+  #pillarsGrid .pillar-card:nth-child(3) { grid-column: span 5; }
+  #pillarsGrid .pillar-card:nth-child(4) { grid-column: span 7; }
+
+  /* Featured Monthly Shield Plan gets wider editorial column (1fr / 1.18fr / 1fr) */
+  #plansGrid.grid-3 {
+    grid-template-columns: 1fr 1.18fr 1fr;
+    align-items: stretch;
+  }
+
+  /* Summer Campaign Events: Hero lead event spans 2 columns in Bento layout */
+  #summerEventsGrid.grid-3 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #summerEventsGrid .event-card {
+    grid-column: span 4;
+  }
+  #summerEventsGrid .event-card:first-child {
+    grid-column: span 8;
+  }
+  #summerEventsGrid .event-card:nth-child(2) {
+    grid-column: span 4;
+  }
+  #summerEventsGrid .event-card:nth-child(3),
+  #summerEventsGrid .event-card:nth-child(4),
+  #summerEventsGrid .event-card:nth-child(5) {
+    grid-column: span 4;
+  }
+  #summerEventsGrid .event-card:nth-child(6) {
+    grid-column: span 12;
+  }
+
+  /* Institutional Docs Bento Rhythm */
+  #institutionalDocsGrid.grid-3 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #institutionalDocsGrid .doc-card:nth-child(1),
+  #institutionalDocsGrid .doc-card:nth-child(4) {
+    grid-column: span 5;
+  }
+  #institutionalDocsGrid .doc-card:nth-child(2),
+  #institutionalDocsGrid .doc-card:nth-child(3),
+  #institutionalDocsGrid .doc-card:nth-child(5),
+  #institutionalDocsGrid .doc-card:nth-child(6) {
+    grid-column: span 3;
+  }
+  #institutionalDocsGrid .doc-card:nth-child(3),
+  #institutionalDocsGrid .doc-card:nth-child(6) {
+    grid-column: span 4;
+  }
+}
+
+/* 3. Subscription Plan Hierarchy (60-30-10 — Teal Primary, Clean Selected State) */
+.plan-card.featured {
+  background: linear-gradient(165deg, #FFFFFF 0%, #F1F8F7 100%);
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 0 5px rgba(11, 88, 91, 0.06), var(--glass-shadow);
+}
+.plan-card.selected-tier {
+  border-color: var(--teal-bright);
+  box-shadow: 0 0 0 4px rgba(11, 88, 91, 0.14), var(--glass-shadow);
+}
+.plan-ribbon {
+  background: var(--teal);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(11, 88, 91, 0.20);
+}
+
+/* 4. Pillar Icons — Neutral Ground with Semantic Distinction Only for Alerts */
+.pillar-icon {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-radius: var(--radius-md);
+}
+.pillar-icon.coral { background: var(--coral-soft); color: var(--coral-deep); }
+.pillar-icon.aqua { background: var(--teal-soft); color: var(--teal); }
+.pillar-icon.danger { background: var(--danger-soft); color: var(--danger); }
+
+/* 5. Nested Concentric Sub-Cards (R_inner = 12px inside 20px parent) */
+.member-subcard,
+.pitch-box,
+.roadmap-step,
+.timeline-card,
+.clinic-card,
+.ruc-step,
+.coffee-card,
+.impact-readout,
+.receipt-breakdown {
+  border-radius: var(--radius-md);
+  border-color: var(--glass-border);
+}
+
+.coffee-card {
+  min-height: 88px;
+  text-align: left;
+}
+.coffee-card.active {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+/* 6. Interactive Filter Chips & FAQ Buttons (>= 44px Apple HIG Touch Compliance) */
+.faq-q,
+.coupon-chip,
+.filter-btn,
+[data-ev-filter],
+[data-doc-filter],
+[data-cat-filter],
+[data-pack-filter] {
+  min-height: var(--tap-min);
+}
+
+/* 7. Pitch Mode Executive Deck Clean Bento KPIs */
+.pitch-kpi-grid {
+  gap: 14px;
+}
+.pitch-box {
+  background: #FFFFFF;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 3px var(--bevel-bg);
+}
