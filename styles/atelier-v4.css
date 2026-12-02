@@ -1,0 +1,335 @@
+/* ==========================================================================
+   OMEGA v4.0-atelier ARCHITECTURAL LAYER (Bloques 2, 2.5 & 3 · Fases W3–W7)
+   60-30-10 Editorial Discipline · Bento Grids · Mobile Visual Polish · Motion
+   ========================================================================== */
+
+/* 1. Editorial Hero Framing (Visible on BOTH Mobile & Desktop) */
+.hero {
+  padding: clamp(24px, 4vw, 56px) 0 clamp(30px, 4.5vw, 56px);
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(9, 33, 41, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 33, 41, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 20%, transparent 80%);
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5.4vw, 3.9rem);
+  letter-spacing: -0.032em;
+  line-height: 1.07;
+}
+.hero h1 .accent-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--teal);
+  position: relative;
+  display: inline-block;
+}
+.hero h1 .accent-text::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.04em;
+  height: 0.14em;
+  border-radius: 999px;
+  background: var(--acid);
+  z-index: -1;
+  opacity: 0.85;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* Structured Architectural KPI Strip (2x2 Bento on Mobile, 4-up on Desktop) */
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.kpi-chip {
+  background: #FFFFFF;
+  border: 1px solid var(--glass-border);
+  border-top: 3px solid var(--teal);
+  box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+}
+.kpi-chip strong {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Editorial Quick Shield Card (Distinct Architectural Frame on Mobile & Desktop) */
+.shield-widget {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(11, 88, 91, 0.18);
+  border-top: 5px solid var(--teal);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 2.5vw, 28px);
+  box-shadow:
+    0 0 0 1px #FFFFFF inset,
+    0 0 0 6px var(--bevel-bg),
+    var(--glass-shadow);
+}
+.amt-btn {
+  min-height: 60px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  border: 1.5px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-apple),
+              border-color var(--dur-fast) ease,
+              background var(--dur-fast) ease,
+              box-shadow var(--dur-fast) ease;
+}
+.amt-btn:active { transform: scale(0.97); }
+.amt-btn.active {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-color: var(--teal-deep);
+  box-shadow: 0 8px 20px rgba(11, 88, 91, 0.22);
+}
+.amt-btn.active strong,
+.amt-btn.active small {
+  color: #FFFFFF;
+}
+
+/* 2. Anti-Cliché Bento Asymmetric Grids (Desktop > 980px) */
+@media (min-width: 981px) {
+  #pillarsGrid.grid-4 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #pillarsGrid .pillar-card:nth-child(1) { grid-column: span 7; }
+  #pillarsGrid .pillar-card:nth-child(2) { grid-column: span 5; }
+  #pillarsGrid .pillar-card:nth-child(3) { grid-column: span 5; }
+  #pillarsGrid .pillar-card:nth-child(4) { grid-column: span 7; }
+
+  #plansGrid.grid-3 {
+    grid-template-columns: 1fr 1.18fr 1fr;
+    align-items: stretch;
+  }
+
+  #summerEventsGrid.grid-3 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #summerEventsGrid .event-card { grid-column: span 4; }
+  #summerEventsGrid .event-card:first-child { grid-column: span 8; }
+  #summerEventsGrid .event-card:nth-child(2) { grid-column: span 4; }
+  #summerEventsGrid .event-card:nth-child(6) { grid-column: span 12; }
+
+  #institutionalDocsGrid.grid-3 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #institutionalDocsGrid .doc-card:nth-child(1),
+  #institutionalDocsGrid .doc-card:nth-child(4) { grid-column: span 5; }
+  #institutionalDocsGrid .doc-card:nth-child(2),
+  #institutionalDocsGrid .doc-card:nth-child(5) { grid-column: span 3; }
+  #institutionalDocsGrid .doc-card:nth-child(3),
+  #institutionalDocsGrid .doc-card:nth-child(6) { grid-column: span 4; }
+}
+
+/* Mobile Bento & Editorial Rhythm (<= 600px — Clearly Distinct from v3.7) */
+@media (max-width: 600px) {
+  .hero-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi-chip {
+    padding: 13px 14px;
+  }
+  .section-head {
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+  .section-head h2 {
+    font-size: 1.68rem;
+    letter-spacing: -0.028em;
+  }
+  #pillarsGrid.grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #pillarsGrid .pillar-card {
+    padding: 16px;
+  }
+  #pillarsGrid .pillar-card:first-child,
+  #pillarsGrid .pillar-card:last-child {
+    grid-column: span 2;
+  }
+  .plan-card.featured {
+    order: -1;
+  }
+}
+
+/* 3. Subscription Plan Hierarchy (60-30-10 — Teal Primary) */
+.plan-card.featured {
+  background: linear-gradient(165deg, #FFFFFF 0%, #F1F8F7 100%);
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 0 5px rgba(11, 88, 91, 0.06), var(--glass-shadow);
+}
+.plan-card.selected-tier {
+  border-color: var(--teal-bright);
+  box-shadow: 0 0 0 4px rgba(11, 88, 91, 0.14), var(--glass-shadow);
+}
+.plan-ribbon {
+  background: var(--teal);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(11, 88, 91, 0.20);
+}
+
+/* 4. Pillar Icons & Anti-AI Badge Restraint */
+.pillar-icon {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-radius: var(--radius-md);
+}
+.pillar-icon.coral { background: var(--coral-soft); color: var(--coral-deep); }
+.pillar-icon.aqua { background: var(--teal-soft); color: var(--teal); }
+.pillar-icon.danger { background: var(--danger-soft); color: var(--danger); }
+
+.section-head .badge-pill {
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--teal);
+  border-radius: 0;
+  padding: 2px 0 2px 10px;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+}
+
+/* 5. Concentric Sub-Cards (R_inner = 12px inside 20px parent) */
+.member-subcard,
+.pitch-box,
+.roadmap-step,
+.timeline-card,
+.clinic-card,
+.ruc-step,
+.coffee-card,
+.impact-readout,
+.receipt-breakdown {
+  border-radius: var(--radius-md);
+  border-color: var(--glass-border);
+}
+
+.coffee-card {
+  min-height: 88px;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-apple), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.coffee-card:active { transform: scale(0.98); }
+.coffee-card.active {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+/* 6. Interactive Filter Chips & FAQ Buttons (>= 44px Apple HIG Touch Compliance) */
+.faq-q,
+.coupon-chip,
+.filter-btn,
+[data-ev-filter],
+[data-doc-filter],
+[data-cat-filter],
+[data-pack-filter] {
+  min-height: var(--tap-min);
+}
+
+/* 7. Bloque 3 · Live Chilean Currency Input UX (.clp-input-wrap) */
+.clp-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.clp-prefix {
+  position: absolute;
+  left: 14px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--teal);
+  pointer-events: none;
+  user-select: none;
+}
+.clp-suffix {
+  position: absolute;
+  right: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  pointer-events: none;
+  user-select: none;
+}
+.clp-input-wrap input[data-clp-input] {
+  padding-left: 34px;
+  padding-right: 52px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.clp-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.clp-hint.invalid {
+  color: var(--coral-deep);
+  font-weight: 600;
+}
+
+/* 8. Bloque 3 · Calibrated Micro-Motion & View Transitions API */
+.atelier-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.42s var(--ease-apple), transform 0.42s var(--ease-apple);
+}
+.atelier-reveal.atelier-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* 9. Pitch Mode Executive Deck Clean Bento KPIs */
+.pitch-kpi-grid { gap: 14px; }
+.pitch-box {
+  background: #FFFFFF;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 3px var(--bevel-bg);
+}
+
+/* 10. WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
+.skip-link{position:fixed;top:-120px;left:16px;z-index:1500;padding:12px 18px;min-height:44px;border-radius:999px;background:var(--teal);color:#FFFFFF;font-weight:700;text-decoration:none;box-shadow:var(--focus-ring);transition:top 160ms ease;}
+.skip-link:focus{top:16px;}

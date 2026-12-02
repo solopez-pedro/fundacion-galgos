@@ -1,0 +1,51 @@
+# Fundación Galgos Chile — Monthly Shield & Loyalty Fundraising Hub (OMEGA v4.0-atelier)
+
+> Bilingual (EN | ES) interactive web platform designed to convert sporadic one-time donations into predictable recurring monthly subscriptions ("Escudo Mensual") for rescued racing greyhounds in Chile, raising donor retention from 35% to 65% and covering 100% of the $1,102,500 CLP/month veterinary baseline at 210 active monthly guardians.
+
+- Canonical Live URL: https://solopez-pedro.github.io/fundacion-galgos/
+- Oral Defense Launch URL (EN + Demo State + Pitch Deck): https://solopez-pedro.github.io/fundacion-galgos/?lang=en&demo=1&pitch=thesis
+- Official Organization Reference: https://galgos.cl/
+- Legal Framework: Ley 21.020 (Tenencia Responsable de Mascotas y Animales de Compañía, Chile) & Art. 291 bis Código Penal
+- Entity References: https://www.wikidata.org/wiki/Q4824869 (Greyhound), https://www.wikidata.org/wiki/Q298 (Chile)
+- Author & Capstone Context: Pedro López (`solopez-pedro`), Ingeniería Comercial, Universidad de O'Higgins (UOH · ENG1205-5)
+
+## Core Mission & Financial Baseline
+
+Fundación Galgos Chile was founded in 2018 in Quilicura, Santiago following the emergency rescue of Merlín, a severely malnourished greyhound given a 3-month medical prognosis. Over 500 greyhounds are abandoned annually in Chile due to illegal track racing and rural hunting.
+
+- Full-Coverage Monthly Care Target: $2,450,000 CLP / month
+- Veterinary & Rehabilitation Baseline (45%): $1,102,500 CLP / month (covered 100% by 210 active monthly guardians)
+- Food & Zero-Cost Foster Support (28%): $686,000 CLP / month
+- Legal RUC & Regional Rescue Transport (15%): $367,500 CLP / month
+- Digital Retention & Merch Operations (12%): $294,000 CLP / month
+
+## Recurring Membership Tiers ("Escudo Mensual")
+
+1. **Galgo Friend ($5,000 CLP/month):** Covers 1 monthly antiparasitic cycle and microchip tracking. Does not unlock the 15% boutique discount.
+2. **Galgo Guardian ($12,000 CLP/month — Core Tier):** Funds high-protein sighthound nutrition, unlocks automatic 15% OFF across all boutique gear, and grants a 1.5x loyalty points multiplier.
+3. **Pack Protector ($25,000 CLP/month):** Funds sighthound-safe anesthesia (propofol/isoflurane) and clinical surgeries, unlocks 15% OFF in the boutique, and grants a 2.0x loyalty points multiplier.
+4. **Custom CLP Contributions:** Donors may enter any custom amount from $1,000 CLP via live Chilean thousands-formatted input (`15.000`), automatically unlocking the 15% boutique benefit at $12,000 CLP/month or above.
+
+## Loyalty Engine ("Puntos Galgo") & Margin Guardrails
+
+- Earning Rate: 10 points per $1,000 CLP net purchase (multiplied by 1.0x, 1.5x, or 2.0x by membership tier).
+- Margin Guardrails: Maximum 1 coupon per order; minimum cart subtotal of $20,000 CLP required to redeem the 500-point $3,000 CLP discount coupon; zero-cash-leakage solidarity reward (600 points = 1 clinical vaccine funded directly).
+
+## Live Operational Workflows (Zero Dead UI)
+
+All 7 citizen and supporter forms connect directly to a live Google Sheets ledger (`Respuestas` + automated `Resumen` KPI dashboard) with automatic offline `localStorage` fallback:
+
+1. Confidential Abuse & Illegal Racing Alert (`danger_alert_ley21020`) with Fiscalía RUC tracking
+2. Zero-Cost Foster Home & Volunteer Squad Application (`foster_application`)
+3. Sighthound Adoption Application (`adoption_application`)
+4. Corporate Social Responsibility (CSR) Sponsorship Pledge (`csr_pledge`)
+5. Monthly Shield Subscription & One-Time Gift Intent (`subscription_intent`, `onetime_gift_intent`)
+6. Concept Boutique Order (`boutique_order`)
+7. `#RunFreeArt2026` Community Art Contest Entry (`art_contest_entry`)
+
+## Sighthound Clinical & Care Facts (FAQ Summary)
+
+- Greyhounds have ~4% body fat, require indoor living with thermal coats in winter, and sleep 16–18 hours per day ("45 mph couch potatoes").
+- Normal sighthound hematocrit (PCV) is 50–65% (higher than standard canine breeds).
+- Safe anesthesia requires propofol induction and isoflurane/sevoflurane maintenance (avoiding thiopental/slow-metabolized barbiturates).
+- Anti-slip Martingale collars are mandatory because a sighthound's head is narrower than its muscular neck.

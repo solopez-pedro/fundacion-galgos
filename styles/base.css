@@ -1,11 +1,22 @@
 /* ==========================================================================
-   BASE, LIGHT THEME 2.0 LUMINOUS CANVAS & RESPONSIVE GRID SYSTEM
+   BASE, CALM 60-30-10 CANVAS, NATIVE MOBILE & 10-FOOT TV UI (OMEGA v4.0)
    ========================================================================== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
 
 ::selection {
-  background: var(--acid-bright);
+  background: var(--acid-soft);
   color: var(--text-primary);
 }
 
@@ -14,60 +25,86 @@ body {
   font-weight: 400;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  line-height: 1.58;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 body.no-scroll { overflow: hidden; }
 
-/* Top Hairline Reading Progress Bar */
+/* Top Hairline Reading Progress Bar (Single-Accent 60-30-10) */
 .scroll-progress {
   position: fixed;
   top: 0; left: 0;
   height: 3px;
   width: 0%;
   z-index: 1200;
-  background: linear-gradient(90deg, var(--teal) 0%, var(--aqua) 55%, var(--acid) 100%);
+  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%);
   pointer-events: none;
   transition: width 0.08s linear;
 }
 
-/* Light Theme 2.0 Multi-Layered Botanical Daylight Aura */
+/* Calm 60% Alabaster Daylight Canvas (Minimal Editorial Mist, Zero Rainbow Clutter) */
 .ambient-canvas {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 90% 6%, rgba(196, 240, 82, 0.22) 0%, transparent 36%),
-    radial-gradient(circle at 6% 14%, rgba(255, 168, 118, 0.16) 0%, transparent 38%),
-    radial-gradient(circle at 86% 48%, rgba(45, 212, 191, 0.14) 0%, transparent 40%),
-    radial-gradient(circle at 12% 78%, rgba(167, 243, 208, 0.16) 0%, transparent 40%),
-    radial-gradient(circle at 62% 94%, rgba(254, 215, 170, 0.14) 0%, transparent 38%),
-    linear-gradient(180deg, #FFFFFF 0%, #F9FCFA 48%, #FFFFFF 100%);
+    radial-gradient(circle at 88% 8%, rgba(11, 88, 91, 0.055) 0%, transparent 38%),
+    radial-gradient(circle at 10% 82%, rgba(11, 88, 91, 0.04) 0%, transparent 42%),
+    linear-gradient(180deg, #FCFDFC 0%, #F5F9F8 52%, #FCFDFC 100%);
 }
 
 h1, h2, h3, h4, .display-font {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.024em;
-  line-height: 1.14;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-input, select, textarea { font-family: inherit; color: var(--text-primary); }
+p {
+  text-wrap: pretty;
+}
+
+/* Tabular Figures for All KPIs, CLP Amounts & Timers */
+.kpi-chip strong,
+.plan-price,
+.pitch-box strong,
+.origin-stat strong,
+.amt-btn strong,
+#pitchTimerDisplay,
+#cartDrawerTotal,
+#bagSubtotalVal {
+  font-variant-numeric: tabular-nums;
+}
+
+a { color: inherit; text-decoration: none; touch-action: manipulation; }
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  touch-action: manipulation;
+}
+input, select, textarea {
+  font-family: inherit;
+  color: var(--text-primary);
+  font-size: var(--input-font-min);
+}
 img, svg, canvas { max-width: 100%; }
 
 .container {
   width: 100%;
   max-width: 1220px;
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0 clamp(16px, 3vw, 28px);
 }
 
 section {
@@ -82,7 +119,7 @@ main > section + section::before {
   transform: translateX(-50%);
   width: min(1140px, 88vw);
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(11, 88, 91, 0.09), transparent);
+  background: linear-gradient(90deg, transparent, rgba(9, 33, 41, 0.085), transparent);
 }
 
 .section-head {
@@ -90,46 +127,77 @@ main > section + section::before {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
   flex-wrap: wrap;
 }
 
 .section-head h2 {
-  font-size: clamp(1.7rem, 3.1vw, 2.48rem);
-  margin-top: 10px;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  margin-top: 8px;
 }
 
 .section-head p {
   color: var(--text-secondary);
-  max-width: 530px;
-  font-size: 0.96rem;
+  max-width: 540px;
+  font-size: clamp(0.94rem, 1.1vw, 1rem);
 }
 
+/* Standard & Bento Asymmetric Grid Primitives */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.bento-asymmetric { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
 
 .micro-label {
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.085em;
   color: var(--text-muted);
 }
 
+/* High-Contrast Keyboard & 10-Foot TV / D-Pad Focus Ring */
 :focus-visible {
-  outline: 2.5px solid var(--teal);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  transition: box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-apple);
+}
+
+/* Smart TV / 10-Foot UI (>= 1920px or TV coarse pointer) */
+@media (min-width: 1920px) {
+  html { font-size: 18px; }
+  .container { max-width: 1520px; }
+  :focus-visible {
+    box-shadow: var(--focus-ring-tv);
+    transform: scale(1.02);
+  }
+}
+
+/* Mandatory Accessibility Motion Guard */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 980px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
+  .bento-asymmetric { grid-template-columns: 1fr; }
 }
+
 @media (max-width: 600px) {
-  .container { padding: 0 15px; }
   .grid-4 { grid-template-columns: 1fr; }
-  section { padding: 2.15rem 0; }
-  body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+  section { padding: 2.25rem 0; }
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
 }

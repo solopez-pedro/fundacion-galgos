@@ -1,13 +1,13 @@
-name: OMEGA QA & Portable Build
+name: OMEGA QA & WebAtelier Anti-AI Gate
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, v4-atelier ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, v4-atelier ]
 
 jobs:
-  qa-and-build:
+  qa-and-anti-ai-audit:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,10 +18,16 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Setup Node.js (for JS syntax check)
+      - name: Setup Node.js (JS syntax, Anti-AI & 18D QA audit)
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Run build_portable.py & QA Gate
+      - name: Run build_portable.py & Bundle QA Gate
         run: python build_portable.py
+
+      - name: Run WebAtelier Anti-AI & Screen Hygiene Audit (W8-W9)
+        run: node scripts/anti-ai-dom-auditor.js
+
+      - name: Run WebAtelier 18-Dimension Final Validation Gate (W10)
+        run: node scripts/validate-18d.js

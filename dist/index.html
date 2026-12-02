@@ -14,6 +14,7 @@
 
 
 
+
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Fundación Galgos Chile — Monthly Shield & Loyalty Hub" />
@@ -21,98 +22,224 @@
   <meta property="og:url" content="https://solopez-pedro.github.io/fundacion-galgos/" />
   <meta property="og:image" content="https://solopez-pedro.github.io/fundacion-galgos/assets/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NGO",
+      "@id": "https://solopez-pedro.github.io/fundacion-galgos/#organization",
+      "name": "Fundación Galgos Chile",
+      "alternateName": "Galgos Chile",
+      "url": "https://solopez-pedro.github.io/fundacion-galgos/",
+      "logo": "https://solopez-pedro.github.io/fundacion-galgos/assets/favicon.svg",
+      "image": "https://solopez-pedro.github.io/fundacion-galgos/assets/og-preview.png",
+      "foundingDate": "2018",
+      "description": "Organización chilena sin fines de lucro dedicada al rescate, rehabilitación veterinaria, hogares temporales costo cero, defensa legal bajo Ley 21.020 y adopción responsable de galgos.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Chile",
+        "sameAs": "https://www.wikidata.org/wiki/Q298"
+      },
+      "knowsAbout": [
+        "Greyhound rescue and rehabilitation",
+        "Ley 21.020 Tenencia Responsable Chile",
+        "Sighthound veterinary anesthesia and hematocrit protocols",
+        "Recurring donor retention models"
+      ],
+      "sameAs": [
+        "https://galgos.cl/",
+        "https://github.com/solopez-pedro/fundacion-galgos"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://solopez-pedro.github.io/fundacion-galgos/#website",
+      "url": "https://solopez-pedro.github.io/fundacion-galgos/",
+      "name": "Fundación Galgos Chile — Monthly Shield & Loyalty Hub",
+      "inLanguage": [
+        "en",
+        "es"
+      ],
+      "publisher": {
+        "@id": "https://solopez-pedro.github.io/fundacion-galgos/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://solopez-pedro.github.io/fundacion-galgos/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can a rescued greyhound live happily in an apartment? / ¿Puede un galgo rescatado vivir feliz en un departamento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Despite reaching 45 mph on a track, greyhounds sleep 16–18 hours a day and only need two calm 20-minute leash walks daily, adapting comfortably to apartments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is an anti-slip Martingale collar mandatory? / ¿Por qué es obligatorio el collar Martingale anti-escape?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A sighthound's head is narrower than its muscular neck, allowing regular buckle collars to slide off if startled. A Martingale collar tightens gently to prevent escape without choking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Zero-Cost Foster Care (Hogar Temporal Costo Cero) cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fundación Galgos Chile covers 100% of high-protein food, antiparasitics, veterinary clinic visits, Martingale gear, and thermal coats while foster families offer a safe indoor space for 30–60 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which monthly plans unlock the 15% Boutique discount? / ¿Qué planes mensuales desbloquean el 15% OFF en la Tienda?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Galgo Guardian ($12.000 CLP/mo) and Pack Protector ($25.000 CLP/mo) automatically activate 15% OFF across all boutique gear and tees. Galgo Friend ($5.000 CLP/mo) and One-Time gifts do not include the store perk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I pause or cancel my monthly shield anytime? / ¿Puedo pausar o cancelar mi escudo mensual cuando quiera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with zero lock-in contracts. Supporters receive quarterly open-book CLP reports showing how funds sustain the $1.102.500 CLP/mo veterinary baseline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I report a greyhound in danger or illegal racing under Ley 21.020?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gather clear photos or video with exact location safely, file a formal report at Carabineros or PDI BIDEMA under Ley 21.020 to obtain a Fiscalía RUC number, and log it in the confidential alert portal."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <style>
 /* --- styles/tokens.css --- */
 /* ==========================================================================
-   DESIGN TOKENS — LIGHT THEME 2.0 ("TEMA CLARO 2.0" · OMEGA v3.5)
-   Luminous daylight alabaster canvas, layered glass elevation, WCAG AAA ink,
-   and crisp Petrol Teal, Chartreuse Lime, Warm Coral & Bright Aqua accents.
+   DESIGN TOKENS — OMEGA v4.0-atelier (WebAtelier v2.6.0 · Camino B)
+   Apple Minimalist Editorial · Strict 60-30-10 · Concentric Double-Bevel (n=4)
+   60% Alabaster Daylight Canvas · 30% Neutral Structure & AAA Ink · 10% Petrol Teal
    ========================================================================== */
 :root {
-  /* Light Theme 2.0 Layered Daylight Surfaces */
+  /* 60% — Daylight Alabaster Surfaces */
   --bg-canvas: #FCFDFC;
-  --bg-soft: #F3F8F6;
+  --bg-soft: #F3F7F6;
   --bg-elevated: #FFFFFF;
   --bg-deep: #092129;
 
-  /* Tactile Frosted Daylight Glass 2.0 */
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-bg-hover: rgba(255, 255, 255, 0.98);
+  /* 30% — Structural Glass & Neutral Elevation (Multi-Stop Calibrated Shadows) */
+  --glass-bg: rgba(255, 255, 255, 0.90);
+  --glass-bg-hover: rgba(255, 255, 255, 0.99);
   --glass-bg-strong: rgba(255, 255, 255, 0.97);
-  --glass-bg-subtle: rgba(246, 250, 248, 0.78);
+  --glass-bg-subtle: rgba(244, 248, 247, 0.84);
   --glass-blur: blur(26px) saturate(185%);
-  --glass-blur-card: blur(14px) saturate(160%);
+  --glass-blur-card: blur(12px) saturate(150%);
+  --glass-blur-liquid: blur(30px) saturate(195%);
   --glass-border: rgba(9, 33, 41, 0.085);
-  --glass-border-strong: rgba(9, 33, 41, 0.15);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(11, 88, 91, 0.03);
-  --glass-shadow: 0 22px 48px rgba(11, 88, 91, 0.085), 0 6px 16px rgba(9, 33, 41, 0.04);
-  --glass-shadow-soft: 0 10px 28px rgba(11, 88, 91, 0.055), 0 2px 8px rgba(9, 33, 41, 0.03);
+  --glass-border-strong: rgba(9, 33, 41, 0.16);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(9, 33, 41, 0.035);
+  --glass-shadow: 0 2px 4px rgba(9, 33, 41, 0.03), 0 12px 28px rgba(11, 88, 91, 0.07), 0 24px 52px rgba(9, 33, 41, 0.055);
+  --glass-shadow-soft: 0 1px 2px rgba(9, 33, 41, 0.03), 0 8px 20px rgba(11, 88, 91, 0.048);
 
-  /* Brand & Energy Accents (Calibrated for Bright Daylight Legibility) */
+  /* Concentric Double-Bevel System (n = 4px · R_outer = R_inner + pad) */
+  --bevel-pad: 8px;
+  --bevel-bg: rgba(9, 33, 41, 0.032);
+  --bevel-border: rgba(9, 33, 41, 0.075);
+
+  /* 10% — Single Primary Interactive Accent (Petrol Teal) */
   --teal: #0B585B;
   --teal-bright: #127B7E;
   --teal-deep: #073438;
-  --teal-soft: rgba(11, 88, 91, 0.09);
+  --teal-soft: rgba(11, 88, 91, 0.085);
 
+  /* Semantic-Only Tokens (Never Decorative Competing Accents) */
   --acid: #C4F052;
   --acid-bright: #DAFF75;
-  --acid-deep: #365200;
+  --acid-deep: #2E4700;
   --acid-ink: #092129;
-  --acid-soft: rgba(182, 232, 66, 0.25);
-  --acid-glow: 0 10px 24px rgba(154, 212, 34, 0.28);
+  --acid-soft: rgba(196, 240, 82, 0.22);
+  --acid-glow: 0 8px 20px rgba(154, 212, 34, 0.22);
 
-  --coral: #EA662E;
-  --coral-bright: #FF824D;
-  --coral-deep: #AC4113;
-  --coral-soft: rgba(234, 102, 46, 0.12);
-  --coral-glow: 0 10px 24px rgba(234, 102, 46, 0.24);
+  --coral: #D9551E;
+  --coral-bright: #EA662E;
+  --coral-deep: #9A370F;
+  --coral-soft: rgba(217, 85, 30, 0.10);
+  --coral-glow: 0 8px 20px rgba(217, 85, 30, 0.20);
 
   --aqua: #0D9D9C;
-  --aqua-soft: rgba(13, 157, 156, 0.11);
+  --aqua-soft: rgba(13, 157, 156, 0.09);
 
   --success: #15803D;
-  --success-soft: rgba(21, 128, 61, 0.11);
+  --success-soft: rgba(21, 128, 61, 0.10);
 
   --danger: #DC2626;
   --danger-soft: rgba(220, 38, 38, 0.10);
 
-  /* High-Contrast Daylight Ink (WCAG AA/AAA on White & Soft Mint) */
+  /* High-Contrast Daylight Ink (WCAG AA/AAA) */
   --text-primary: #092129;
-  --text-secondary: #33505B;
-  --text-muted: #58727D;
+  --text-secondary: #314C57;
+  --text-muted: #56707B;
 
-  /* Editorial & UI Typography Family (Public Google Fonts, Zero 404s) */
+  /* Editorial & UI Typography */
   --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Refined Geometric Radii */
+  /* Concentric Geometric Radii (n = 4px grid) */
   --radius-xl: 28px;
-  --radius-lg: 22px;
-  --radius-md: 16px;
-  --radius-sm: 12px;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
   --radius-pill: 999px;
 
+  /* Touch & Accessibility Invariants */
+  --tap-min: 44px;
+  --input-font-min: 1rem;
+  --focus-ring: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--teal);
+  --focus-ring-tv: 0 0 0 4px #FFFFFF, 0 0 0 8px var(--teal), 0 12px 28px rgba(11, 88, 91, 0.28);
+
   /* Spacing Rhythm */
-  --space-xs: 0.35rem;
+  --space-xs: 0.375rem;
   --space-sm: 0.75rem;
   --space-md: 1.25rem;
   --space-lg: 2rem;
-  --space-xl: 3.1rem;
+  --space-xl: clamp(2.5rem, 4.5vw, 3.75rem);
 
-  /* Motion */
+  /* Motion Curves */
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 240ms;
 }
 
 
 /* --- styles/base.css --- */
 /* ==========================================================================
-   BASE, LIGHT THEME 2.0 LUMINOUS CANVAS & RESPONSIVE GRID SYSTEM
+   BASE, CALM 60-30-10 CANVAS, NATIVE MOBILE & 10-FOOT TV UI (OMEGA v4.0)
    ========================================================================== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
 
 ::selection {
-  background: var(--acid-bright);
+  background: var(--acid-soft);
   color: var(--text-primary);
 }
 
@@ -121,60 +248,86 @@ body {
   font-weight: 400;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  line-height: 1.58;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 body.no-scroll { overflow: hidden; }
 
-/* Top Hairline Reading Progress Bar */
+/* Top Hairline Reading Progress Bar (Single-Accent 60-30-10) */
 .scroll-progress {
   position: fixed;
   top: 0; left: 0;
   height: 3px;
   width: 0%;
   z-index: 1200;
-  background: linear-gradient(90deg, var(--teal) 0%, var(--aqua) 55%, var(--acid) 100%);
+  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%);
   pointer-events: none;
   transition: width 0.08s linear;
 }
 
-/* Light Theme 2.0 Multi-Layered Botanical Daylight Aura */
+/* Calm 60% Alabaster Daylight Canvas (Minimal Editorial Mist, Zero Rainbow Clutter) */
 .ambient-canvas {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 90% 6%, rgba(196, 240, 82, 0.22) 0%, transparent 36%),
-    radial-gradient(circle at 6% 14%, rgba(255, 168, 118, 0.16) 0%, transparent 38%),
-    radial-gradient(circle at 86% 48%, rgba(45, 212, 191, 0.14) 0%, transparent 40%),
-    radial-gradient(circle at 12% 78%, rgba(167, 243, 208, 0.16) 0%, transparent 40%),
-    radial-gradient(circle at 62% 94%, rgba(254, 215, 170, 0.14) 0%, transparent 38%),
-    linear-gradient(180deg, #FFFFFF 0%, #F9FCFA 48%, #FFFFFF 100%);
+    radial-gradient(circle at 88% 8%, rgba(11, 88, 91, 0.055) 0%, transparent 38%),
+    radial-gradient(circle at 10% 82%, rgba(11, 88, 91, 0.04) 0%, transparent 42%),
+    linear-gradient(180deg, #FCFDFC 0%, #F5F9F8 52%, #FCFDFC 100%);
 }
 
 h1, h2, h3, h4, .display-font {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.024em;
-  line-height: 1.14;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-input, select, textarea { font-family: inherit; color: var(--text-primary); }
+p {
+  text-wrap: pretty;
+}
+
+/* Tabular Figures for All KPIs, CLP Amounts & Timers */
+.kpi-chip strong,
+.plan-price,
+.pitch-box strong,
+.origin-stat strong,
+.amt-btn strong,
+#pitchTimerDisplay,
+#cartDrawerTotal,
+#bagSubtotalVal {
+  font-variant-numeric: tabular-nums;
+}
+
+a { color: inherit; text-decoration: none; touch-action: manipulation; }
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  touch-action: manipulation;
+}
+input, select, textarea {
+  font-family: inherit;
+  color: var(--text-primary);
+  font-size: var(--input-font-min);
+}
 img, svg, canvas { max-width: 100%; }
 
 .container {
   width: 100%;
   max-width: 1220px;
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0 clamp(16px, 3vw, 28px);
 }
 
 section {
@@ -189,7 +342,7 @@ main > section + section::before {
   transform: translateX(-50%);
   width: min(1140px, 88vw);
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(11, 88, 91, 0.09), transparent);
+  background: linear-gradient(90deg, transparent, rgba(9, 33, 41, 0.085), transparent);
 }
 
 .section-head {
@@ -197,176 +350,232 @@ main > section + section::before {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 26px;
+  margin-bottom: 28px;
   flex-wrap: wrap;
 }
 
 .section-head h2 {
-  font-size: clamp(1.7rem, 3.1vw, 2.48rem);
-  margin-top: 10px;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  margin-top: 8px;
 }
 
 .section-head p {
   color: var(--text-secondary);
-  max-width: 530px;
-  font-size: 0.96rem;
+  max-width: 540px;
+  font-size: clamp(0.94rem, 1.1vw, 1rem);
 }
 
+/* Standard & Bento Asymmetric Grid Primitives */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.bento-asymmetric { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
 
 .micro-label {
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.085em;
   color: var(--text-muted);
 }
 
+/* High-Contrast Keyboard & 10-Foot TV / D-Pad Focus Ring */
 :focus-visible {
-  outline: 2.5px solid var(--teal);
-  outline-offset: 3px;
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  transition: box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-apple);
+}
+
+/* Smart TV / 10-Foot UI (>= 1920px or TV coarse pointer) */
+@media (min-width: 1920px) {
+  html { font-size: 18px; }
+  .container { max-width: 1520px; }
+  :focus-visible {
+    box-shadow: var(--focus-ring-tv);
+    transform: scale(1.02);
+  }
+}
+
+/* Mandatory Accessibility Motion Guard */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 980px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
+  .bento-asymmetric { grid-template-columns: 1fr; }
 }
+
 @media (max-width: 600px) {
-  .container { padding: 0 15px; }
   .grid-4 { grid-template-columns: 1fr; }
-  section { padding: 2.15rem 0; }
-  body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+  section { padding: 2.25rem 0; }
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
 }
 
 
 /* --- styles/components.css --- */
 /* ==========================================================================
-   LIGHT THEME 2.0 COMPONENTS (Glass 2.0, Navbar, Mobile Dock, Drawers, Modals)
-   OMEGA v3.5 — Performance-calibrated card blur + unified responsive breakpoints
+   COMPONENTS — OMEGA v4.0-atelier (Apple HIG · 60-30-10 · >=44px · >=16px)
    ========================================================================== */
 
+/* Concentric Double-Bevel Glass Card */
 .glass-card {
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur-card);
   -webkit-backdrop-filter: var(--glass-blur-card);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-soft);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.92) inset,
+    0 0 0 4px var(--bevel-bg),
+    var(--glass-shadow-soft);
   border-radius: var(--radius-lg);
   padding: 24px;
-  transition: transform 0.24s var(--ease-apple), border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+  transition: transform var(--dur-med) var(--ease-apple),
+              border-color var(--dur-med) ease,
+              background var(--dur-med) ease,
+              box-shadow var(--dur-med) ease;
 }
 
 .glass-card.interactive:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   background: var(--glass-bg-hover);
   border-color: rgba(11, 88, 91, 0.24);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 1) inset,
+    0 0 0 4px rgba(11, 88, 91, 0.045),
+    var(--glass-shadow);
 }
 
-/* Badges */
+/* Editorial Micro-Badges (Toned Down to Respect 60-30-10 Hierarchy) */
 .badge-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
+  gap: 6px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: var(--acid-soft);
-  color: var(--acid-deep);
-  border: 1px solid rgba(132, 189, 0, 0.30);
+  background: var(--bg-soft);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
 }
-.badge-pill.teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(11, 88, 91, 0.22); }
-.badge-pill.coral { background: var(--coral-soft); color: var(--coral-deep); border-color: rgba(234, 102, 46, 0.28); }
-.badge-pill.aqua { background: var(--aqua-soft); color: #0B7A79; border-color: rgba(13, 157, 156, 0.28); }
-.badge-pill.danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(220, 38, 38, 0.25); }
+.badge-pill.teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(11, 88, 91, 0.20); }
+.badge-pill.acid { background: var(--acid-soft); color: var(--acid-deep); border-color: rgba(132, 189, 0, 0.26); }
+.badge-pill.coral { background: var(--coral-soft); color: var(--coral-deep); border-color: rgba(217, 85, 30, 0.24); }
+.badge-pill.aqua { background: var(--teal-soft); color: var(--teal); border-color: rgba(11, 88, 91, 0.20); }
+.badge-pill.danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(220, 38, 38, 0.24); }
 
 .status-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #65A30D;
-  box-shadow: 0 0 8px rgba(101, 163, 13, 0.55);
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--teal);
   display: inline-block;
 }
 
-/* Buttons with Tactile Press Feedback */
+/* Buttons — Strict >= 44px Touch Height + Single Primary Accent */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
-  min-height: 44px;
+  padding: 11px 22px;
+  min-height: var(--tap-min);
   border-radius: var(--radius-pill);
   font-weight: 700;
-  font-size: 0.91rem;
-  transition: all 0.2s var(--ease-apple);
+  font-size: 0.92rem;
+  transition: transform var(--dur-fast) var(--ease-apple),
+              background var(--dur-fast) ease,
+              box-shadow var(--dur-fast) ease,
+              border-color var(--dur-fast) ease;
   white-space: nowrap;
 }
-.btn:active { transform: scale(0.98); }
+.btn:active { transform: scale(0.97); }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--teal-bright) 0%, var(--teal) 100%);
+  background: var(--teal);
   color: #FFFFFF;
-  box-shadow: 0 10px 24px rgba(11, 88, 91, 0.24), inset 0 1px 0 rgba(255,255,255,0.28);
+  box-shadow: 0 2px 4px rgba(11, 88, 91, 0.14), 0 10px 22px rgba(11, 88, 91, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
-.btn-primary:hover { background: linear-gradient(135deg, #168C90 0%, var(--teal-bright) 100%); transform: translateY(-2px); }
+.btn-primary:hover {
+  background: var(--teal-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(11, 88, 91, 0.18), 0 14px 28px rgba(11, 88, 91, 0.24);
+}
 
+/* Semantic Loyalty Confirmation Accent */
 .btn-acid {
-  background: linear-gradient(135deg, var(--acid-bright) 0%, var(--acid) 100%);
+  background: var(--acid);
   color: var(--acid-ink);
-  box-shadow: var(--acid-glow), inset 0 1px 0 rgba(255,255,255,0.8);
+  border: 1px solid rgba(9, 33, 41, 0.10);
+  box-shadow: var(--acid-glow), inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
-.btn-acid:hover { transform: translateY(-2px); filter: brightness(1.03); }
+.btn-acid:hover { transform: translateY(-1px); filter: brightness(1.03); }
 
+/* Semantic Urgency / Rescue Alert Accent */
 .btn-coral {
-  background: linear-gradient(135deg, var(--coral-bright) 0%, var(--coral) 100%);
+  background: var(--coral);
   color: #FFFFFF;
-  box-shadow: var(--coral-glow), inset 0 1px 0 rgba(255,255,255,0.34);
+  box-shadow: var(--coral-glow), inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }
-.btn-coral:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.btn-coral:hover { background: var(--coral-bright); transform: translateY(-1px); }
 
 .btn-glass {
-  background: rgba(255, 255, 255, 0.80);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border-strong);
   color: var(--text-primary);
-  box-shadow: var(--glass-highlight), 0 4px 12px rgba(9, 33, 41, 0.045);
+  box-shadow: var(--glass-highlight), 0 2px 8px rgba(9, 33, 41, 0.04);
 }
 .btn-glass:hover { background: #FFFFFF; border-color: var(--teal); color: var(--teal); }
 
-.btn-sm { padding: 8px 15px; min-height: 38px; font-size: 0.82rem; }
+/* Even compact buttons preserve 44px Apple HIG minimum touch target */
+.btn-sm {
+  padding: 8px 16px;
+  min-height: var(--tap-min);
+  font-size: 0.84rem;
+}
 
-/* Segmented Control */
+/* Segmented Control (44px accessible touch height) */
 .segmented {
   display: inline-flex;
   padding: 4px;
-  background: rgba(9, 33, 41, 0.065);
+  background: rgba(9, 33, 41, 0.055);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
   gap: 4px;
   max-width: 100%;
 }
 .seg-btn {
+  min-height: 40px;
   padding: 8px 16px;
   border-radius: var(--radius-pill);
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-secondary);
-  transition: all 0.22s var(--ease-apple);
+  transition: all var(--dur-med) var(--ease-apple);
 }
 .seg-btn.active {
   background: #FFFFFF;
   color: var(--text-primary);
-  box-shadow: 0 3px 10px rgba(9, 33, 41, 0.10);
+  box-shadow: 0 2px 8px rgba(9, 33, 41, 0.09);
 }
 
-/* Floating Light Glass 2.0 Navbar */
+/* Floating Daylight Glass Navbar */
 .navbar-wrap {
   position: sticky;
   top: 12px;
@@ -377,16 +586,16 @@ main > section + section::before {
   max-width: 1200px;
   margin: 0 auto;
   height: 64px;
-  padding: 0 14px 0 16px;
+  padding: 0 12px 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 14px 36px rgba(11, 88, 91, 0.085), 0 0 0 1px rgba(9, 33, 41, 0.05), inset 0 1px 0 #FFFFFF;
+  box-shadow: 0 12px 32px rgba(9, 33, 41, 0.075), 0 0 0 1px rgba(9, 33, 41, 0.05), inset 0 1px 0 #FFFFFF;
   border-radius: var(--radius-pill);
 }
 
@@ -398,6 +607,7 @@ main > section + section::before {
   font-size: 0.94rem;
   color: var(--text-primary);
   min-width: 0;
+  min-height: var(--tap-min);
 }
 .brand-name { white-space: nowrap; }
 .brand-sub {
@@ -415,29 +625,34 @@ main > section + section::before {
   gap: 2px;
 }
 .nav-link {
-  padding: 7px 11px;
+  padding: 9px 12px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
   border-radius: var(--radius-pill);
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--text-secondary);
-  transition: all 0.18s ease;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
   white-space: nowrap;
 }
-.nav-link:hover { color: var(--teal); background: rgba(11, 88, 91, 0.07); }
+.nav-link:hover { color: var(--teal); background: var(--teal-soft); }
 .nav-link.active { background: var(--teal); color: #FFFFFF; }
 
 .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
 .pitch-pill {
-  padding: 6px 10px;
+  min-height: 40px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   background: rgba(9, 33, 41, 0.045);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   border: 1px solid var(--glass-border);
-  transition: all 0.2s ease;
+  transition: all var(--dur-fast) ease;
   white-space: nowrap;
 }
 .pitch-pill:hover { background: var(--bg-deep); color: var(--acid-bright); border-color: var(--bg-deep); }
@@ -446,19 +661,20 @@ main > section + section::before {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 40px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: var(--teal-soft);
-  border: 1px solid rgba(11, 88, 91, 0.22);
+  border: 1px solid rgba(11, 88, 91, 0.20);
   color: var(--teal);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
-  transition: all 0.2s ease;
+  transition: all var(--dur-fast) ease;
 }
 .member-pill:hover { background: var(--teal); color: #FFFFFF; }
 .member-pts-chip {
-  padding: 1px 7px;
+  padding: 2px 7px;
   border-radius: var(--radius-pill);
   background: var(--acid);
   color: var(--acid-ink);
@@ -470,15 +686,16 @@ main > section + section::before {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 40px;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(9, 33, 41, 0.06);
+  background: rgba(9, 33, 41, 0.055);
   border: 1px solid var(--glass-border);
   font-size: 0.8rem;
   font-weight: 700;
 }
 .bag-count {
-  min-width: 20px; height: 20px; padding: 0 5px;
+  min-width: 22px; height: 22px; padding: 0 5px;
   border-radius: var(--radius-pill);
   background: var(--teal); color: #FFFFFF;
   font-size: 0.72rem; font-weight: 700;
@@ -489,17 +706,19 @@ main > section + section::before {
   display: inline-flex;
   padding: 3px;
   border-radius: var(--radius-pill);
-  background: rgba(9, 33, 41, 0.06);
+  background: rgba(9, 33, 41, 0.055);
   border: 1px solid var(--glass-border);
   gap: 2px;
 }
 .lang-btn {
-  padding: 4px 8px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 4px 9px;
   border-radius: var(--radius-pill);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-muted);
-  transition: all 0.18s ease;
+  transition: all var(--dur-fast) ease;
 }
 .lang-btn.active {
   background: #FFFFFF;
@@ -509,12 +728,13 @@ main > section + section::before {
 
 .menu-toggle {
   display: none;
-  width: 38px; height: 38px;
+  width: var(--tap-min);
+  height: var(--tap-min);
   border-radius: 50%;
-  background: rgba(9, 33, 41, 0.06);
+  background: rgba(9, 33, 41, 0.055);
   border: 1px solid var(--glass-border);
   align-items: center; justify-content: center;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
 }
 
 /* Mobile Floating Bottom Quick-Action Dock (<= 600px only) */
@@ -522,39 +742,45 @@ main > section + section::before {
   display: none;
 }
 
-/* Form Fields */
-.field { margin-bottom: 14px; }
+/* Form Fields — Strict >= 16px Font Size to Prevent Mobile Auto-Zoom */
+.field { margin-bottom: 16px; }
 .field label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-secondary);
   margin-bottom: 6px;
 }
 .field input, .field select, .field textarea {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.90);
+  min-height: var(--tap-min);
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
   border: 1.5px solid var(--glass-border-strong);
-  font-size: 0.92rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  font-size: 1rem; /* Strict 16px minimum */
+  line-height: 1.4;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none;
   border-color: var(--teal);
   background: #FFFFFF;
-  box-shadow: 0 0 0 4px rgba(11, 88, 91, 0.12);
+  box-shadow: 0 0 0 4px rgba(11, 88, 91, 0.14);
+}
+.field input::placeholder, .field textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.82;
 }
 
-/* Modals & Slide-Out Light Glass Sheets */
+/* Modals & Liquid Glass Slide-Out Sheets */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: 1100;
-  background: rgba(9, 33, 41, 0.34);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(9, 33, 41, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -569,12 +795,12 @@ main > section + section::before {
   max-height: 90dvh;
   overflow-y: auto;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur-liquid);
+  -webkit-backdrop-filter: var(--glass-blur-liquid);
   border: 1px solid #FFFFFF;
-  box-shadow: 0 28px 70px rgba(9, 33, 41, 0.20);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.24), 0 28px 70px rgba(9, 33, 41, 0.22);
   border-radius: var(--radius-xl);
-  padding: 26px;
+  padding: 28px;
   position: relative;
 }
 
@@ -583,10 +809,10 @@ main > section + section::before {
   max-width: 420px;
   height: 100%;
   overflow-y: auto;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: var(--glass-blur-liquid);
+  -webkit-backdrop-filter: var(--glass-blur-liquid);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   box-shadow: -16px 0 50px rgba(9, 33, 41, 0.16);
   border-radius: var(--radius-xl);
   padding: 22px;
@@ -595,17 +821,34 @@ main > section + section::before {
   justify-content: space-between;
 }
 
+/* Close & Qty Buttons — Strict 44x44px Touch Targets */
 .close-btn {
   position: absolute;
-  top: 16px; right: 16px;
-  width: 36px; height: 36px;
+  top: 14px; right: 14px;
+  width: var(--tap-min);
+  height: var(--tap-min);
   border-radius: 50%;
-  background: rgba(9, 33, 41, 0.07);
+  background: rgba(9, 33, 41, 0.065);
   color: var(--text-primary);
   font-weight: 700;
+  font-size: 1.05rem;
   display: inline-flex; align-items: center; justify-content: center;
+  transition: background var(--dur-fast) ease;
 }
 .close-btn:hover { background: rgba(9, 33, 41, 0.14); }
+
+.qty-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  border: 1px solid var(--glass-border-strong);
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 
 /* Toast */
 .toast {
@@ -615,11 +858,11 @@ main > section + section::before {
   z-index: 1300;
   background: var(--bg-deep);
   color: #FFFFFF;
-  border: 1px solid rgba(196, 240, 82, 0.55);
-  box-shadow: 0 18px 40px rgba(9, 33, 41, 0.30);
-  padding: 12px 22px;
+  border: 1px solid rgba(196, 240, 82, 0.45);
+  box-shadow: 0 18px 40px rgba(9, 33, 41, 0.28);
+  padding: 13px 22px;
   border-radius: var(--radius-pill);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 700;
   opacity: 0;
   transition: all 0.28s var(--ease-apple);
@@ -628,38 +871,46 @@ main > section + section::before {
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-/* Tablet Collapse Breakpoint (1140px prevents cramped desktop links on landscape tablets) */
+/* Liquid Glass Drawer Menu for Tablet & Mobile (<= 1140px) */
 @media (max-width: 1140px) {
   .nav-links {
     display: none;
     position: fixed;
     top: 84px; left: 14px; right: 14px;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
     flex-direction: column;
     align-items: stretch;
-    padding: 14px;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: var(--glass-blur);
-    border: 1px solid #FFFFFF;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 24px 50px rgba(9, 33, 41, 0.16);
-    gap: 4px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: var(--glass-blur-liquid);
+    -webkit-backdrop-filter: var(--glass-blur-liquid);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 0 0 4px rgba(9, 33, 41, 0.04), 0 24px 56px rgba(9, 33, 41, 0.18);
+    gap: 6px;
   }
   .nav-links.open { display: flex; }
-  .nav-link { padding: 11px 14px; font-size: 0.92rem; }
+  .nav-link {
+    min-height: var(--tap-min);
+    padding: 10px 16px;
+    font-size: 0.96rem;
+    border-radius: var(--radius-md);
+  }
   .menu-toggle { display: inline-flex; }
 }
 
-/* Mobile Narrow Phones (<= 600px): Unified 5-action dock with zero overflow */
+/* Narrow Mobile Phones (<= 600px): 44px-tall Liquid Glass Floating Dock */
 @media (max-width: 600px) {
   .navbar-wrap { top: 8px; padding: 0 10px; }
-  .navbar { height: 58px; padding: 0 10px 0 12px; gap: 6px; }
+  .navbar { height: 60px; padding: 0 10px 0 12px; gap: 6px; }
   .brand-sub { display: none; }
-  .brand-name { font-size: 0.86rem; }
-  .pitch-pill { padding: 6px 9px; font-size: 0.68rem; }
+  .brand-name { font-size: 0.88rem; }
+  .pitch-pill { padding: 6px 10px; font-size: 0.7rem; min-height: 40px; }
   .bag-pill, .member-pill { display: none; }
   .glass-card { padding: 18px; }
-  .glass-modal { padding: 20px 18px; border-radius: 22px; }
-  .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .glass-modal { padding: 22px 18px; border-radius: 22px; }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 
   .mobile-dock {
     position: fixed;
@@ -667,21 +918,21 @@ main > section + section::before {
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 950;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr 0.9fr 0.95fr 40px;
+    grid-template-columns: 1.08fr 0.95fr 0.9fr 0.95fr 44px;
     gap: 5px;
     padding: 6px;
     border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: var(--glass-blur-card);
-    -webkit-backdrop-filter: var(--glass-blur-card);
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: var(--glass-blur-liquid);
+    -webkit-backdrop-filter: var(--glass-blur-liquid);
     border: 1px solid rgba(255, 255, 255, 0.98);
     box-shadow: 0 14px 36px rgba(9, 33, 41, 0.16), 0 0 0 1px rgba(9, 33, 41, 0.06);
   }
   .dock-btn {
-    min-height: 40px;
+    min-height: var(--tap-min);
     padding: 0 6px;
     border-radius: var(--radius-pill);
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
@@ -699,7 +950,7 @@ main > section + section::before {
 @media (max-width: 390px) {
   .brand-name { max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
   .mobile-dock { left: 6px; right: 6px; gap: 4px; padding: 5px; }
-  .dock-btn { font-size: 0.68rem; padding: 0 4px; }
+  .dock-btn { font-size: 0.7rem; padding: 0 4px; }
 }
 
 
@@ -2147,9 +2398,348 @@ main > section:nth-of-type(n+4) {
   .poc-econ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+
+/* --- styles/atelier-v4.css --- */
+/* ==========================================================================
+   OMEGA v4.0-atelier ARCHITECTURAL LAYER (Bloques 2, 2.5 & 3 · Fases W3–W7)
+   60-30-10 Editorial Discipline · Bento Grids · Mobile Visual Polish · Motion
+   ========================================================================== */
+
+/* 1. Editorial Hero Framing (Visible on BOTH Mobile & Desktop) */
+.hero {
+  padding: clamp(24px, 4vw, 56px) 0 clamp(30px, 4.5vw, 56px);
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(9, 33, 41, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 33, 41, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 20%, transparent 80%);
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5.4vw, 3.9rem);
+  letter-spacing: -0.032em;
+  line-height: 1.07;
+}
+.hero h1 .accent-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--teal);
+  position: relative;
+  display: inline-block;
+}
+.hero h1 .accent-text::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.04em;
+  height: 0.14em;
+  border-radius: 999px;
+  background: var(--acid);
+  z-index: -1;
+  opacity: 0.85;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* Structured Architectural KPI Strip (2x2 Bento on Mobile, 4-up on Desktop) */
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+.kpi-chip {
+  background: #FFFFFF;
+  border: 1px solid var(--glass-border);
+  border-top: 3px solid var(--teal);
+  box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+}
+.kpi-chip strong {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Editorial Quick Shield Card (Distinct Architectural Frame on Mobile & Desktop) */
+.shield-widget {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(11, 88, 91, 0.18);
+  border-top: 5px solid var(--teal);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 2.5vw, 28px);
+  box-shadow:
+    0 0 0 1px #FFFFFF inset,
+    0 0 0 6px var(--bevel-bg),
+    var(--glass-shadow);
+}
+.amt-btn {
+  min-height: 60px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  border: 1.5px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-apple),
+              border-color var(--dur-fast) ease,
+              background var(--dur-fast) ease,
+              box-shadow var(--dur-fast) ease;
+}
+.amt-btn:active { transform: scale(0.97); }
+.amt-btn.active {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-color: var(--teal-deep);
+  box-shadow: 0 8px 20px rgba(11, 88, 91, 0.22);
+}
+.amt-btn.active strong,
+.amt-btn.active small {
+  color: #FFFFFF;
+}
+
+/* 2. Anti-Cliché Bento Asymmetric Grids (Desktop > 980px) */
+@media (min-width: 981px) {
+  #pillarsGrid.grid-4 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #pillarsGrid .pillar-card:nth-child(1) { grid-column: span 7; }
+  #pillarsGrid .pillar-card:nth-child(2) { grid-column: span 5; }
+  #pillarsGrid .pillar-card:nth-child(3) { grid-column: span 5; }
+  #pillarsGrid .pillar-card:nth-child(4) { grid-column: span 7; }
+
+  #plansGrid.grid-3 {
+    grid-template-columns: 1fr 1.18fr 1fr;
+    align-items: stretch;
+  }
+
+  #summerEventsGrid.grid-3 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #summerEventsGrid .event-card { grid-column: span 4; }
+  #summerEventsGrid .event-card:first-child { grid-column: span 8; }
+  #summerEventsGrid .event-card:nth-child(2) { grid-column: span 4; }
+  #summerEventsGrid .event-card:nth-child(6) { grid-column: span 12; }
+
+  #institutionalDocsGrid.grid-3 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #institutionalDocsGrid .doc-card:nth-child(1),
+  #institutionalDocsGrid .doc-card:nth-child(4) { grid-column: span 5; }
+  #institutionalDocsGrid .doc-card:nth-child(2),
+  #institutionalDocsGrid .doc-card:nth-child(5) { grid-column: span 3; }
+  #institutionalDocsGrid .doc-card:nth-child(3),
+  #institutionalDocsGrid .doc-card:nth-child(6) { grid-column: span 4; }
+}
+
+/* Mobile Bento & Editorial Rhythm (<= 600px — Clearly Distinct from v3.7) */
+@media (max-width: 600px) {
+  .hero-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi-chip {
+    padding: 13px 14px;
+  }
+  .section-head {
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+  .section-head h2 {
+    font-size: 1.68rem;
+    letter-spacing: -0.028em;
+  }
+  #pillarsGrid.grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #pillarsGrid .pillar-card {
+    padding: 16px;
+  }
+  #pillarsGrid .pillar-card:first-child,
+  #pillarsGrid .pillar-card:last-child {
+    grid-column: span 2;
+  }
+  .plan-card.featured {
+    order: -1;
+  }
+}
+
+/* 3. Subscription Plan Hierarchy (60-30-10 — Teal Primary) */
+.plan-card.featured {
+  background: linear-gradient(165deg, #FFFFFF 0%, #F1F8F7 100%);
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 0 5px rgba(11, 88, 91, 0.06), var(--glass-shadow);
+}
+.plan-card.selected-tier {
+  border-color: var(--teal-bright);
+  box-shadow: 0 0 0 4px rgba(11, 88, 91, 0.14), var(--glass-shadow);
+}
+.plan-ribbon {
+  background: var(--teal);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px rgba(11, 88, 91, 0.20);
+}
+
+/* 4. Pillar Icons & Anti-AI Badge Restraint */
+.pillar-icon {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-radius: var(--radius-md);
+}
+.pillar-icon.coral { background: var(--coral-soft); color: var(--coral-deep); }
+.pillar-icon.aqua { background: var(--teal-soft); color: var(--teal); }
+.pillar-icon.danger { background: var(--danger-soft); color: var(--danger); }
+
+.section-head .badge-pill {
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--teal);
+  border-radius: 0;
+  padding: 2px 0 2px 10px;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+}
+
+/* 5. Concentric Sub-Cards (R_inner = 12px inside 20px parent) */
+.member-subcard,
+.pitch-box,
+.roadmap-step,
+.timeline-card,
+.clinic-card,
+.ruc-step,
+.coffee-card,
+.impact-readout,
+.receipt-breakdown {
+  border-radius: var(--radius-md);
+  border-color: var(--glass-border);
+}
+
+.coffee-card {
+  min-height: 88px;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-apple), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.coffee-card:active { transform: scale(0.98); }
+.coffee-card.active {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+/* 6. Interactive Filter Chips & FAQ Buttons (>= 44px Apple HIG Touch Compliance) */
+.faq-q,
+.coupon-chip,
+.filter-btn,
+[data-ev-filter],
+[data-doc-filter],
+[data-cat-filter],
+[data-pack-filter] {
+  min-height: var(--tap-min);
+}
+
+/* 7. Bloque 3 · Live Chilean Currency Input UX (.clp-input-wrap) */
+.clp-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.clp-prefix {
+  position: absolute;
+  left: 14px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--teal);
+  pointer-events: none;
+  user-select: none;
+}
+.clp-suffix {
+  position: absolute;
+  right: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  pointer-events: none;
+  user-select: none;
+}
+.clp-input-wrap input[data-clp-input] {
+  padding-left: 34px;
+  padding-right: 52px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.clp-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.clp-hint.invalid {
+  color: var(--coral-deep);
+  font-weight: 600;
+}
+
+/* 8. Bloque 3 · Calibrated Micro-Motion & View Transitions API */
+.atelier-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.42s var(--ease-apple), transform 0.42s var(--ease-apple);
+}
+.atelier-reveal.atelier-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* 9. Pitch Mode Executive Deck Clean Bento KPIs */
+.pitch-kpi-grid { gap: 14px; }
+.pitch-box {
+  background: #FFFFFF;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 3px var(--bevel-bg);
+}
+
+/* 10. WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
+.skip-link{position:fixed;top:-120px;left:16px;z-index:1500;padding:12px 18px;min-height:44px;border-radius:999px;background:var(--teal);color:#FFFFFF;font-weight:700;text-decoration:none;box-shadow:var(--focus-ring);transition:top 160ms ease;}
+.skip-link:focus{top:16px;}
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="ambient-canvas" aria-hidden="true"></div>
 
@@ -2191,7 +2781,7 @@ main > section:nth-of-type(n+4) {
     </header>
   </div>
 
-  <main>
+  <main id="main-content">
     <!-- HERO -->
     <section id="top" class="hero">
       <div class="container">
@@ -5011,6 +5601,152 @@ async function submitToFormBridge(formType, payload) {
   }
 }
 
+/* --- core/inputUX.js --- */
+/* ==========================================================================
+   INPUT UX ENGINE — OMEGA v4.0-atelier (WebAtelier Fase W6)
+   Live Chilean thousands formatting (20.000), strict beforeinput digit guard,
+   inputmode="numeric" enforcement, and zero hardcoded example values.
+   ========================================================================== */
+function formatChileanInt(value) {
+  const digits = String(value ?? '').replace(/\D+/g, '');
+  if (!digits) return '';
+  const clean = digits.replace(/^0+(?=\d)/, '');
+  return clean.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+function parseChileanInt(str) {
+  const digits = String(str ?? '').replace(/\D+/g, '');
+  if (!digits) return 0;
+  const num = parseInt(digits, 10);
+  return Number.isFinite(num) ? num : 0;
+}
+function bindChileanNumericInput(inputEl, opts = {}) {
+  if (!inputEl || inputEl.dataset.atelierNumericBound === '1') return;
+  inputEl.dataset.atelierNumericBound = '1';
+
+  const maxDigits = Number(opts.maxDigits || inputEl.dataset.maxDigits || 9);
+
+  // Enforce WebAtelier W6: never type="number" for monetary/formatted numeric fields
+  if (inputEl.type === 'number') {
+    try { inputEl.type = 'text'; } catch {}
+  }
+  inputEl.setAttribute('inputmode', 'numeric');
+  inputEl.setAttribute('autocomplete', 'off');
+  inputEl.setAttribute('spellcheck', 'false');
+
+  // Strict beforeinput interception: block letters, symbols, spaces & invalid paste
+  inputEl.addEventListener('beforeinput', (e) => {
+    const it = e.inputType || '';
+    if (it.startsWith('delete') || it.startsWith('history') || it === 'insertLineBreak') {
+      return;
+    }
+    const raw = typeof e.data === 'string'
+      ? e.data
+      : (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+
+    if (!raw) return;
+
+    if (it === 'insertFromPaste' || it === 'insertFromDrop') {
+      const pastedDigits = raw.replace(/\D+/g, '');
+      if (!pastedDigits) {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      const start = inputEl.selectionStart ?? inputEl.value.length;
+      const end = inputEl.selectionEnd ?? inputEl.value.length;
+      const nextRaw = inputEl.value.slice(0, start) + pastedDigits + inputEl.value.slice(end);
+      const nextDigits = nextRaw.replace(/\D+/g, '').slice(0, maxDigits);
+      inputEl.value = formatChileanInt(nextDigits);
+      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+
+    // Block any non-digit character on direct keystroke
+    if (/[^\d]/.test(raw)) {
+      e.preventDefault();
+      return;
+    }
+
+    // Enforce max digit cap when no selection is being replaced
+    const start = inputEl.selectionStart ?? inputEl.value.length;
+    const end = inputEl.selectionEnd ?? inputEl.value.length;
+    const currentDigits = inputEl.value.replace(/\D+/g, '');
+    const selectedDigits = inputEl.value.slice(start, end).replace(/\D+/g, '');
+    if (currentDigits.length - selectedDigits.length + raw.length > maxDigits) {
+      e.preventDefault();
+    }
+  });
+
+  // Live thousands formatting preserving right-aligned caret position
+  inputEl.addEventListener('input', () => {
+    const prev = inputEl.value;
+    const caret = inputEl.selectionStart ?? prev.length;
+    const digitsRightOfCaret = prev.slice(caret).replace(/\D+/g, '').length;
+
+    const rawDigits = prev.replace(/\D+/g, '').slice(0, maxDigits);
+    const formatted = formatChileanInt(rawDigits);
+
+    if (formatted !== prev) {
+      inputEl.value = formatted;
+      let newPos = formatted.length;
+      let seenDigits = 0;
+      for (let i = formatted.length - 1; i >= 0; i--) {
+        if (seenDigits === digitsRightOfCaret) {
+          newPos = i + 1;
+          break;
+        }
+        if (/\d/.test(formatted[i])) seenDigits++;
+        if (i === 0) newPos = 0;
+      }
+      try {
+        inputEl.setSelectionRange(newPos, newPos);
+      } catch {}
+    }
+
+    if (typeof opts.onChange === 'function') {
+      opts.onChange(parseChileanInt(formatted), formatted);
+    }
+  });
+}
+
+function bindRucSanitizer(inputEl) {
+  if (!inputEl || inputEl.dataset.atelierRucBound === '1') return;
+  inputEl.dataset.atelierRucBound = '1';
+  inputEl.addEventListener('beforeinput', (e) => {
+    const it = e.inputType || '';
+    if (it.startsWith('delete') || it.startsWith('history')) return;
+    if (typeof e.data === 'string' && /[^0-9kK-]/.test(e.data)) {
+      e.preventDefault();
+    }
+  });
+  inputEl.addEventListener('input', () => {
+    const clean = inputEl.value.toUpperCase().replace(/[^0-9K-]/g, '').slice(0, 14);
+    if (clean !== inputEl.value) inputEl.value = clean;
+  });
+}
+
+function scanAndBindInputs(root = document) {
+  root.querySelectorAll('input[data-clp-input], input[data-numeric-cl]').forEach(el => {
+    bindChileanNumericInput(el);
+  });
+  const rucEl = root.getElementById ? root.getElementById('alertRuc') : root.querySelector('#alertRuc');
+  if (rucEl) bindRucSanitizer(rucEl);
+}
+function initInputUX() {
+  scanAndBindInputs(document);
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    const mo = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.addedNodes && m.addedNodes.length) {
+          scanAndBindInputs(document);
+          break;
+        }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+}
+
 /* --- core/i18n.js --- */
 const DICT = {
   en: {
@@ -5568,6 +6304,23 @@ const FOCUSABLE_SELECTOR = [
   'textarea:not([disabled])',
   '[tabindex]:not([tabindex="-1"])'
 ].join(', ');
+
+function prefersReducedMotion() {
+  return typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function withViewTransition(fn) {
+  if (typeof document !== 'undefined'
+      && typeof document.startViewTransition === 'function'
+      && !prefersReducedMotion()) {
+    try {
+      document.startViewTransition(() => fn());
+      return;
+    } catch {}
+  }
+  fn();
+}
 function onOverlayClose(fn) {
   closeHooks.add(fn);
 }
@@ -5627,6 +6380,31 @@ function closeAllOverlays() {
     lastFocusedEl.focus({ preventScroll: true });
     lastFocusedEl = null;
   }
+}
+
+function initScrollReveal() {
+  const targets = Array.from(document.querySelectorAll('main > section:not(:first-child)'));
+  if (!targets.length || prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('atelier-revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+
+  targets.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      sec.classList.add('atelier-revealed');
+    } else {
+      sec.classList.add('atelier-reveal');
+      io.observe(sec);
+    }
+  });
 }
 function initGlobalUI() {
   document.querySelectorAll('.backdrop').forEach(bg => {
@@ -5710,6 +6488,8 @@ function initGlobalUI() {
 
     targets.forEach(t => io.observe(t.section));
   }
+
+  initScrollReveal();
 }
 
 /* --- core/pitchMode.js --- */
@@ -5845,7 +6625,7 @@ function renderPitchSheet() {
           </ul>
         </div>
         <div class="member-subcard">
-          <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Motor de Retención + Lealtad v3.3' : 'Retention + Loyalty Engine v3.3'}</span>
+          <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Motor de Retención + Lealtad v4.0-atelier' : 'Retention + Loyalty Engine v4.0-atelier'}</span>
           <ul class="member-rules-list">
             <li><strong>Escudo Mensual:</strong> $5k / $12k / $25k CLP (valor de un café diario).</li>
             <li><strong>Loyalty Guardrails:</strong> ${lang === 'es' ? '500 pts = $3k (mín. $20k, 1/pedido) o 1 Vacuna Solidaria.' : '500 pts = $3k ($20k min, 1/order) or 1 Solidarity Vaccine.'}</li>
@@ -6003,7 +6783,7 @@ function renderPitchSheet() {
   body.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding-right:34px;">
       <div>
-        <span class="badge-pill coral">${lang === 'es' ? 'Pitch Mode 2.0 · Deck Ejecutivo (OMEGA v3.3)' : 'Pitch Mode 2.0 · Executive Deck (OMEGA v3.3)'}</span>
+        <span class="badge-pill coral">${lang === 'es' ? 'Pitch Mode 2.0 · Deck Ejecutivo (v4.0-atelier)' : 'Pitch Mode 2.0 · Executive Deck (v4.0-atelier)'}</span>
         <h2 style="font-size:1.55rem; margin:8px 0 4px;">${lang === 'es' ? 'Presentación Estratégica — Fundación Galgos Chile' : 'Executive Strategy Deck — Fundación Galgos Chile'}</h2>
       </div>
       <span class="micro-label" style="margin-top:6px;">Keys: P · 1–4 · Space · D · Esc</span>
@@ -6162,12 +6942,90 @@ function initPitchMode() {
 }
 
 /* --- modules/subscriptions.js --- */
+const MIN_CUSTOM_CLP = 1000;
+
 function getPlan(id) {
   return COMMERCE.plans.find(p => p.id === id) || COMMERCE.plans[1];
 }
 
-function getSelectedAmount(plan, mode) {
+function getSelectedAmount(plan, mode, customAmountCLP) {
+  const custom = Number(customAmountCLP) || 0;
+  if (custom >= MIN_CUSTOM_CLP) return custom;
   return mode === 'monthly' ? plan.monthlyCLP : plan.onetimeCLP;
+}
+
+function ensureCustomAmountField() {
+  const form = document.getElementById('membershipForm');
+  const planSelect = document.getElementById('donorPlanSelect');
+  if (!form || !planSelect) return null;
+
+  let input = document.getElementById('donorCustomAmountInput');
+  if (!input) {
+    const fieldWrap = document.createElement('div');
+    fieldWrap.className = 'field';
+    fieldWrap.id = 'customAmountFieldWrap';
+    fieldWrap.innerHTML = `
+      <label for="donorCustomAmountInput" id="customAmountLabel">Monto personalizado CLP (opcional)</label>
+      <div class="clp-input-wrap">
+        <span class="clp-prefix" aria-hidden="true">$</span>
+        <input id="donorCustomAmountInput" type="text" inputmode="numeric" autocomplete="off"
+               data-clp-input="1" data-max-digits="8" value="" placeholder="Ej. 15.000" />
+        <span class="clp-suffix" aria-hidden="true">CLP</span>
+      </div>
+      <div class="clp-hint" id="customAmountHint"></div>
+    `;
+    const planField = planSelect.closest('.field') || planSelect.parentElement;
+    planField.insertAdjacentElement('afterend', fieldWrap);
+    input = document.getElementById('donorCustomAmountInput');
+
+    bindChileanNumericInput(input, {
+      maxDigits: 8,
+      onChange: (num) => {
+        store.updateSilent(st => { st.customAmountCLP = num; });
+        updateCustomAmountReadouts();
+      }
+    });
+  }
+  return input;
+}
+
+function updateCustomAmountReadouts() {
+  const s = store.get();
+  const lang = getLang();
+  const plan = getPlan(s.selectedPlanId);
+  const isMonthly = s.billingMode === 'monthly';
+  const custom = Number(s.customAmountCLP) || 0;
+  const currentAmt = getSelectedAmount(plan, s.billingMode, custom);
+
+  const hintEl = document.getElementById('customAmountHint');
+  if (hintEl) {
+    if (custom > 0 && custom < MIN_CUSTOM_CLP) {
+      hintEl.className = 'clp-hint invalid';
+      hintEl.textContent = lang === 'es'
+        ? `Mínimo personalizado: $${formatChileanInt(MIN_CUSTOM_CLP)} CLP (usando monto del plan).`
+        : `Custom minimum: $${formatChileanInt(MIN_CUSTOM_CLP)} CLP (using selected tier).`;
+    } else if (custom >= MIN_CUSTOM_CLP) {
+      hintEl.className = 'clp-hint';
+      hintEl.textContent = lang === 'es'
+        ? `Monto activo: $${formatChileanInt(custom)} CLP (${isMonthly ? 'mensual' : 'único'}).`
+        : `Active amount: $${formatChileanInt(custom)} CLP (${isMonthly ? 'monthly' : 'one-time'}).`;
+    } else {
+      hintEl.className = 'clp-hint';
+      hintEl.textContent = lang === 'es'
+        ? 'Déjalo vacío para usar el monto del plan seleccionado.'
+        : 'Leave blank to use the selected plan amount.';
+    }
+  }
+
+  const submitBtn = document.getElementById('checkoutSubmitBtn');
+  if (submitBtn) {
+    submitBtn.textContent = isMonthly
+      ? `${lang === 'es' ? 'Registrar' : 'Register'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
+      : `${lang === 'es' ? 'Registrar Aporte Único' : 'Log One-Time Gift'} (${formatCLP(currentAmt)})`;
+    submitBtn.className = `btn ${isMonthly ? 'btn-primary' : 'btn-coral'}`;
+  }
+
+  updateWalletCardPreviewOnly();
 }
 
 function updateWalletCardPreviewOnly() {
@@ -6175,14 +7033,14 @@ function updateWalletCardPreviewOnly() {
   const lang = getLang();
   const plan = getPlan(s.selectedPlanId);
   const isMonthly = s.billingMode === 'monthly';
-  const currentAmt = getSelectedAmount(plan, s.billingMode);
+  const currentAmt = getSelectedAmount(plan, s.billingMode, s.customAmountCLP);
 
   const card = document.getElementById('walletCard');
   if (card) card.classList.toggle('onetime-style', !isMonthly);
 
   const perkLabel = !isMonthly
     ? (lang === 'es' ? 'Comprobante Único' : 'One-Time Receipt')
-    : (plan.hasStoreDiscount
+    : ((plan.hasStoreDiscount || currentAmt >= 12000)
         ? (s.memberDiscountActive && s.activeMemberTier === plan.id
             ? (lang === 'es' ? '15% OFF ACTIVO ✓' : '15% OFF ACTIVE ✓')
             : (lang === 'es' ? '15% OFF en Tienda' : '15% Boutique OFF'))
@@ -6225,7 +7083,7 @@ function renderSubscriptions() {
   const grid = document.getElementById('plansGrid');
   if (grid) {
     grid.innerHTML = COMMERCE.plans.map(p => {
-      const price = getSelectedAmount(p, s.billingMode);
+      const price = getSelectedAmount(p, s.billingMode, 0);
       const isSelected = p.id === s.selectedPlanId;
       const pName = pick(p.name);
       return `
@@ -6253,7 +7111,12 @@ function renderSubscriptions() {
 
     grid.querySelectorAll('[data-choose-plan]').forEach(btn => {
       btn.addEventListener('click', () => {
-        store.update(st => { st.selectedPlanId = btn.dataset.choosePlan; });
+        store.update(st => {
+          st.selectedPlanId = btn.dataset.choosePlan;
+          st.customAmountCLP = 0;
+        });
+        const customInput = document.getElementById('donorCustomAmountInput');
+        if (customInput) customInput.value = '';
         document.getElementById('checkoutCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     });
@@ -6261,7 +7124,6 @@ function renderSubscriptions() {
 
   const checkoutTitle = document.getElementById('checkoutTitle');
   const checkoutSub = document.getElementById('checkoutSub');
-  const submitBtn = document.getElementById('checkoutSubmitBtn');
   const planSelect = document.getElementById('donorPlanSelect');
   const dogSelect = document.getElementById('donorDogSelect');
   const nameInput = document.getElementById('donorNameInput');
@@ -6269,7 +7131,7 @@ function renderSubscriptions() {
 
   if (planSelect) {
     planSelect.innerHTML = COMMERCE.plans.map(p => {
-      const amt = getSelectedAmount(p, s.billingMode);
+      const amt = getSelectedAmount(p, s.billingMode, 0);
       const unit = isMonthly ? (lang === 'es' ? 'CLP/mes' : 'CLP/mo') : (lang === 'es' ? 'CLP único' : 'CLP once');
       return `<option value="${p.id}" ${p.id === s.selectedPlanId ? 'selected' : ''}>${pick(p.name)} ($${amt.toLocaleString('es-CL')} ${unit})</option>`;
     }).join('');
@@ -6282,10 +7144,24 @@ function renderSubscriptions() {
     dogSelect.value = s.selectedDogName;
   }
 
+  const customInput = ensureCustomAmountField();
+  const customLabel = document.getElementById('customAmountLabel');
+  if (customLabel) {
+    customLabel.textContent = lang === 'es'
+      ? 'Otro monto CLP (opcional)'
+      : 'Custom CLP amount (optional)';
+  }
+  if (customInput) {
+    customInput.placeholder = lang === 'es' ? 'Ej. 15.000' : 'e.g. 15.000';
+    if (document.activeElement !== customInput) {
+      const formatted = s.customAmountCLP ? formatChileanInt(s.customAmountCLP) : '';
+      if (customInput.value !== formatted) customInput.value = formatted;
+    }
+  }
+
   if (nameInput && document.activeElement !== nameInput && nameInput.value !== s.donorName) nameInput.value = s.donorName;
   if (emailInput && document.activeElement !== emailInput && emailInput.value !== s.donorEmail) emailInput.value = s.donorEmail;
 
-  const currentAmt = getSelectedAmount(plan, s.billingMode);
   if (checkoutTitle) {
     checkoutTitle.textContent = isMonthly
       ? (lang === 'es' ? 'Activa tu Escudo Mensual' : 'Activate Monthly Shield')
@@ -6295,23 +7171,16 @@ function renderSubscriptions() {
     checkoutSub.textContent = isMonthly
       ? (plan.hasStoreDiscount
           ? (lang === 'es'
-              ? 'Suma tu aporte real al simulador, genera tu Tarjeta PNG y desbloquea 15% OFF automático en la Tienda.'
-              : 'Updates your live simulator MRR, issues your Wallet Card PNG, and unlocks 15% OFF in the Boutique.')
+              ? 'Registra tu compromiso en línea, genera tu Tarjeta PNG y desbloquea 15% OFF automático en la Tienda.'
+              : 'Logs your live pledge, issues your Wallet Card PNG, and unlocks 15% OFF in the Boutique.')
           : (lang === 'es'
-              ? 'Suma tu aporte al simulador y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
-              : 'Updates your live simulator MRR and issues your Wallet Card PNG. Upgrade to Guardian ($12k) anytime for 15% OFF.'))
+              ? 'Registra tu compromiso y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
+              : 'Logs your live pledge and issues your Wallet Card PNG. Upgrade to Guardian ($12k) anytime for 15% OFF.'))
       : (lang === 'es'
           ? 'Registra un aporte aislado sin sumar suscriptores recurrentes ni activar el 15% OFF mensual.'
-          : 'Logs a single transfer receipt without adding a recurring subscriber or activating the 15% monthly boutique perk.');
-  }
-  if (submitBtn) {
-    submitBtn.textContent = isMonthly
-      ? `${lang === 'es' ? 'Activar' : 'Activate'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
-      : `${lang === 'es' ? 'Enviar Aporte Único' : 'Send One-Time Gift'} (${formatCLP(currentAmt)})`;
-    submitBtn.className = `btn ${isMonthly ? 'btn-primary' : 'btn-coral'}`;
+          : 'Logs a single transfer commitment without adding a recurring subscriber or activating the 15% monthly boutique perk.');
   }
 
-  // Daily Coffee Equivalence Strip ("lo que un café diario cuesta")
   const coffeeEl = document.getElementById('coffeeEquivGrid');
   if (coffeeEl) {
     const unitLbl = lang === 'es' ? 'CLP/mes' : 'CLP/mo';
@@ -6344,21 +7213,25 @@ function renderSubscriptions() {
     `).join('');
     coffeeEl.querySelectorAll('[data-coffee-plan]').forEach(btn => {
       btn.addEventListener('click', () => {
-        store.update(st => { st.billingMode = 'monthly'; st.selectedPlanId = btn.dataset.coffeePlan; });
+        store.update(st => {
+          st.billingMode = 'monthly';
+          st.selectedPlanId = btn.dataset.coffeePlan;
+          st.customAmountCLP = 0;
+        });
       });
     });
   }
 
-  updateWalletCardPreviewOnly();
+  updateCustomAmountReadouts();
 
   const receipt = document.getElementById('onetimeReceiptBox');
   if (receipt) {
     if (s.lastOneTimeReceipt) {
       receipt.classList.add('show');
       document.getElementById('onetimeReceiptText').innerHTML = lang === 'es'
-        ? `<strong>¡Gracias por tu aporte único de ${formatCLP(s.lastOneTimeReceipt.amount)}!</strong>
+        ? `<strong>¡Gracias por registrar tu aporte único de ${formatCLP(s.lastOneTimeReceipt.amount)}!</strong>
            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Los aportes únicos no suman previsibilidad mensual ni activan el 15% OFF en Tienda. Puedes pasar al plan Guardián ($12.000/mes) cuando quieras.</div>`
-        : `<strong>Thank you for your ${formatCLP(s.lastOneTimeReceipt.amount)} one-time gift!</strong>
+        : `<strong>Thank you for logging your ${formatCLP(s.lastOneTimeReceipt.amount)} one-time gift!</strong>
            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">One-time transfers do not add recurring predictability or unlock 15% Boutique pricing. Switch to a $12.000 CLP/mo Guardian Shield anytime.</div>`;
     } else {
       receipt.classList.remove('show');
@@ -6384,7 +7257,7 @@ function downloadWalletCardPNG() {
   const lang = getLang();
   const plan = getPlan(s.selectedPlanId);
   const isMonthly = s.billingMode === 'monthly';
-  const amt = getSelectedAmount(plan, s.billingMode);
+  const amt = getSelectedAmount(plan, s.billingMode, s.customAmountCLP);
 
   const c = document.createElement('canvas');
   c.width = 960; c.height = 560;
@@ -6392,7 +7265,7 @@ function downloadWalletCardPNG() {
 
   const g = ctx.createLinearGradient(0, 0, 960, 560);
   if (isMonthly) {
-    g.addColorStop(0, '#09353B'); g.addColorStop(0.55, '#0F5D61'); g.addColorStop(1, '#E36B36');
+    g.addColorStop(0, '#073438'); g.addColorStop(0.55, '#0B585B'); g.addColorStop(1, '#D9551E');
   } else {
     g.addColorStop(0, '#273D47'); g.addColorStop(0.6, '#4E6A75'); g.addColorStop(1, '#E88754');
   }
@@ -6401,51 +7274,52 @@ function downloadWalletCardPNG() {
   ctx.fill();
 
   const orb = ctx.createRadialGradient(840, 80, 10, 840, 80, 260);
-  orb.addColorStop(0, 'rgba(199, 242, 90, 0.36)');
-  orb.addColorStop(1, 'rgba(199, 242, 90, 0)');
+  orb.addColorStop(0, 'rgba(196, 240, 82, 0.36)');
+  orb.addColorStop(1, 'rgba(196, 240, 82, 0)');
   ctx.fillStyle = orb;
   ctx.fillRect(0, 0, 960, 560);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = "700 26px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 26px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('FUNDACIÓN GALGOS CHILE', 56, 82);
 
   drawRoundedRect(ctx, 616, 46, 288, 48, 24);
-  ctx.fillStyle = isMonthly ? '#C7F25A' : 'rgba(255,255,255,0.22)';
+  ctx.fillStyle = isMonthly ? '#C4F052' : 'rgba(255,255,255,0.22)';
   ctx.fill();
-  ctx.fillStyle = isMonthly ? '#0B252E' : '#FFFFFF';
-  ctx.font = "700 18px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillStyle = isMonthly ? '#092129' : '#FFFFFF';
+  ctx.font = "700 18px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   const badgeText = isMonthly ? pick(plan.name).toUpperCase() : (lang === 'es' ? 'APORTE ÚNICO' : 'ONE-TIME SUPPORTER');
   ctx.fillText(badgeText, 642, 77);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = "700 56px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 56px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(s.donorName.trim() || 'Galgo Supporter', 56, 232);
 
-  ctx.fillStyle = '#D9FF74';
-  ctx.font = "600 25px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillStyle = '#DAFF75';
+  ctx.font = "600 25px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText((lang === 'es' ? 'Apoyando a: ' : 'Supporting: ') + s.selectedDogName, 56, 288);
 
   ctx.fillStyle = 'rgba(255,255,255,0.24)';
   ctx.fillRect(56, 386, 848, 2);
 
+  const hasDisc = plan.hasStoreDiscount || amt >= 12000;
   const perkText = !isMonthly
     ? (lang === 'es' ? 'APORTE ÚNICO' : 'SINGLE GIFT')
-    : (plan.hasStoreDiscount
+    : (hasDisc
         ? (lang === 'es' ? '15% OFF TIENDA' : '15% BOUTIQUE OFF')
         : (lang === 'es' ? 'NIVEL PREVENTIVO' : 'PREVENTIVE TIER'));
 
   ctx.fillStyle = 'rgba(255,255,255,0.72)';
-  ctx.font = "600 16px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('ID', 56, 434);
   ctx.fillText(isMonthly ? (lang === 'es' ? 'ESCUDO MENSUAL' : 'MONTHLY SHIELD') : (lang === 'es' ? 'CONTRIBUCIÓN' : 'CONTRIBUTION'), 360, 434);
   ctx.fillText(lang === 'es' ? 'BENEFICIO' : 'MEMBER PERK', 660, 434);
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = "700 26px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 26px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(document.getElementById('wcId')?.textContent || 'FGC-2026', 56, 474);
   ctx.fillText(`$${amt.toLocaleString('es-CL')} ${isMonthly ? (lang === 'es' ? 'CLP/mes' : 'CLP/mo') : 'CLP'}`, 360, 474);
-  ctx.fillStyle = (isMonthly && plan.hasStoreDiscount) ? '#D9FF74' : '#FFFFFF';
+  ctx.fillStyle = (isMonthly && hasDisc) ? '#DAFF75' : '#FFFFFF';
   ctx.fillText(perkText, 660, 474);
 
   const link = document.createElement('a');
@@ -6469,6 +7343,7 @@ function initSubscriptions() {
     store.update(st => {
       st.billingMode = 'monthly';
       st.selectedPlanId = 'guardian';
+      st.customAmountCLP = 0;
       st.lastOneTimeReceipt = null;
     });
     showToast(getLang() === 'es' ? 'Cambiado a Guardián Galgo ($12.000 CLP/mes).' : 'Switched to Galgo Guardian ($12.000 CLP/mo)!');
@@ -6482,7 +7357,10 @@ function initSubscriptions() {
     store.updateSilent(st => { st.donorEmail = e.target.value; });
   });
   document.getElementById('donorPlanSelect')?.addEventListener('change', (e) => {
-    store.update(st => { st.selectedPlanId = e.target.value; });
+    store.update(st => {
+      st.selectedPlanId = e.target.value;
+      st.customAmountCLP = 0;
+    });
   });
   document.getElementById('donorDogSelect')?.addEventListener('change', (e) => {
     store.update(st => { st.selectedDogName = e.target.value; });
@@ -6490,39 +7368,77 @@ function initSubscriptions() {
 
   document.getElementById('downloadWalletBtn')?.addEventListener('click', downloadWalletCardPNG);
 
-  document.getElementById('membershipForm')?.addEventListener('submit', (e) => {
+  document.getElementById('membershipForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const s = store.get();
     const lang = getLang();
     const plan = getPlan(s.selectedPlanId);
+    const customInput = document.getElementById('donorCustomAmountInput');
+    const customParsed = customInput ? parseChileanInt(customInput.value) : (Number(s.customAmountCLP) || 0);
+    const amountCLP = getSelectedAmount(plan, s.billingMode, customParsed);
+    const isCustom = customParsed >= MIN_CUSTOM_CLP;
+    const donorName = (s.donorName || '').trim() || 'Socio Galgos';
+    const donorEmail = (s.donorEmail || '').trim();
+    const memberCardId = document.getElementById('wcId')?.textContent || ('SUB-' + Date.now().toString().slice(-4));
+    const unlocksDiscount = Boolean(plan.hasStoreDiscount || amountCLP >= 12000);
 
     if (s.billingMode === 'monthly') {
       store.update(st => {
         st.subscribers += 1;
         st.simSubscribers = st.subscribers;
-        st.contractedMonthlyMRRDelta += plan.monthlyCLP;
+        st.contractedMonthlyMRRDelta += amountCLP;
         st.activeMemberTier = plan.id;
-        st.memberDiscountActive = Boolean(plan.hasStoreDiscount);
+        st.memberDiscountActive = unlocksDiscount;
         st.lastOneTimeReceipt = null;
         grantPoints(st, LOYALTY.rules.welcomeBonusPts, 'bonus', {
           en: `Monthly Shield Activated (${plan.name.en})`,
           es: `Escudo Mensual Activado (${plan.name.es})`
         }, 1);
       });
+
+      const res = await submitToFormBridge('subscription_intent', {
+        id: memberCardId,
+        name: donorName,
+        email: donorEmail,
+        mode: 'monthly',
+        planId: plan.id,
+        planName: isCustom ? `${plan.name.es} · Personalizado` : plan.name.es,
+        dog: s.selectedDogName,
+        amount: amountCLP,
+        customAmount: isCustom,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
       const pName = pick(plan.name);
-      const msg = plan.hasStoreDiscount
-        ? (lang === 'es' ? `¡${pName} activado! +${formatCLP(plan.monthlyCLP)}/mes en simulador y 15% OFF desbloqueado.` : `${pName} activated! +${formatCLP(plan.monthlyCLP)}/mo added & 15% Boutique OFF unlocked.`)
-        : (lang === 'es' ? `¡${pName} activado! +${formatCLP(plan.monthlyCLP)}/mes en simulador. (Sube a Guardián para 15% OFF.)` : `${pName} activated! +${formatCLP(plan.monthlyCLP)}/mo added. (Upgrade to Guardian for 15% OFF.)`);
+      const syncTag = res.delivered ? (lang === 'es' ? ' (registrado en planilla ✓)' : ' (synced ✓)') : '';
+      const msg = unlocksDiscount
+        ? (lang === 'es' ? `¡${pName} activado! +${formatCLP(amountCLP)}/mes y 15% OFF desbloqueado${syncTag}.` : `${pName} activated! +${formatCLP(amountCLP)}/mo & 15% OFF unlocked${syncTag}.`)
+        : (lang === 'es' ? `¡${pName} activado! +${formatCLP(amountCLP)}/mes${syncTag}.` : `${pName} activated! +${formatCLP(amountCLP)}/mo${syncTag}.`);
       showToast(msg);
     } else {
       store.update(st => {
         st.oneTimeDonationsCount += 1;
-        st.oneTimeTotalCLP += plan.onetimeCLP;
-        st.lastOneTimeReceipt = { amount: plan.onetimeCLP, planName: pick(plan.name) };
+        st.oneTimeTotalCLP += amountCLP;
+        st.lastOneTimeReceipt = { amount: amountCLP, planName: pick(plan.name) };
       });
+
+      const res = await submitToFormBridge('onetime_gift_intent', {
+        id: memberCardId,
+        name: donorName,
+        email: donorEmail,
+        mode: 'onetime',
+        planId: plan.id,
+        planName: isCustom ? `${plan.name.es} · Personalizado` : plan.name.es,
+        dog: s.selectedDogName,
+        amount: amountCLP,
+        customAmount: isCustom,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      const syncTag = res.delivered ? (lang === 'es' ? ' (enviado ✓)' : ' (synced ✓)') : '';
       showToast(lang === 'es'
-        ? `Aporte único de ${formatCLP(plan.onetimeCLP)} registrado (sin sumar socio recurrente).`
-        : `One-time gift of ${formatCLP(plan.onetimeCLP)} received! Recurring count unchanged.`);
+        ? `Aporte único de ${formatCLP(amountCLP)} registrado${syncTag}.`
+        : `One-time gift of ${formatCLP(amountCLP)} logged${syncTag}!`);
     }
   });
 }
@@ -7057,7 +7973,6 @@ function computeCartSummary(s) {
   const netTotal = Math.max(0, afterMember - couponDiscount);
   const ptsInfo = computeOrderPoints(netTotal, s);
 
-  // Hypothetical Guardian upgrade comparison (15% OFF + 1.5x points)
   const guardDisc = Math.round(subtotal * 0.15);
   const guardAfterMember = Math.max(0, subtotal - guardDisc);
   const guardCouponDisc = couponEligible ? Math.min(couponObj.amountCLP, guardAfterMember) : 0;
@@ -7161,7 +8076,7 @@ function renderOrderReceiptModal() {
 
   body.innerHTML = `
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-      <span class="badge-pill acid">✓ ${lang === 'es' ? 'Pedido Demo Confirmado' : 'Demo Order Confirmed'}</span>
+      <span class="badge-pill acid">✓ ${r.synced ? (lang === 'es' ? 'Pedido Registrado en Planilla' : 'Order Synced Live') : (lang === 'es' ? 'Pedido Confirmado' : 'Order Confirmed')}</span>
       <span class="badge-pill teal">#${r.orderId}</span>
       ${r.leveledUp ? `<span class="badge-pill coral">★ ${lang === 'es' ? '¡Subiste de Rango!' : 'Rank Up!'}</span>` : ''}
     </div>
@@ -7202,7 +8117,7 @@ function renderOrderReceiptModal() {
       ${r.memberDiscount > 0 ? `<div class="receipt-row" style="color:var(--success);"><span>${lang === 'es' ? 'Descuento Socio (15% OFF)' : 'Guardian Member (15% OFF)'}</span><strong>-${formatCLP(r.memberDiscount)}</strong></div>` : ''}
       ${r.couponDiscount > 0 ? `<div class="receipt-row" style="color:var(--teal);"><span>${lang === 'es' ? 'Cupón Puntos' : 'Points Coupon'} (${r.couponCode})</span><strong>-${formatCLP(r.couponDiscount)}</strong></div>` : ''}
       <div class="receipt-row receipt-total">
-        <span>${lang === 'es' ? 'Total Neto Pagado' : 'Net Total Paid'}</span>
+        <span>${lang === 'es' ? 'Total Neto Registrado' : 'Net Order Total'}</span>
         <strong>${formatCLP(r.netTotal)}</strong>
       </div>
     </div>
@@ -7254,7 +8169,6 @@ function renderCartConcept() {
   const tierLabel = pick(LOYALTY.multipliers[tierKey].label);
   const couponCostPts = LOYALTY.rewards.find(r => r.id === 'rw_coupon3k')?.costPts || 500;
 
-  // 1. Cart items list or Demo quick-fill empty state
   if (!s.cart.length) {
     itemsEl.innerHTML = `
       <div style="text-align:center; padding:24px 14px; background:var(--bg-soft); border-radius:var(--radius-md); border:1px solid var(--glass-border);">
@@ -7306,7 +8220,6 @@ function renderCartConcept() {
     });
   }
 
-  // 2. Live Points Earned Preview Banner
   if (ptsEl) {
     if (s.cart.length > 0) {
       ptsEl.style.display = 'flex';
@@ -7324,7 +8237,6 @@ function renderCartConcept() {
     }
   }
 
-  // 3. Member Coupons Selector + Manual Code Input + Margin Guardrail Notice
   if (couponZone) {
     const unused = (s.loyalty?.activeCoupons || []).filter(c => !c.used);
     if (s.cart.length > 0) {
@@ -7365,9 +8277,9 @@ function renderCartConcept() {
         ${chipsHtml}
         <form id="bagCouponForm" style="display:flex; gap:6px; margin-top:6px;">
           <input id="bagCouponInput" type="text" value="${summary.couponObj ? summary.couponObj.code : ''}"
-            placeholder="${lang === 'es' ? 'Código (ej. GALGO3K-DEMO)' : 'Code (e.g. GALGO3K-DEMO)'}"
-            style="flex:1; padding:7px 10px; font-size:0.78rem; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF;" />
-          <button type="submit" class="btn btn-glass btn-sm" style="min-height:32px; padding:4px 12px; font-size:0.76rem;">
+                 placeholder="${lang === 'es' ? 'Código (ej. GALGO3K-DEMO)' : 'Code (e.g. GALGO3K-DEMO)'}"
+                 style="flex:1; padding:8px 10px; font-size:16px; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF;" />
+          <button type="submit" class="btn btn-glass btn-sm" style="min-height:44px; padding:4px 12px; font-size:0.78rem;">
             ${lang === 'es' ? 'Aplicar' : 'Apply'}
           </button>
         </form>
@@ -7392,7 +8304,6 @@ function renderCartConcept() {
     }
   }
 
-  // 4. Smart Retention Upsell Comparator (CLP Savings + 1.5x Extra Points)
   if (nudgeEl) {
     if (!s.memberDiscountActive && summary.subtotal > 0) {
       nudgeEl.style.display = 'block';
@@ -7427,7 +8338,6 @@ function renderCartConcept() {
     }
   }
 
-  // 5. Totals Breakdown
   if (subEl) subEl.textContent = formatCLP(summary.subtotal);
   if (discEl) discEl.textContent = '-' + formatCLP(summary.memberDiscount);
   if (discRow) discRow.style.opacity = s.memberDiscountActive ? '1' : '0.45';
@@ -7445,7 +8355,7 @@ function renderCartConcept() {
 function initCartConcept() {
   document.getElementById('bagDemoFillBtn')?.addEventListener('click', fillDemoCart);
 
-  document.getElementById('bagCheckoutBtn')?.addEventListener('click', () => {
+  document.getElementById('bagCheckoutBtn')?.addEventListener('click', async () => {
     const s = store.get();
     const lang = getLang();
     if (!s.cart.length) {
@@ -7458,6 +8368,22 @@ function initCartConcept() {
     const itemsSummary = s.cart.map(i => `${i.qty}× ${i.name}`).join(', ');
     const prevRankId = getMemberRankInfo(s.loyalty.lifetimePoints).current.id;
     const usedCouponCode = (summary.couponEligible && summary.couponObj) ? summary.couponObj.code : null;
+    const customerName = (s.donorName || '').trim() || 'Visitante Tienda';
+    const customerEmail = (s.donorEmail || '').trim();
+
+    const bridgeRes = await submitToFormBridge('boutique_order', {
+      id: orderId,
+      name: customerName,
+      email: customerEmail,
+      itemsSummary,
+      units: summary.units,
+      subtotal: summary.subtotal,
+      discount: summary.memberDiscount + summary.couponDiscount,
+      couponCode: usedCouponCode || '',
+      amount: summary.netTotal,
+      pointsEarned: summary.ptsInfo.earned,
+      date: new Date().toISOString().slice(0, 10)
+    });
 
     store.update(st => {
       st.merchSold += summary.units;
@@ -7502,7 +8428,8 @@ function initCartConcept() {
         leveledUp: newRankInfo.current.id !== prevRankId,
         rankName: newRankInfo.current.name,
         rankPct: newRankInfo.progressPct,
-        nextRank: newRankInfo.next
+        nextRank: newRankInfo.next,
+        synced: Boolean(bridgeRes.delivered)
       };
 
       st.cart = [];
@@ -8565,12 +9492,10 @@ function handleEventAction(eventId) {
 function renderCampaignHub() {
   const s = store.get();
   const lang = getLang();
-  const g = CAMPAIGN.smartGoals;
 
-  // 1. 3-Month Summer Calendar Strip (SMART KPIs live in Pitch Mode 2.0)
   const roadmapEl = document.getElementById('summerRoadmapGrid');
   if (roadmapEl) {
-    roadmapEl.innerHTML = CAMPAIGN.phases.map((ph, i) => `
+    roadmapEl.innerHTML = CAMPAIGN.phases.map(ph => `
       <div class="roadmap-step">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <strong style="color:var(--teal); font-size:1.05rem;">${pick(ph.month)}</strong>
@@ -8581,7 +9506,6 @@ function renderCampaignHub() {
     `).join('');
   }
 
-  // 3. 6-Event Calendar with Category Filters
   document.querySelectorAll('[data-ev-filter]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.evFilter === s.eventFilter);
   });
@@ -8623,7 +9547,6 @@ function renderCampaignHub() {
     });
   }
 
-  // 4. Live Confirmed CSR Allies Strip (Baseline + Session Pledges)
   const csrWall = document.getElementById('liveCsrAlliesGrid');
   if (csrWall) {
     const combined = [
@@ -8641,7 +9564,6 @@ function renderCampaignHub() {
     `).join('');
   }
 
-  // 5. Volunteer Squads (Zero-Cost Foster, Content Squad & Field)
   const squadsEl = document.getElementById('volunteerSquadsGrid');
   if (squadsEl) {
     squadsEl.innerHTML = CAMPAIGN.volunteerSquads.map(sq => `
@@ -8666,7 +9588,6 @@ function renderCampaignHub() {
     });
   }
 
-  // Populate CSR Tier dropdown
   const csrSel = document.getElementById('csrTierSelect');
   if (csrSel && !csrSel.options.length) {
     csrSel.innerHTML = COMMERCE.csrTiers.map(t =>
@@ -8713,12 +9634,19 @@ function initCampaignHub() {
     );
   });
 
-  document.getElementById('artContestForm')?.addEventListener('submit', (e) => {
+  document.getElementById('artContestForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const artist = document.getElementById('artArtistInput').value.trim();
     const title = document.getElementById('artTitleInput').value.trim();
     const medium = document.getElementById('artCatSelect').value;
     const lang = getLang();
+    const entry = {
+      id: 'ART-' + Date.now().toString().slice(-4),
+      artist,
+      title,
+      medium,
+      date: new Date().toISOString().slice(0, 10)
+    };
 
     store.update(st => {
       st.submissions.art.unshift({ artist, title, medium });
@@ -8730,10 +9658,11 @@ function initCampaignHub() {
     });
     e.target.reset();
     closeOverlay('artContestModal');
+    const res = await submitToFormBridge('art_contest_entry', entry);
     showToast(
       lang === 'es'
-        ? `¡Obra "${title}" de ${artist} inscrita en #RunFreeArt2026!`
-        : `Artwork "${title}" by ${artist} entered in #RunFreeArt2026!`
+        ? `¡Obra "${title}" de ${artist} inscrita en #RunFreeArt2026${res.delivered ? ' (enviada ✓)' : ''}!`
+        : `Artwork "${title}" by ${artist} entered in #RunFreeArt2026${res.delivered ? ' (synced ✓)' : ''}!`
     );
   });
 }
@@ -9959,6 +10888,7 @@ function renderQuickShieldWidget() {
         store.update(st => {
           st.billingMode = 'monthly';
           st.selectedPlanId = btn.dataset.quickPlan;
+          st.customAmountCLP = 0;
         });
       });
     });
@@ -10031,7 +10961,9 @@ function initShellInteractions() {
     btn.addEventListener('click', () => {
       const next = btn.dataset.setLang;
       if (store.get().lang !== next) {
-        store.update(st => { st.lang = next; });
+        withViewTransition(() => {
+          store.update(st => { st.lang = next; });
+        });
         showToast(next === 'es' ? 'Idioma cambiado a Español (Chile)' : 'Language switched to English');
       }
     });
@@ -10143,6 +11075,7 @@ function hydrate() {
 window.addEventListener('DOMContentLoaded', () => {
   renderBrandLogo();
   initGlobalUI();
+  initInputUX();
   initPitchMode();
   initShellInteractions();
   initSubscriptions();
