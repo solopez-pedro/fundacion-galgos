@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Compiles the modular fundacion-galgos-v2 project (OMEGA v4.0-atelier)
+Compiles the modular fundacion-galgos-v2 project (OMEGA v4.0-atelier · Bloque 3)
 into a single, zero-dependency portable HTML file at dist/index.html,
 running automated QA checks (ESM stripping, collision detection, i18n audit,
-script-tag sanitization, and optional Node.js syntax verification).
+numeric input check, script-tag sanitization, and Node.js syntax verification).
 """
 import re
 import shutil
@@ -31,6 +31,7 @@ JS_ORDER = [
     "assets/svgs.js",
     "core/store.js",
     "core/formBridge.js",
+    "core/inputUX.js",
     "core/i18n.js",
     "core/ui.js",
     "core/pitchMode.js",
@@ -141,6 +142,7 @@ def build():
 
     collisions = check_top_level_collisions(stripped_modules)
     i18n_total, i18n_missing = audit_i18n(html, ROOT / "core" / "i18n.js")
+    num_inputs = len(re.findall(r'<input[^>]+type=["\']number["\']', html, flags=re.I))
     syntax_ok, syntax_msg = verify_js_syntax_with_node(js_bundle)
 
     script_tag = '<script type="module" src="./main.js"></script>'
@@ -159,6 +161,7 @@ def build():
     for w in collisions[:5]:
         print(f"       WARN: {w}")
     print(f"  [QA] i18n keys audit : {i18n_total} HTML keys ({len(i18n_missing)} missing)")
+    print(f"  [QA] type=\"number\"   : {num_inputs} in HTML (WebAtelier W6 target: 0)")
     if i18n_missing:
         print("       MISSING:", ", ".join(i18n_missing[:8]))
     print("=" * 56)

@@ -3,8 +3,9 @@ import { COMMERCE } from './data/commerce.js';
 import { SVGS } from './assets/svgs.js';
 import { store } from './core/store.js';
 import { submitToFormBridge } from './core/formBridge.js';
+import { initInputUX } from './core/inputUX.js';
 import { applyStaticI18n, getLang, pick } from './core/i18n.js';
-import { initGlobalUI, openOverlay, closeOverlay, showToast } from './core/ui.js';
+import { initGlobalUI, openOverlay, closeOverlay, showToast, withViewTransition } from './core/ui.js';
 import { initPitchMode, renderPitchSheet, loadFullExecutiveDemo } from './core/pitchMode.js';
 import { initSubscriptions, renderSubscriptions } from './modules/subscriptions.js';
 import { initSimulator, renderSimulator } from './modules/simulator.js';
@@ -43,6 +44,7 @@ function renderQuickShieldWidget() {
         store.update(st => {
           st.billingMode = 'monthly';
           st.selectedPlanId = btn.dataset.quickPlan;
+          st.customAmountCLP = 0;
         });
       });
     });
@@ -115,7 +117,9 @@ function initShellInteractions() {
     btn.addEventListener('click', () => {
       const next = btn.dataset.setLang;
       if (store.get().lang !== next) {
-        store.update(st => { st.lang = next; });
+        withViewTransition(() => {
+          store.update(st => { st.lang = next; });
+        });
         showToast(next === 'es' ? 'Idioma cambiado a Español (Chile)' : 'Language switched to English');
       }
     });
@@ -227,6 +231,7 @@ function hydrate() {
 window.addEventListener('DOMContentLoaded', () => {
   renderBrandLogo();
   initGlobalUI();
+  initInputUX();
   initPitchMode();
   initShellInteractions();
   initSubscriptions();

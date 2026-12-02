@@ -18,6 +18,24 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])'
 ].join(', ');
 
+function prefersReducedMotion() {
+  return typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function withViewTransition(fn) {
+  if (typeof document !== 'undefined'
+      && typeof document.startViewTransition === 'function'
+      && !prefersReducedMotion()) {
+    try {
+      document.startViewTransition(() => fn());
+      return;
+    } catch {}
+  }
+  fn();
+}
+
 export function onOverlayClose(fn) {
   closeHooks.add(fn);
 }
@@ -81,6 +99,31 @@ export function closeAllOverlays() {
     lastFocusedEl.focus({ preventScroll: true });
     lastFocusedEl = null;
   }
+}
+
+function initScrollReveal() {
+  const targets = Array.from(document.querySelectorAll('main > section:not(:first-child)'));
+  if (!targets.length || prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('atelier-revealed');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
+
+  targets.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      sec.classList.add('atelier-revealed');
+    } else {
+      sec.classList.add('atelier-reveal');
+      io.observe(sec);
+    }
+  });
 }
 
 export function initGlobalUI() {
@@ -165,4 +208,6 @@ export function initGlobalUI() {
 
     targets.forEach(t => io.observe(t.section));
   }
+
+  initScrollReveal();
 }

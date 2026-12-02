@@ -2,4 +2,5 @@
 
 - **2026-12-02 · Ruta Camino B (Architectural):** Aprobado rediseño completo WebAtelier en rama aislada `v4-atelier`, manteniendo `main` congelado en `OMEGA v3.7`.
 - **2026-12-02 · Zero Dead UI vía Google Sheets (7/7):** Conectados los 7 flujos reales a `Fundacion_Galgos_Formularios_Live` (`Resumen` + `Respuestas`).
-- **2026-12-02 · Capa arquitectónica aditiva (`styles/atelier-v4.css`):** En lugar de reescribir destructivamente los 37 KB de `sections.css`, se agrega `styles/atelier-v4.css` al orden de compilación de `build_portable.py` (5 CSS) para aplicar Bento Grids asimétricos, 60-30-10 y doble bisel concéntrico sin riesgo de regresión.
+- **2026-12-02 · Capa arquitectónica aditiva (`styles/atelier-v4.css`):** Aplicado 60-30-10, doble bisel concéntrico y Bento Grids desktop + móvil sin reescribir destructivamente `sections.css`.
+- **2026-12-02 · Input UX Chileno Nativo (`core/inputUX.js`):** Inyectado campo opcional "Otro monto CLP" directo en `#membershipForm` con `beforeinput` + separador de miles en vivo (`15.000`) sin alterar las 209 claves `i18n` estáticas de `index.html`.

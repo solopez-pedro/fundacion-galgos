@@ -1,8 +1,7 @@
-# Known Issues (Estado tras Bloque 2)
+# Known Issues (Estado tras Bloques 2.5 y 3)
 
-- [x] **Bloque 2:** Inputs elevados a `16px` (`1rem`) y controles interactivos (`.dock-btn`, `.btn-sm`, `.close-btn`, `.qty-btn`, `.menu-toggle`) normalizados a `>= 44×44px`.
-- [x] **Bloque 2:** Paleta migrada a regla **60-30-10** estricta con doble bisel concéntrico y Bento Grids asimétricos.
-- [x] **Bloque 2:** Agregado `:focus-visible` de alto contraste para 10-foot UI / Smart TV, `-webkit-tap-highlight-color: transparent` y `prefers-reduced-motion`.
-- [x] **Cosmético:** Etiquetas de versión unificadas a `OMEGA v4.0-atelier` en `build_portable.py` y `pitchMode.js`.
-- [ ] **Bloque 3:** Pendiente formateo numérico chileno en vivo con separador de miles (`beforeinput` + `inputmode="numeric"`) y capa de micro-interacciones / View Transitions API.
+- [x] **Bloque 2:** Inputs `>= 16px`, targets `>= 44×44px`, paleta 60-30-10, doble bisel concéntrico y 10-Foot TV UI.
+- [x] **Bloque 2.5:** Diferenciación visual editorial marcada también en móvil (Hero grid, KPIs 2×2, Pilares Bento móvil, filetes de sección y Quick Shield activo petrol).
+- [x] **Bloque 3:** Input UX chileno en vivo (`core/inputUX.js`: separador de miles `15.000`, `inputmode="numeric"`, bloqueo `beforeinput`), monto personalizado conectado a Sheets, View Transitions API y scroll-reveal con `prefers-reduced-motion`.
 - [ ] **Bloque 4:** Faltan `llms.txt`, `robots.txt` generativo, Schema.org JSON-LD (`NGO` + `FAQPage`) y auditor Anti-AI DOM (`scripts/anti-ai-dom-auditor.js`) en GitHub Actions.
+- [ ] **Bloque 5:** Validación final de las 18 dimensiones QA WebAtelier y merge `v4-atelier` → `main`.
