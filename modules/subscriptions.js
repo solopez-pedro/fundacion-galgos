@@ -332,9 +332,9 @@ export function downloadWalletCardPNG() {
 
   const g = ctx.createLinearGradient(0, 0, 960, 560);
   if (isMonthly) {
-    g.addColorStop(0, '#073438'); g.addColorStop(0.55, '#0B585B'); g.addColorStop(1, '#D9551E');
+    g.addColorStop(0, '#072A2E'); g.addColorStop(0.56, '#0B4D50'); g.addColorStop(1, '#083338');
   } else {
-    g.addColorStop(0, '#273D47'); g.addColorStop(0.6, '#4E6A75'); g.addColorStop(1, '#E88754');
+    g.addColorStop(0, '#25363F'); g.addColorStop(0.58, '#3A525E'); g.addColorStop(1, '#2B3F49');
   }
   drawRoundedRect(ctx, 0, 0, 960, 560, 40);
   ctx.fillStyle = g;

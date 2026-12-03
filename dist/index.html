@@ -2401,9 +2401,18 @@ main > section:nth-of-type(n+4) {
 
 /* --- styles/atelier-v4.css --- */
 /* ==========================================================================
-   OMEGA v4.0-atelier ARCHITECTURAL LAYER (Bloques 2, 2.5 & 3 · Fases W3–W7)
-   60-30-10 Editorial Discipline · Bento Grids · Mobile Visual Polish · Motion
+   OMEGA v4.1-polish ARCHITECTURAL LAYER (WebAtelier v2.6.0 · Camino B)
+   60-30-10 Apple Editorial · Filter-Safe Bento Grids · >=44px Touch · Motion
    ========================================================================== */
+
+/* 0. Anchor Precision & Render Stability (Fixes content-visibility scroll jump) */
+main > section:nth-of-type(n+4) {
+  content-visibility: visible !important;
+  contain-intrinsic-size: auto !important;
+}
+section[id] {
+  scroll-margin-top: 88px;
+}
 
 /* 1. Editorial Hero Framing (Visible on BOTH Mobile & Desktop) */
 .hero {
@@ -2418,15 +2427,15 @@ main > section:nth-of-type(n+4) {
   pointer-events: none;
   z-index: -1;
   background-image:
-    linear-gradient(to right, rgba(9, 33, 41, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 33, 41, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(9, 33, 41, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 33, 41, 0.028) 1px, transparent 1px);
   background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 20%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 18%, transparent 80%);
 }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 5.4vw, 3.9rem);
+  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
   letter-spacing: -0.032em;
   line-height: 1.07;
 }
@@ -2441,44 +2450,71 @@ main > section:nth-of-type(n+4) {
 .hero h1 .accent-text::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 0.04em;
-  height: 0.14em;
+  left: 0; right: 0; bottom: 0.05em;
+  height: 0.13em;
   border-radius: 999px;
   background: var(--acid);
   z-index: -1;
-  opacity: 0.85;
+  opacity: 0.78;
 }
 
 .hero-lead {
-  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
   line-height: 1.62;
   color: var(--text-secondary);
 }
 
-/* Structured Architectural KPI Strip (2x2 Bento on Mobile, 4-up on Desktop) */
+/* 60-30-10 Above-the-Fold CTA Hierarchy (Petrol leads, Alert is crisp semantic outline) */
+#heroAlertBtn.btn-coral {
+  background: rgba(217, 85, 30, 0.075);
+  color: var(--coral-deep);
+  border: 1.5px solid rgba(217, 85, 30, 0.34);
+  box-shadow: none;
+}
+#heroAlertBtn.btn-coral:hover {
+  background: var(--coral);
+  color: #FFFFFF;
+  border-color: var(--coral);
+  box-shadow: var(--coral-glow);
+}
+
+#quickShieldCta.btn-acid {
+  background: var(--teal);
+  color: #FFFFFF;
+  border: 1px solid var(--teal-deep);
+  box-shadow: 0 2px 4px rgba(11, 88, 91, 0.14), 0 10px 22px rgba(11, 88, 91, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+#quickShieldCta.btn-acid:hover {
+  background: var(--teal-bright);
+  filter: none;
+}
+
+/* Structured Architectural KPI Strip (Real selector: .kpi-row) */
+.kpi-row,
 .hero-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .kpi-chip {
   background: #FFFFFF;
   border: 1px solid var(--glass-border);
-  border-top: 3px solid var(--teal);
+  border-top: 2.5px solid var(--teal);
   box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
   border-radius: var(--radius-md);
-  padding: 15px 16px;
+  padding: 14px 16px;
 }
 .kpi-chip strong {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 /* Editorial Quick Shield Card (Distinct Architectural Frame on Mobile & Desktop) */
 .shield-widget {
   background: #FFFFFF;
-  border: 1.5px solid rgba(11, 88, 91, 0.18);
-  border-top: 5px solid var(--teal);
+  border: 1.5px solid rgba(11, 88, 91, 0.16);
+  border-top: 4px solid var(--teal);
   border-radius: var(--radius-xl);
   padding: clamp(20px, 2.5vw, 28px);
   box-shadow:
@@ -2501,14 +2537,64 @@ main > section:nth-of-type(n+4) {
   background: var(--teal);
   color: #FFFFFF;
   border-color: var(--teal-deep);
-  box-shadow: 0 8px 20px rgba(11, 88, 91, 0.22);
+  box-shadow: 0 8px 20px rgba(11, 88, 91, 0.20);
 }
 .amt-btn.active strong,
 .amt-btn.active small {
   color: #FFFFFF;
 }
 
-/* 2. Anti-Cliché Bento Asymmetric Grids (Desktop > 980px) */
+/* 2. Apple Wallet Monochrome Deep Petrol Card & Editorial Surfaces (60-30-10) */
+.wallet-card {
+  background:
+    radial-gradient(circle at 92% 10%, rgba(196, 240, 82, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 8% 96%, rgba(18, 123, 126, 0.32) 0%, transparent 48%),
+    linear-gradient(145deg, #072A2E 0%, #0B4D50 56%, #083338 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 22px 48px rgba(7, 42, 46, 0.26),
+    0 6px 16px rgba(9, 33, 41, 0.12);
+}
+.wallet-card.onetime-style {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(255, 255, 255, 0.12) 0%, transparent 42%),
+    linear-gradient(145deg, #25363F 0%, #3A525E 58%, #2B3F49 100%) !important;
+}
+
+/* Wallet Card Secondary Actions — Clean Hierarchy (1 primary + calm secondary) */
+.wallet-actions .btn-acid,
+#walletOpenPanelBtn.btn-acid {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid rgba(11, 88, 91, 0.24);
+  box-shadow: none;
+}
+.wallet-actions .btn-acid:hover,
+#walletOpenPanelBtn.btn-acid:hover {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+/* Progress Bars — Clean Petrol Monochrome (No 3-Color Rainbow) */
+.prog-fill {
+  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%) !important;
+}
+
+/* CSR Banner — Calm Editorial Frame instead of Teal+Lime Gradient */
+.csr-banner {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F3F8F6 100%) !important;
+  border: 1.5px solid rgba(11, 88, 91, 0.18) !important;
+  border-left: 5px solid var(--teal) !important;
+  box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
+}
+
+/* Heritage Timeline — Unified Petrol Accent (Removes retired 4th aqua accent) */
+.timeline-card {
+  border-top: 3px solid var(--teal) !important;
+}
+
+/* 3. Anti-Cliché Filter-Safe Bento Asymmetric Grids (Desktop > 980px) */
 @media (min-width: 981px) {
   #pillarsGrid.grid-4 {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -2524,35 +2610,65 @@ main > section:nth-of-type(n+4) {
     align-items: stretch;
   }
 
+  /* Filter-Safe Events Grid: balanced auto-fit by default; 12-col Bento ONLY when all 6 items render */
   #summerEventsGrid.grid-3 {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 18px;
   }
-  #summerEventsGrid .event-card { grid-column: span 4; }
-  #summerEventsGrid .event-card:first-child { grid-column: span 8; }
-  #summerEventsGrid .event-card:nth-child(2) { grid-column: span 4; }
-  #summerEventsGrid .event-card:nth-child(6) { grid-column: span 12; }
-
-  #institutionalDocsGrid.grid-3 {
+  #summerEventsGrid.grid-3 .event-card {
+    grid-column: auto;
+  }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  #institutionalDocsGrid .doc-card:nth-child(1),
-  #institutionalDocsGrid .doc-card:nth-child(4) { grid-column: span 5; }
-  #institutionalDocsGrid .doc-card:nth-child(2),
-  #institutionalDocsGrid .doc-card:nth-child(5) { grid-column: span 3; }
-  #institutionalDocsGrid .doc-card:nth-child(3),
-  #institutionalDocsGrid .doc-card:nth-child(6) { grid-column: span 4; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card { grid-column: span 4; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:first-child { grid-column: span 8; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:nth-child(2) { grid-column: span 4; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:nth-child(6) { grid-column: span 12; }
+
+  /* Filter-Safe Institutional Docs Grid: balanced by default; Bento ONLY when all 6 docs render */
+  #institutionalDocsGrid.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  #institutionalDocsGrid.grid-3 .doc-card {
+    grid-column: auto;
+  }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(1),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(4) { grid-column: span 5; }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(2),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(5) { grid-column: span 3; }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(3),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(6) { grid-column: span 4; }
 }
 
-/* Mobile Bento & Editorial Rhythm (<= 600px — Clearly Distinct from v3.7) */
+/* 4. Mobile Bento & Editorial Rhythm (<= 600px) */
 @media (max-width: 600px) {
+  .kpi-row,
   .hero-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+  .kpi-row .kpi-chip:nth-child(3):last-child,
+  .hero-kpis .kpi-chip:nth-child(3):last-child {
+    grid-column: span 2;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     gap: 10px;
   }
   .kpi-chip {
     padding: 13px 14px;
   }
+
+  /* Align mobile nav drawer tightly under 60px navbar (8px + 60px + 6px = 74px) */
+  .nav-links {
+    top: 74px !important;
+  }
+
   .section-head {
     margin-bottom: 20px;
     gap: 10px;
@@ -2575,9 +2691,26 @@ main > section:nth-of-type(n+4) {
   .plan-card.featured {
     order: -1;
   }
+
+  /* Smooth Horizontally Scrollable Segmented Controls (No Awkward Line Wraps) */
+  .segmented {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding: 4px;
+  }
+  .segmented::-webkit-scrollbar { display: none; }
+  .segmented .seg-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 8px 14px;
+  }
 }
 
-/* 3. Subscription Plan Hierarchy (60-30-10 — Teal Primary) */
+/* 5. Subscription Plan Hierarchy (60-30-10 — Teal Primary) */
 .plan-card.featured {
   background: linear-gradient(165deg, #FFFFFF 0%, #F1F8F7 100%);
   border: 2px solid var(--teal);
@@ -2593,7 +2726,7 @@ main > section:nth-of-type(n+4) {
   box-shadow: 0 6px 14px rgba(11, 88, 91, 0.20);
 }
 
-/* 4. Pillar Icons & Anti-AI Badge Restraint */
+/* 6. Pillar Icons & Anti-AI Badge Restraint */
 .pillar-icon {
   background: var(--teal-soft);
   color: var(--teal);
@@ -2613,7 +2746,7 @@ main > section:nth-of-type(n+4) {
   letter-spacing: 0.1em;
 }
 
-/* 5. Concentric Sub-Cards (R_inner = 12px inside 20px parent) */
+/* 7. Concentric Sub-Cards (R_inner = 12px inside 20px parent) */
 .member-subcard,
 .pitch-box,
 .roadmap-step,
@@ -2638,18 +2771,64 @@ main > section:nth-of-type(n+4) {
   background: var(--teal-soft);
 }
 
-/* 6. Interactive Filter Chips & FAQ Buttons (>= 44px Apple HIG Touch Compliance) */
+/* 8. Strict Apple HIG >= 44x44px Touch Target Enforcement (Overrides sections.css & inline) */
+.qty-btn {
+  width: var(--tap-min) !important;
+  height: var(--tap-min) !important;
+  min-width: var(--tap-min) !important;
+  min-height: var(--tap-min) !important;
+  border-radius: var(--radius-md) !important;
+  font-size: 1.05rem !important;
+}
+
 .faq-q,
 .coupon-chip,
 .filter-btn,
+.pill-btn,
+.like-pill,
+#bagDemoFillBtn,
+#closeBagBtn,
 [data-ev-filter],
 [data-doc-filter],
 [data-cat-filter],
-[data-pack-filter] {
-  min-height: var(--tap-min);
+[data-pack-filter],
+[data-shop-filter],
+[data-lab-support],
+[data-lab-side],
+[data-lab-scale],
+[data-lab-pos],
+[data-lab-batch] {
+  min-height: var(--tap-min) !important;
 }
 
-/* 7. Bloque 3 · Live Chilean Currency Input UX (.clp-input-wrap) */
+#closeBagBtn {
+  min-width: var(--tap-min) !important;
+  padding: 0 14px !important;
+}
+
+/* Swatch Dots: Refined 36px jewel circle + invisible 44x44px Apple HIG tap target */
+.swatch-dot {
+  width: 36px !important;
+  height: 36px !important;
+  position: relative;
+}
+.swatch-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+
+/* Community Wall Inputs (>= 44px height & 16px font size) */
+#wallAuthorInput,
+#wallMsgInput {
+  min-height: var(--tap-min) !important;
+  font-size: 1rem !important;
+  padding: 10px 14px !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* 9. Bloque 3 · Live Chilean Currency Input UX (.clp-input-wrap) */
 .clp-input-wrap {
   position: relative;
   display: flex;
@@ -2695,7 +2874,7 @@ main > section:nth-of-type(n+4) {
   font-weight: 600;
 }
 
-/* 8. Bloque 3 · Calibrated Micro-Motion & View Transitions API */
+/* 10. Bloque 3 · Calibrated Micro-Motion & View Transitions API */
 .atelier-reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -2724,7 +2903,7 @@ main > section:nth-of-type(n+4) {
   }
 }
 
-/* 9. Pitch Mode Executive Deck Clean Bento KPIs */
+/* 11. Pitch Mode Executive Deck Clean Bento KPIs */
 .pitch-kpi-grid { gap: 14px; }
 .pitch-box {
   background: #FFFFFF;
@@ -2732,9 +2911,25 @@ main > section:nth-of-type(n+4) {
   box-shadow: 0 0 0 3px var(--bevel-bg);
 }
 
-/* 10. WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
-.skip-link{position:fixed;top:-120px;left:16px;z-index:1500;padding:12px 18px;min-height:44px;border-radius:999px;background:var(--teal);color:#FFFFFF;font-weight:700;text-decoration:none;box-shadow:var(--focus-ring);transition:top 160ms ease;}
-.skip-link:focus{top:16px;}
+/* 12. WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 1500;
+  padding: 12px 18px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--focus-ring);
+  transition: top 160ms ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
 
   </style>
 </head>
@@ -2913,7 +3108,7 @@ main > section:nth-of-type(n+4) {
               </div>
               <div>
                 <div class="wc-name" id="wcName">Pedro</div>
-                <div style="font-size:0.86rem; color:#D9FF74; margin-top:4px;"><span id="wcSupportLbl">Supporting:</span> <strong id="wcDog">Coco (Lampa, RM)</strong></div>
+                <div style="font-size:0.86rem; color:#DAFF75; margin-top:4px;"><span id="wcSupportLbl">Supporting:</span> <strong id="wcDog">Coco (Lampa, RM)</strong></div>
               </div>
               <div class="wc-meta">
                 <div><small>ID</small><strong id="wcId">FGC-2026-0086</strong></div>
@@ -2951,7 +3146,7 @@ main > section:nth-of-type(n+4) {
                 <svg width="176" height="176" viewBox="0 0 180 180" aria-label="Budget allocation chart">
                   <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(11,37,46,0.08)" stroke-width="22"/>
                   <g id="pubDonutSlices"></g>
-                  <text x="90" y="86" text-anchor="middle" fill="#0B252E" font-size="16" font-weight="700" id="pubDonutPct">45%</text>
+                  <text x="90" y="86" text-anchor="middle" fill="#092129" font-size="16" font-weight="700" id="pubDonutPct">45%</text>
                   <text x="90" y="104" text-anchor="middle" fill="#0B585B" font-size="10" font-weight="600" id="pubDonutLbl">Vet &amp; Rehab</text>
                 </svg>
                 <div class="donut-legend" id="pubDonutLegend"></div>
@@ -3458,8 +3653,8 @@ main > section:nth-of-type(n+4) {
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:14px; border-bottom:1px solid var(--glass-border); margin-bottom:14px;">
           <h3 style="font-size:1.25rem;" data-i18n="bagTitle">Your Rescue Bag</h3>
           <div style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="btn btn-acid btn-sm" id="bagDemoFillBtn" style="min-height:32px; padding:4px 10px; font-size:0.74rem;" data-i18n="bagDemoFill">⚡ Demo</button>
-            <button type="button" class="btn btn-glass btn-sm" id="closeBagBtn" style="min-height:32px; padding:4px 10px;">✕</button>
+            <button type="button" class="btn btn-acid btn-sm" id="bagDemoFillBtn" style="min-height:44px; padding:4px 10px; font-size:0.74rem;" data-i18n="bagDemoFill">⚡ Demo</button>
+            <button type="button" class="btn btn-glass btn-sm" id="closeBagBtn" style="min-height:44px; padding:4px 10px;">✕</button>
           </div>
         </div>
         <div id="cartDrawerItems"></div>
@@ -5848,6 +6043,7 @@ const DICT = {
     baDesc: 'Slide across to compare rural track intake (Day 1) with predictable foster & veterinary recovery (Day 60).',
     baLeft: 'Day 1 · Maule Track',
     baRight: 'Day 60 · Adopted Home',
+    baFosterChip: '$0 Foster Care',
 
     packBadge: 'Meet the Pack & Real Stories',
     packTitle: 'Sponsor a Galgo Waiting for Home',
@@ -6098,6 +6294,7 @@ const DICT = {
     baDesc: 'Desliza para comparar el ingreso desde canódromo rural (Día 1) con su recuperación financiada por socios mensuales (Día 60).',
     baLeft: 'Día 1 · Canódromo Maule',
     baRight: 'Día 60 · Hogar Adoptivo',
+    baFosterChip: '$0 Hogar Temporal',
 
     packBadge: 'La Manada e Historias Reales',
     packTitle: 'Apadrina un Galgo que Espera Hogar',
@@ -7265,9 +7462,9 @@ function downloadWalletCardPNG() {
 
   const g = ctx.createLinearGradient(0, 0, 960, 560);
   if (isMonthly) {
-    g.addColorStop(0, '#073438'); g.addColorStop(0.55, '#0B585B'); g.addColorStop(1, '#D9551E');
+    g.addColorStop(0, '#072A2E'); g.addColorStop(0.56, '#0B4D50'); g.addColorStop(1, '#083338');
   } else {
-    g.addColorStop(0, '#273D47'); g.addColorStop(0.6, '#4E6A75'); g.addColorStop(1, '#E88754');
+    g.addColorStop(0, '#25363F'); g.addColorStop(0.58, '#3A525E'); g.addColorStop(1, '#2B3F49');
   }
   drawRoundedRect(ctx, 0, 0, 960, 560, 40);
   ctx.fillStyle = g;
@@ -9178,6 +9375,19 @@ function initMerchLab() {
 }
 
 /* --- modules/boutiqueStudios.js --- */
+const LEGACY_HEX_MAP = {
+  '#0C5A5C': '#0B585B',
+  '#EE6C35': '#D9551E',
+  '#EA662E': '#D9551E',
+  '#C7F25A': '#C4F052',
+  '#0EA5A4': '#0D9D9C'
+};
+
+function normalizeSwatchHex(hex) {
+  if (!hex) return 'none';
+  return LEGACY_HEX_MAP[String(hex).toUpperCase()] || hex;
+}
+
 const DOG_TONES = [
   { id: 'fawn', label: { en: 'Fawn', es: 'Leonado' }, body: '#CFA06E', legs: '#B48454' },
   { id: 'black', label: { en: 'Obsidian', es: 'Negro' }, body: '#242D35', legs: '#161C22' },
@@ -9186,21 +9396,21 @@ const DOG_TONES = [
 ];
 
 const COAT_SWATCHES = [
-  { hex: '#0C5A5C', name: 'Petrol Teal' },
-  { hex: '#EE6C35', name: 'Warm Coral' },
+  { hex: '#0B585B', name: 'Petrol Teal' },
+  { hex: '#D9551E', name: 'Warm Coral' },
   { hex: '#7A3B52', name: 'Plum Berry' },
   { hex: 'none', name: 'None' }
 ];
 
 const COLLAR_SWATCHES = [
-  { hex: '#EE6C35', name: 'Warm Coral' },
-  { hex: '#C7F25A', name: 'Acid Lime' },
-  { hex: '#0EA5A4', name: 'Bright Aqua' }
+  { hex: '#D9551E', name: 'Warm Coral' },
+  { hex: '#C4F052', name: 'Acid Lime' },
+  { hex: '#0D9D9C', name: 'Bright Aqua' }
 ];
 
 const SNOOD_SWATCHES = [
-  { hex: '#C7F25A', name: 'Acid Lime' },
-  { hex: '#0C5A5C', name: 'Petrol Teal' },
+  { hex: '#C4F052', name: 'Acid Lime' },
+  { hex: '#0B585B', name: 'Petrol Teal' },
   { hex: 'none', name: 'None' }
 ];
 
@@ -9264,7 +9474,12 @@ function renderBoutiqueAndStudios() {
   document.getElementById('panelStudioPocs')?.classList.toggle('hidden', tab !== 'pocs');
 
   // --- Studio B: Dress Your Galgo Fit Studio ---
-  const ds = s.dressStudio;
+  const ds = {
+    ...s.dressStudio,
+    coat: normalizeSwatchHex(s.dressStudio.coat),
+    collar: normalizeSwatchHex(s.dressStudio.collar),
+    snood: normalizeSwatchHex(s.dressStudio.snood)
+  };
   const dressPreview = document.getElementById('dressSvgSlot');
   if (dressPreview) dressPreview.innerHTML = SVGS.dressStudioPreview(ds);
 
@@ -9282,7 +9497,7 @@ function renderBoutiqueAndStudios() {
   if (dogToneEl) {
     dogToneEl.innerHTML = DOG_TONES.map(t => `
       <button type="button" class="swatch-dot ${t.id === ds.dogTone ? 'active' : ''}"
-        style="background:${t.body};" title="${pick(t.label)}" data-dog-tone="${t.id}"></button>
+              style="background:${t.body};" title="${pick(t.label)}" aria-label="${pick(t.label)}" data-dog-tone="${t.id}"></button>
     `).join('');
     dogToneEl.querySelectorAll('[data-dog-tone]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -9302,7 +9517,7 @@ function renderBoutiqueAndStudios() {
     if (!el) return;
     el.innerHTML = arr.map(c => `
       <button type="button" class="swatch-dot ${c.hex === currentHex ? 'active' : ''} ${c.hex === 'none' ? 'swatch-none' : ''}"
-        style="${c.hex === 'none' ? '' : `background:${c.hex};`}" title="${c.name}" data-sw-hex="${c.hex}">
+              style="${c.hex === 'none' ? '' : `background:${c.hex};`}" title="${c.name}" aria-label="${c.name}" data-sw-hex="${c.hex}">
         ${c.hex === 'none' ? '∅' : ''}
       </button>
     `).join('');
@@ -9413,10 +9628,8 @@ function renderBoutiqueAndStudios() {
       });
     });
   }
-
 }
 function initBoutiqueAndStudios() {
-  // Studio 3-tabs
   document.getElementById('tabStudioLab')?.addEventListener('click', () => {
     store.update(st => { st.activeStudioTab = 'merchlab'; });
   });
@@ -9427,14 +9640,15 @@ function initBoutiqueAndStudios() {
     store.update(st => { st.activeStudioTab = 'pocs'; });
   });
 
-  // Groupable deterministic ID + saved color names for Custom Sighthound Kit
   document.getElementById('addCustomKitBtn')?.addEventListener('click', () => {
     const ds = store.get().dressStudio;
-    const kitPrice = (ds.coat !== 'none' ? 24900 : 0) + 14900 + (ds.snood !== 'none' ? 9900 : 0) - (ds.coat !== 'none' && ds.snood !== 'none' ? 10800 : 0);
+    const coatHex = normalizeSwatchHex(ds.coat);
+    const snoodHex = normalizeSwatchHex(ds.snood);
+    const kitPrice = (coatHex !== 'none' ? 24900 : 0) + 14900 + (snoodHex !== 'none' ? 9900 : 0) - (coatHex !== 'none' && snoodHex !== 'none' ? 10800 : 0);
     const pieces = [
-      ds.coat !== 'none' ? `Coat:${ds.coatName}` : null,
+      coatHex !== 'none' ? `Coat:${ds.coatName}` : null,
       `Collar:${ds.collarName}`,
-      ds.snood !== 'none' ? `Snood:${ds.snoodName}` : null
+      snoodHex !== 'none' ? `Snood:${ds.snoodName}` : null
     ].filter(Boolean);
     const id = `kit-${ds.coatName}-${ds.collarName}-${ds.snoodName}`.toLowerCase().replace(/\s+/g, '-');
     addToCart({
@@ -9445,7 +9659,6 @@ function initBoutiqueAndStudios() {
     });
   });
 
-  // Category filters & preview discount
   document.querySelectorAll('[data-shop-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
       store.update(st => { st.shopFilter = btn.dataset.shopFilter; });
@@ -9454,7 +9667,6 @@ function initBoutiqueAndStudios() {
   document.getElementById('previewDiscountCheck')?.addEventListener('change', (e) => {
     store.update(st => { st.previewMemberPrices = e.target.checked; });
   });
-
 }
 
 /* --- modules/campaignHub.js --- */

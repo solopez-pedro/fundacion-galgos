@@ -6,6 +6,19 @@ import { store } from '../core/store.js';
 import { getLang, pick } from '../core/i18n.js';
 import { formatCLP, openOverlay, closeOverlay, showToast } from '../core/ui.js';
 
+const LEGACY_HEX_MAP = {
+  '#0C5A5C': '#0B585B',
+  '#EE6C35': '#D9551E',
+  '#EA662E': '#D9551E',
+  '#C7F25A': '#C4F052',
+  '#0EA5A4': '#0D9D9C'
+};
+
+function normalizeSwatchHex(hex) {
+  if (!hex) return 'none';
+  return LEGACY_HEX_MAP[String(hex).toUpperCase()] || hex;
+}
+
 const DOG_TONES = [
   { id: 'fawn', label: { en: 'Fawn', es: 'Leonado' }, body: '#CFA06E', legs: '#B48454' },
   { id: 'black', label: { en: 'Obsidian', es: 'Negro' }, body: '#242D35', legs: '#161C22' },
@@ -14,21 +27,21 @@ const DOG_TONES = [
 ];
 
 const COAT_SWATCHES = [
-  { hex: '#0C5A5C', name: 'Petrol Teal' },
-  { hex: '#EE6C35', name: 'Warm Coral' },
+  { hex: '#0B585B', name: 'Petrol Teal' },
+  { hex: '#D9551E', name: 'Warm Coral' },
   { hex: '#7A3B52', name: 'Plum Berry' },
   { hex: 'none', name: 'None' }
 ];
 
 const COLLAR_SWATCHES = [
-  { hex: '#EE6C35', name: 'Warm Coral' },
-  { hex: '#C7F25A', name: 'Acid Lime' },
-  { hex: '#0EA5A4', name: 'Bright Aqua' }
+  { hex: '#D9551E', name: 'Warm Coral' },
+  { hex: '#C4F052', name: 'Acid Lime' },
+  { hex: '#0D9D9C', name: 'Bright Aqua' }
 ];
 
 const SNOOD_SWATCHES = [
-  { hex: '#C7F25A', name: 'Acid Lime' },
-  { hex: '#0C5A5C', name: 'Petrol Teal' },
+  { hex: '#C4F052', name: 'Acid Lime' },
+  { hex: '#0B585B', name: 'Petrol Teal' },
   { hex: 'none', name: 'None' }
 ];
 
@@ -93,7 +106,12 @@ export function renderBoutiqueAndStudios() {
   document.getElementById('panelStudioPocs')?.classList.toggle('hidden', tab !== 'pocs');
 
   // --- Studio B: Dress Your Galgo Fit Studio ---
-  const ds = s.dressStudio;
+  const ds = {
+    ...s.dressStudio,
+    coat: normalizeSwatchHex(s.dressStudio.coat),
+    collar: normalizeSwatchHex(s.dressStudio.collar),
+    snood: normalizeSwatchHex(s.dressStudio.snood)
+  };
   const dressPreview = document.getElementById('dressSvgSlot');
   if (dressPreview) dressPreview.innerHTML = SVGS.dressStudioPreview(ds);
 
@@ -111,7 +129,7 @@ export function renderBoutiqueAndStudios() {
   if (dogToneEl) {
     dogToneEl.innerHTML = DOG_TONES.map(t => `
       <button type="button" class="swatch-dot ${t.id === ds.dogTone ? 'active' : ''}"
-        style="background:${t.body};" title="${pick(t.label)}" data-dog-tone="${t.id}"></button>
+              style="background:${t.body};" title="${pick(t.label)}" aria-label="${pick(t.label)}" data-dog-tone="${t.id}"></button>
     `).join('');
     dogToneEl.querySelectorAll('[data-dog-tone]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -131,7 +149,7 @@ export function renderBoutiqueAndStudios() {
     if (!el) return;
     el.innerHTML = arr.map(c => `
       <button type="button" class="swatch-dot ${c.hex === currentHex ? 'active' : ''} ${c.hex === 'none' ? 'swatch-none' : ''}"
-        style="${c.hex === 'none' ? '' : `background:${c.hex};`}" title="${c.name}" data-sw-hex="${c.hex}">
+              style="${c.hex === 'none' ? '' : `background:${c.hex};`}" title="${c.name}" aria-label="${c.name}" data-sw-hex="${c.hex}">
         ${c.hex === 'none' ? '∅' : ''}
       </button>
     `).join('');
@@ -242,12 +260,9 @@ export function renderBoutiqueAndStudios() {
       });
     });
   }
-
 }
 
-
 export function initBoutiqueAndStudios() {
-  // Studio 3-tabs
   document.getElementById('tabStudioLab')?.addEventListener('click', () => {
     store.update(st => { st.activeStudioTab = 'merchlab'; });
   });
@@ -258,14 +273,15 @@ export function initBoutiqueAndStudios() {
     store.update(st => { st.activeStudioTab = 'pocs'; });
   });
 
-  // Groupable deterministic ID + saved color names for Custom Sighthound Kit
   document.getElementById('addCustomKitBtn')?.addEventListener('click', () => {
     const ds = store.get().dressStudio;
-    const kitPrice = (ds.coat !== 'none' ? 24900 : 0) + 14900 + (ds.snood !== 'none' ? 9900 : 0) - (ds.coat !== 'none' && ds.snood !== 'none' ? 10800 : 0);
+    const coatHex = normalizeSwatchHex(ds.coat);
+    const snoodHex = normalizeSwatchHex(ds.snood);
+    const kitPrice = (coatHex !== 'none' ? 24900 : 0) + 14900 + (snoodHex !== 'none' ? 9900 : 0) - (coatHex !== 'none' && snoodHex !== 'none' ? 10800 : 0);
     const pieces = [
-      ds.coat !== 'none' ? `Coat:${ds.coatName}` : null,
+      coatHex !== 'none' ? `Coat:${ds.coatName}` : null,
       `Collar:${ds.collarName}`,
-      ds.snood !== 'none' ? `Snood:${ds.snoodName}` : null
+      snoodHex !== 'none' ? `Snood:${ds.snoodName}` : null
     ].filter(Boolean);
     const id = `kit-${ds.coatName}-${ds.collarName}-${ds.snoodName}`.toLowerCase().replace(/\s+/g, '-');
     addToCart({
@@ -276,7 +292,6 @@ export function initBoutiqueAndStudios() {
     });
   });
 
-  // Category filters & preview discount
   document.querySelectorAll('[data-shop-filter]').forEach(btn => {
     btn.addEventListener('click', () => {
       store.update(st => { st.shopFilter = btn.dataset.shopFilter; });
@@ -285,5 +300,4 @@ export function initBoutiqueAndStudios() {
   document.getElementById('previewDiscountCheck')?.addEventListener('change', (e) => {
     store.update(st => { st.previewMemberPrices = e.target.checked; });
   });
-
 }

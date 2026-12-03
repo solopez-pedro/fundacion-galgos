@@ -100,6 +100,7 @@ export const DICT = {
     baDesc: 'Slide across to compare rural track intake (Day 1) with predictable foster & veterinary recovery (Day 60).',
     baLeft: 'Day 1 · Maule Track',
     baRight: 'Day 60 · Adopted Home',
+    baFosterChip: '$0 Foster Care',
 
     packBadge: 'Meet the Pack & Real Stories',
     packTitle: 'Sponsor a Galgo Waiting for Home',
@@ -350,6 +351,7 @@ export const DICT = {
     baDesc: 'Desliza para comparar el ingreso desde canódromo rural (Día 1) con su recuperación financiada por socios mensuales (Día 60).',
     baLeft: 'Día 1 · Canódromo Maule',
     baRight: 'Día 60 · Hogar Adoptivo',
+    baFosterChip: '$0 Hogar Temporal',
 
     packBadge: 'La Manada e Historias Reales',
     packTitle: 'Apadrina un Galgo que Espera Hogar',

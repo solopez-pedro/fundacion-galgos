@@ -1,7 +1,16 @@
 /* ==========================================================================
-   OMEGA v4.0-atelier ARCHITECTURAL LAYER (Bloques 2, 2.5 & 3 · Fases W3–W7)
-   60-30-10 Editorial Discipline · Bento Grids · Mobile Visual Polish · Motion
+   OMEGA v4.1-polish ARCHITECTURAL LAYER (WebAtelier v2.6.0 · Camino B)
+   60-30-10 Apple Editorial · Filter-Safe Bento Grids · >=44px Touch · Motion
    ========================================================================== */
+
+/* 0. Anchor Precision & Render Stability (Fixes content-visibility scroll jump) */
+main > section:nth-of-type(n+4) {
+  content-visibility: visible !important;
+  contain-intrinsic-size: auto !important;
+}
+section[id] {
+  scroll-margin-top: 88px;
+}
 
 /* 1. Editorial Hero Framing (Visible on BOTH Mobile & Desktop) */
 .hero {
@@ -16,15 +25,15 @@
   pointer-events: none;
   z-index: -1;
   background-image:
-    linear-gradient(to right, rgba(9, 33, 41, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 33, 41, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(9, 33, 41, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 33, 41, 0.028) 1px, transparent 1px);
   background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 20%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 18%, transparent 80%);
 }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 5.4vw, 3.9rem);
+  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
   letter-spacing: -0.032em;
   line-height: 1.07;
 }
@@ -39,44 +48,71 @@
 .hero h1 .accent-text::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 0.04em;
-  height: 0.14em;
+  left: 0; right: 0; bottom: 0.05em;
+  height: 0.13em;
   border-radius: 999px;
   background: var(--acid);
   z-index: -1;
-  opacity: 0.85;
+  opacity: 0.78;
 }
 
 .hero-lead {
-  font-size: clamp(1rem, 1.25vw, 1.1rem);
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
   line-height: 1.62;
   color: var(--text-secondary);
 }
 
-/* Structured Architectural KPI Strip (2x2 Bento on Mobile, 4-up on Desktop) */
+/* 60-30-10 Above-the-Fold CTA Hierarchy (Petrol leads, Alert is crisp semantic outline) */
+#heroAlertBtn.btn-coral {
+  background: rgba(217, 85, 30, 0.075);
+  color: var(--coral-deep);
+  border: 1.5px solid rgba(217, 85, 30, 0.34);
+  box-shadow: none;
+}
+#heroAlertBtn.btn-coral:hover {
+  background: var(--coral);
+  color: #FFFFFF;
+  border-color: var(--coral);
+  box-shadow: var(--coral-glow);
+}
+
+#quickShieldCta.btn-acid {
+  background: var(--teal);
+  color: #FFFFFF;
+  border: 1px solid var(--teal-deep);
+  box-shadow: 0 2px 4px rgba(11, 88, 91, 0.14), 0 10px 22px rgba(11, 88, 91, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+#quickShieldCta.btn-acid:hover {
+  background: var(--teal-bright);
+  filter: none;
+}
+
+/* Structured Architectural KPI Strip (Real selector: .kpi-row) */
+.kpi-row,
 .hero-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .kpi-chip {
   background: #FFFFFF;
   border: 1px solid var(--glass-border);
-  border-top: 3px solid var(--teal);
+  border-top: 2.5px solid var(--teal);
   box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
   border-radius: var(--radius-md);
-  padding: 15px 16px;
+  padding: 14px 16px;
 }
 .kpi-chip strong {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 /* Editorial Quick Shield Card (Distinct Architectural Frame on Mobile & Desktop) */
 .shield-widget {
   background: #FFFFFF;
-  border: 1.5px solid rgba(11, 88, 91, 0.18);
-  border-top: 5px solid var(--teal);
+  border: 1.5px solid rgba(11, 88, 91, 0.16);
+  border-top: 4px solid var(--teal);
   border-radius: var(--radius-xl);
   padding: clamp(20px, 2.5vw, 28px);
   box-shadow:
@@ -99,14 +135,64 @@
   background: var(--teal);
   color: #FFFFFF;
   border-color: var(--teal-deep);
-  box-shadow: 0 8px 20px rgba(11, 88, 91, 0.22);
+  box-shadow: 0 8px 20px rgba(11, 88, 91, 0.20);
 }
 .amt-btn.active strong,
 .amt-btn.active small {
   color: #FFFFFF;
 }
 
-/* 2. Anti-Cliché Bento Asymmetric Grids (Desktop > 980px) */
+/* 2. Apple Wallet Monochrome Deep Petrol Card & Editorial Surfaces (60-30-10) */
+.wallet-card {
+  background:
+    radial-gradient(circle at 92% 10%, rgba(196, 240, 82, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 8% 96%, rgba(18, 123, 126, 0.32) 0%, transparent 48%),
+    linear-gradient(145deg, #072A2E 0%, #0B4D50 56%, #083338 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 22px 48px rgba(7, 42, 46, 0.26),
+    0 6px 16px rgba(9, 33, 41, 0.12);
+}
+.wallet-card.onetime-style {
+  background:
+    radial-gradient(circle at 90% 12%, rgba(255, 255, 255, 0.12) 0%, transparent 42%),
+    linear-gradient(145deg, #25363F 0%, #3A525E 58%, #2B3F49 100%) !important;
+}
+
+/* Wallet Card Secondary Actions — Clean Hierarchy (1 primary + calm secondary) */
+.wallet-actions .btn-acid,
+#walletOpenPanelBtn.btn-acid {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid rgba(11, 88, 91, 0.24);
+  box-shadow: none;
+}
+.wallet-actions .btn-acid:hover,
+#walletOpenPanelBtn.btn-acid:hover {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+/* Progress Bars — Clean Petrol Monochrome (No 3-Color Rainbow) */
+.prog-fill {
+  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%) !important;
+}
+
+/* CSR Banner — Calm Editorial Frame instead of Teal+Lime Gradient */
+.csr-banner {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F3F8F6 100%) !important;
+  border: 1.5px solid rgba(11, 88, 91, 0.18) !important;
+  border-left: 5px solid var(--teal) !important;
+  box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
+}
+
+/* Heritage Timeline — Unified Petrol Accent (Removes retired 4th aqua accent) */
+.timeline-card {
+  border-top: 3px solid var(--teal) !important;
+}
+
+/* 3. Anti-Cliché Filter-Safe Bento Asymmetric Grids (Desktop > 980px) */
 @media (min-width: 981px) {
   #pillarsGrid.grid-4 {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -122,35 +208,65 @@
     align-items: stretch;
   }
 
+  /* Filter-Safe Events Grid: balanced auto-fit by default; 12-col Bento ONLY when all 6 items render */
   #summerEventsGrid.grid-3 {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 18px;
   }
-  #summerEventsGrid .event-card { grid-column: span 4; }
-  #summerEventsGrid .event-card:first-child { grid-column: span 8; }
-  #summerEventsGrid .event-card:nth-child(2) { grid-column: span 4; }
-  #summerEventsGrid .event-card:nth-child(6) { grid-column: span 12; }
-
-  #institutionalDocsGrid.grid-3 {
+  #summerEventsGrid.grid-3 .event-card {
+    grid-column: auto;
+  }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  #institutionalDocsGrid .doc-card:nth-child(1),
-  #institutionalDocsGrid .doc-card:nth-child(4) { grid-column: span 5; }
-  #institutionalDocsGrid .doc-card:nth-child(2),
-  #institutionalDocsGrid .doc-card:nth-child(5) { grid-column: span 3; }
-  #institutionalDocsGrid .doc-card:nth-child(3),
-  #institutionalDocsGrid .doc-card:nth-child(6) { grid-column: span 4; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card { grid-column: span 4; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:first-child { grid-column: span 8; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:nth-child(2) { grid-column: span 4; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:nth-child(6) { grid-column: span 12; }
+
+  /* Filter-Safe Institutional Docs Grid: balanced by default; Bento ONLY when all 6 docs render */
+  #institutionalDocsGrid.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  #institutionalDocsGrid.grid-3 .doc-card {
+    grid-column: auto;
+  }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(1),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(4) { grid-column: span 5; }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(2),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(5) { grid-column: span 3; }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(3),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(6) { grid-column: span 4; }
 }
 
-/* Mobile Bento & Editorial Rhythm (<= 600px — Clearly Distinct from v3.7) */
+/* 4. Mobile Bento & Editorial Rhythm (<= 600px) */
 @media (max-width: 600px) {
+  .kpi-row,
   .hero-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+  .kpi-row .kpi-chip:nth-child(3):last-child,
+  .hero-kpis .kpi-chip:nth-child(3):last-child {
+    grid-column: span 2;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     gap: 10px;
   }
   .kpi-chip {
     padding: 13px 14px;
   }
+
+  /* Align mobile nav drawer tightly under 60px navbar (8px + 60px + 6px = 74px) */
+  .nav-links {
+    top: 74px !important;
+  }
+
   .section-head {
     margin-bottom: 20px;
     gap: 10px;
@@ -173,9 +289,26 @@
   .plan-card.featured {
     order: -1;
   }
+
+  /* Smooth Horizontally Scrollable Segmented Controls (No Awkward Line Wraps) */
+  .segmented {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding: 4px;
+  }
+  .segmented::-webkit-scrollbar { display: none; }
+  .segmented .seg-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 8px 14px;
+  }
 }
 
-/* 3. Subscription Plan Hierarchy (60-30-10 — Teal Primary) */
+/* 5. Subscription Plan Hierarchy (60-30-10 — Teal Primary) */
 .plan-card.featured {
   background: linear-gradient(165deg, #FFFFFF 0%, #F1F8F7 100%);
   border: 2px solid var(--teal);
@@ -191,7 +324,7 @@
   box-shadow: 0 6px 14px rgba(11, 88, 91, 0.20);
 }
 
-/* 4. Pillar Icons & Anti-AI Badge Restraint */
+/* 6. Pillar Icons & Anti-AI Badge Restraint */
 .pillar-icon {
   background: var(--teal-soft);
   color: var(--teal);
@@ -211,7 +344,7 @@
   letter-spacing: 0.1em;
 }
 
-/* 5. Concentric Sub-Cards (R_inner = 12px inside 20px parent) */
+/* 7. Concentric Sub-Cards (R_inner = 12px inside 20px parent) */
 .member-subcard,
 .pitch-box,
 .roadmap-step,
@@ -236,18 +369,64 @@
   background: var(--teal-soft);
 }
 
-/* 6. Interactive Filter Chips & FAQ Buttons (>= 44px Apple HIG Touch Compliance) */
+/* 8. Strict Apple HIG >= 44x44px Touch Target Enforcement (Overrides sections.css & inline) */
+.qty-btn {
+  width: var(--tap-min) !important;
+  height: var(--tap-min) !important;
+  min-width: var(--tap-min) !important;
+  min-height: var(--tap-min) !important;
+  border-radius: var(--radius-md) !important;
+  font-size: 1.05rem !important;
+}
+
 .faq-q,
 .coupon-chip,
 .filter-btn,
+.pill-btn,
+.like-pill,
+#bagDemoFillBtn,
+#closeBagBtn,
 [data-ev-filter],
 [data-doc-filter],
 [data-cat-filter],
-[data-pack-filter] {
-  min-height: var(--tap-min);
+[data-pack-filter],
+[data-shop-filter],
+[data-lab-support],
+[data-lab-side],
+[data-lab-scale],
+[data-lab-pos],
+[data-lab-batch] {
+  min-height: var(--tap-min) !important;
 }
 
-/* 7. Bloque 3 · Live Chilean Currency Input UX (.clp-input-wrap) */
+#closeBagBtn {
+  min-width: var(--tap-min) !important;
+  padding: 0 14px !important;
+}
+
+/* Swatch Dots: Refined 36px jewel circle + invisible 44x44px Apple HIG tap target */
+.swatch-dot {
+  width: 36px !important;
+  height: 36px !important;
+  position: relative;
+}
+.swatch-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+
+/* Community Wall Inputs (>= 44px height & 16px font size) */
+#wallAuthorInput,
+#wallMsgInput {
+  min-height: var(--tap-min) !important;
+  font-size: 1rem !important;
+  padding: 10px 14px !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* 9. Bloque 3 · Live Chilean Currency Input UX (.clp-input-wrap) */
 .clp-input-wrap {
   position: relative;
   display: flex;
@@ -293,7 +472,7 @@
   font-weight: 600;
 }
 
-/* 8. Bloque 3 · Calibrated Micro-Motion & View Transitions API */
+/* 10. Bloque 3 · Calibrated Micro-Motion & View Transitions API */
 .atelier-reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -322,7 +501,7 @@
   }
 }
 
-/* 9. Pitch Mode Executive Deck Clean Bento KPIs */
+/* 11. Pitch Mode Executive Deck Clean Bento KPIs */
 .pitch-kpi-grid { gap: 14px; }
 .pitch-box {
   background: #FFFFFF;
@@ -330,6 +509,22 @@
   box-shadow: 0 0 0 3px var(--bevel-bg);
 }
 
-/* 10. WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
-.skip-link{position:fixed;top:-120px;left:16px;z-index:1500;padding:12px 18px;min-height:44px;border-radius:999px;background:var(--teal);color:#FFFFFF;font-weight:700;text-decoration:none;box-shadow:var(--focus-ring);transition:top 160ms ease;}
-.skip-link:focus{top:16px;}
+/* 12. WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 1500;
+  padding: 12px 18px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--focus-ring);
+  transition: top 160ms ease;
+}
+.skip-link:focus {
+  top: 16px;
+}
