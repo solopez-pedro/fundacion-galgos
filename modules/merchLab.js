@@ -65,8 +65,8 @@ export const MERCH_SUPPORTS = [
 
 const LAB_COLORS = [
   { hex: '#0B585B', ink: '#FFFFFF', accent: '#C4F052', name: 'Petrol Teal', code: 'TEA' },
-  { hex: '#EA662E', ink: '#FFFFFF', accent: '#DAFF75', name: 'Warm Coral', code: 'COR' },
-  { hex: '#F4EFE6', ink: '#092129', accent: '#EA662E', name: 'Sand Cream', code: 'CRM' },
+  { hex: '#D9551E', ink: '#FFFFFF', accent: '#DAFF75', name: 'Warm Coral', code: 'COR' },
+  { hex: '#F4EFE6', ink: '#092129', accent: '#D9551E', name: 'Sand Cream', code: 'CRM' },
   { hex: '#162026', ink: '#FFFFFF', accent: '#C4F052', name: 'Charcoal', code: 'CHA' },
   { hex: '#0D9D9C', ink: '#FFFFFF', accent: '#DAFF75', name: 'Bright Aqua', code: 'AQU' }
 ];
@@ -117,7 +117,6 @@ function renderMerchLabSVG(ml) {
   const scaleFactor = ml.scale === 'S' ? 0.84 : ml.scale === 'L' ? 1.14 : 1.0;
   const yShift = ml.posY === 'top' ? -14 : ml.posY === 'low' ? 14 : 0;
 
-  // Inner graphic block centered around (130, 120)
   let motif = '';
   if (ml.side === 'back') {
     motif = `
@@ -168,11 +167,8 @@ function renderMerchLabSVG(ml) {
   if (ml.support === 'hoodie') {
     return `
       <svg viewBox="0 0 260 245" style="width:236px; height:auto;" aria-label="Hoodie PoC Preview">
-        <!-- Hood -->
         <path d="M90 36 C96 10, 164 10, 170 36 L158 54 C144 42, 116 42, 102 54 Z" fill="${ml.color}" stroke="rgba(9,33,41,0.18)" stroke-width="2"/>
-        <!-- Body + Long Sleeves -->
         <path d="M74 36 L102 32 C115 44, 145 44, 158 32 L186 36 L236 104 L214 120 L188 86 L188 220 L72 220 L72 86 L46 120 L24 104 Z" fill="${ml.color}" stroke="rgba(9,33,41,0.16)" stroke-width="2"/>
-        <!-- Drawstrings & Kangaroo Pocket -->
         <line x1="118" y1="42" x2="116" y2="76" stroke="${acc}" stroke-width="2.2" stroke-linecap="round"/>
         <line x1="142" y1="42" x2="144" y2="76" stroke="${acc}" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M94 182 H166 L174 214 H86 Z" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>
@@ -220,7 +216,6 @@ function renderMerchLabSVG(ml) {
     `;
   }
 
-  // Default: Organic Boxy Tee
   return `
     <svg viewBox="0 0 260 245" style="width:236px; height:auto;" aria-label="Organic Tee PoC Preview">
       <path d="M72 30 L104 22 C115 36, 145 36, 156 22 L188 30 L238 72 L212 108 L190 90 L190 222 L70 222 L70 90 L48 108 L22 72 Z" fill="${ml.color}" stroke="rgba(9,33,41,0.16)" stroke-width="2"/>
@@ -232,19 +227,20 @@ function renderMerchLabSVG(ml) {
 
 export function exportPocMarkdown(poc) {
   const econ = computePocEconomics(poc);
+  const lang = getLang();
   const md = `# PoC Merch Spec Sheet — ${poc.sku}
 
 **Fundación Galgos Chile · Merch Lab PoC**  
 **Project ID:** \`${poc.id}\` | **Date:** ${poc.date}
 
 ## 1. Technical Specification (Tech-Pack)
-* **Support / Garment:** ${poc.supportName.es} / ${poc.supportName.en}
-* **Material:** ${poc.material.es}
+* **Support / Garment:** ${pick(poc.supportName)}
+* **Material:** ${pick(poc.material)}
 * **Base Colorway:** ${poc.colorName} (\`${poc.color}\`) · Ink \`${poc.ink}\` · Accent \`${poc.accent}\`
 * **Campaign Graphic:** ${poc.editionLabel} (${poc.side === 'front' ? 'Front' : 'Back'})
 * **Custom Text Overlay:** \`${poc.customText || 'None'}\`
 * **Print Scale & Position:** Scale \`${poc.scale}\` · Alignment \`${poc.posY}\`
-* **Recommended Production Technique:** ${poc.technique.es}
+* **Recommended Production Technique:** ${pick(poc.technique)}
 * **Suggested Size Curve:** ${poc.sizeCurve}
 
 ## 2. Batch Unit Economics (CLP)
@@ -252,7 +248,7 @@ export function exportPocMarkdown(poc) {
 | :--- | :--- |
 | **Batch Volume** | ${poc.batchQty} units |
 | **Estimated Unit Cost** | ${formatCLP(poc.unitCostCLP)} |
-| **Suggested Retail Price (PVP)** | ${formatCLP(poc.retailCLP)} |
+| **Suggested Retail Price** | ${formatCLP(poc.retailCLP)} |
 | **Net Margin per Unit** | ${formatCLP(econ.unitMargin)} (${econ.marginPct}%) |
 | **Total Production Outlay** | ${formatCLP(econ.totalCost)} |
 | **Gross Batch Revenue** | ${formatCLP(econ.grossRevenue)} |
@@ -268,7 +264,7 @@ export function exportPocMarkdown(poc) {
   a.download = `${poc.sku}_TechPack.md`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(getLang() === 'es' ? `Ficha PoC ${poc.sku}.md descargada para Obsidian.` : `PoC Tech-Pack ${poc.sku}.md downloaded!`);
+  showToast(lang === 'es' ? `Ficha PoC ${poc.sku}.md descargada.` : `PoC Tech-Pack ${poc.sku}.md downloaded!`);
 }
 
 export function exportPocJSON(poc) {
@@ -290,28 +286,24 @@ export function exportPocTechPackPNG(poc) {
   c.width = 1200; c.height = 700;
   const ctx = c.getContext('2d');
 
-  // Light daylight board background
   ctx.fillStyle = '#FCFDFC';
   ctx.fillRect(0, 0, 1200, 700);
 
-  // Header band
   ctx.fillStyle = '#0B585B';
   ctx.fillRect(0, 0, 1200, 96);
   ctx.fillStyle = '#C4F052';
-  ctx.font = "700 18px 'Google Sans', sans-serif";
+  ctx.font = "700 18px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('FUNDACIÓN GALGOS CHILE · MERCH LAB 2.0 TECH-PACK', 44, 42);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = "700 28px 'Google Sans', sans-serif";
+  ctx.font = "700 28px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(`${poc.sku} — ${pick(poc.supportName)}`, 44, 76);
 
-  // Left visual swatch & garment mockup box
-  ctx.fillStyle = '#F3F8F6';
+  ctx.fillStyle = '#F3F7F6';
   ctx.fillRect(44, 126, 460, 520);
   ctx.strokeStyle = 'rgba(9,33,41,0.12)';
   ctx.lineWidth = 2;
   ctx.strokeRect(44, 126, 460, 520);
 
-  // Stylized garment card inside board
   ctx.fillStyle = poc.color;
   ctx.beginPath();
   ctx.roundRect ? ctx.roundRect(114, 186, 320, 320, 28) : ctx.fillRect(114, 186, 320, 320);
@@ -319,16 +311,15 @@ export function exportPocTechPackPNG(poc) {
 
   ctx.fillStyle = poc.ink;
   ctx.textAlign = 'center';
-  ctx.font = "700 32px 'Google Sans', sans-serif";
+  ctx.font = "700 32px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(poc.editionLabel.toUpperCase(), 274, 320);
   ctx.fillStyle = poc.accent;
-  ctx.font = "700 22px 'Google Sans', sans-serif";
+  ctx.font = "700 22px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText((poc.customText || 'FUNDACIÓN GALGOS CHILE').toUpperCase(), 274, 370);
   ctx.fillStyle = poc.ink;
-  ctx.font = "600 16px 'Google Sans', sans-serif";
+  ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(`${poc.side.toUpperCase()} · SCALE ${poc.scale} · POS ${poc.posY.toUpperCase()}`, 274, 420);
 
-  // Color Chips
   ctx.textAlign = 'left';
   const chips = [
     { lbl: 'BASE', hex: poc.color },
@@ -342,17 +333,16 @@ export function exportPocTechPackPNG(poc) {
     ctx.strokeStyle = '#092129';
     ctx.strokeRect(cx, 540, 36, 36);
     ctx.fillStyle = '#092129';
-    ctx.font = "700 13px 'Google Sans', sans-serif";
+    ctx.font = "700 13px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(ch.lbl, cx + 44, 554);
-    ctx.fillStyle = '#58727D';
-    ctx.font = "600 13px 'Google Sans', sans-serif";
+    ctx.fillStyle = '#56707B';
+    ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(ch.hex, cx + 44, 572);
   });
 
-  // Right Tech Specs + Unit Economics
   const rx = 540;
   ctx.fillStyle = '#0B585B';
-  ctx.font = "700 16px 'Google Sans', sans-serif";
+  ctx.font = "700 16px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(lang === 'es' ? '1. ESPECIFICACIÓN TÉCNICA' : '1. TECHNICAL SPECIFICATION', rx, 156);
 
   const specs = [
@@ -362,17 +352,17 @@ export function exportPocTechPackPNG(poc) {
     `${lang === 'es' ? 'Curva Tallas' : 'Size Curve'}: ${poc.sizeCurve}`,
     `${lang === 'es' ? 'Colorway' : 'Colorway'}: ${poc.colorName} (${poc.color})`
   ];
-  ctx.fillStyle = '#33505B';
-  ctx.font = "500 17px 'Google Sans', sans-serif";
+  ctx.fillStyle = '#314C57';
+  ctx.font = "500 17px 'Plus Jakarta Sans', sans-serif";
   specs.forEach((line, i) => ctx.fillText(`• ${line}`, rx, 192 + i * 32));
 
-  ctx.fillStyle = '#EA662E';
-  ctx.font = "700 16px 'Google Sans', sans-serif";
+  ctx.fillStyle = '#D9551E';
+  ctx.font = "700 16px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(lang === 'es' ? `2. UNIT ECONOMICS · LOTE ${poc.batchQty} UNIDADES` : `2. UNIT ECONOMICS · ${poc.batchQty}-UNIT BATCH`, rx, 390);
 
   const metrics = [
     { k: lang === 'es' ? 'Costo Unit.' : 'Unit Cost', v: formatCLP(poc.unitCostCLP) },
-    { k: 'PVP', v: formatCLP(poc.retailCLP) },
+    { k: lang === 'es' ? 'PVP' : 'Retail', v: formatCLP(poc.retailCLP) },
     { k: lang === 'es' ? 'Margen Unit.' : 'Unit Margin', v: `${formatCLP(econ.unitMargin)} (${econ.marginPct}%)` },
     { k: lang === 'es' ? 'Recaudación Neta' : 'Net Batch Profit', v: formatCLP(econ.netProfit) }
   ];
@@ -381,23 +371,22 @@ export function exportPocTechPackPNG(poc) {
     const row = Math.floor(i / 2);
     const bx = rx + col * 310;
     const by = 412 + row * 82;
-    ctx.fillStyle = '#F3F8F6';
+    ctx.fillStyle = '#F3F7F6';
     ctx.fillRect(bx, by, 294, 68);
     ctx.strokeStyle = 'rgba(11,88,91,0.18)';
     ctx.strokeRect(bx, by, 294, 68);
-    ctx.fillStyle = '#58727D';
-    ctx.font = "600 13px 'Google Sans', sans-serif";
+    ctx.fillStyle = '#56707B';
+    ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(m.k.toUpperCase(), bx + 14, by + 24);
     ctx.fillStyle = '#0B585B';
-    ctx.font = "700 22px 'Google Sans', sans-serif";
+    ctx.font = "700 22px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(m.v, bx + 14, by + 54);
   });
 
-  // Clinical Impact bar
   ctx.fillStyle = '#C4F052';
   ctx.fillRect(rx, 588, 604, 58);
   ctx.fillStyle = '#092129';
-  ctx.font = "700 17px 'Google Sans', sans-serif";
+  ctx.font = "700 17px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(
     lang === 'es'
       ? `IMPACTO CLÍNICO: Financia ~${econ.surgeriesFunded} cirugías (${econ.vetMonthsCovered} meses base vet)`
@@ -488,7 +477,6 @@ export function renderMerchLab() {
   };
   const econ = computePocEconomics(draftPoc);
 
-  // Sync studio tab counts
   const pocTabBtn = document.getElementById('tabStudioPocs');
   if (pocTabBtn) {
     pocTabBtn.textContent = lang === 'es'
@@ -496,7 +484,6 @@ export function renderMerchLab() {
       : `PoC Projects (${s.pocProjects.length})`;
   }
 
-  // Render Merch Designer 2.0 Canvas & Controls
   const svgSlot = document.getElementById('merchLabSvgSlot');
   if (svgSlot) svgSlot.innerHTML = renderMerchLabSVG(ml);
 
@@ -505,11 +492,10 @@ export function renderMerchLab() {
     metaEl.textContent = `${sku} · ${pick(sup.short)} · ${ml.colorName} · ${ml.scale} · ${ml.side.toUpperCase()}`;
   }
 
-  // Support pills
   const supPills = document.getElementById('labSupportPills');
   if (supPills) {
     supPills.innerHTML = MERCH_SUPPORTS.map(sp => `
-      <button type="button" class="pill-btn ${sp.id === ml.support ? 'active' : ''}" data-lab-support="${sp.id}" style="padding:6px 12px; font-size:0.76rem;">
+      <button type="button" class="pill-btn ${sp.id === ml.support ? 'active' : ''}" data-lab-support="${sp.id}" style="padding:6px 12px; font-size:0.78rem;">
         ${pick(sp.short)}
       </button>
     `).join('');
@@ -518,11 +504,9 @@ export function renderMerchLab() {
     });
   }
 
-  // Side pills
   document.getElementById('labSideFront')?.classList.toggle('active', ml.side === 'front');
   document.getElementById('labSideBack')?.classList.toggle('active', ml.side === 'back');
 
-  // Edition dropdown
   const edSel = document.getElementById('labEditionSelect');
   if (edSel) {
     edSel.innerHTML = LAB_EDITIONS.map(e =>
@@ -530,7 +514,6 @@ export function renderMerchLab() {
     ).join('');
   }
 
-  // Scale & Pos selectors
   const scSel = document.getElementById('labScaleSelect');
   if (scSel) scSel.value = ml.scale;
   const posSel = document.getElementById('labPosSelect');
@@ -538,12 +521,11 @@ export function renderMerchLab() {
   const txtInp = document.getElementById('labCustomTextInput');
   if (txtInp && document.activeElement !== txtInp && txtInp.value !== ml.customText) txtInp.value = ml.customText;
 
-  // Colorway swatches
   const swEl = document.getElementById('labColorSwatches');
   if (swEl) {
     swEl.innerHTML = LAB_COLORS.map(c => `
       <button type="button" class="swatch-dot ${c.hex === ml.color ? 'active' : ''}"
-        style="background:${c.hex};" title="${c.name} (${c.hex})" data-lab-color="${c.hex}"></button>
+              style="background:${c.hex};" title="${c.name} (${c.hex})" aria-label="${c.name}" data-lab-color="${c.hex}"></button>
     `).join('');
     swEl.querySelectorAll('[data-lab-color]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -559,12 +541,12 @@ export function renderMerchLab() {
     });
   }
 
-  // Batch volume pills
   document.querySelectorAll('[data-lab-batch]').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.dataset.labBatch) === ml.batchQty);
+    const qty = Number(btn.dataset.labBatch);
+    btn.classList.toggle('active', qty === ml.batchQty);
+    btn.textContent = lang === 'es' ? `${qty} u.` : `${qty} units`;
   });
 
-  // Live Unit Economics Strip
   const econBox = document.getElementById('labUnitEconBox');
   if (econBox) {
     const sampleShow = (s.memberDiscountActive || s.previewMemberPrices) ? Math.round(sup.retailCLP * 0.85) : sup.retailCLP;
@@ -576,7 +558,7 @@ export function renderMerchLab() {
           <strong>${formatCLP(unitCostCLP)}</strong>
         </div>
         <div class="poc-econ-cell">
-          <span class="micro-label">PVP · +${samplePts} pts</span>
+          <span class="micro-label">${lang === 'es' ? 'PVP' : 'Retail'} · +${samplePts} pts</span>
           <strong>${formatCLP(sup.retailCLP)}</strong>
         </div>
         <div class="poc-econ-cell">
@@ -584,7 +566,7 @@ export function renderMerchLab() {
           <strong style="color:var(--success);">${econ.marginPct}%</strong>
         </div>
         <div class="poc-econ-cell">
-          <span class="micro-label">${lang === 'es' ? `Utilidad (${ml.batchQty}u)` : `Net (${ml.batchQty}u)`}</span>
+          <span class="micro-label">${lang === 'es' ? `Utilidad (${ml.batchQty} u.)` : `Net (${ml.batchQty} units)`}</span>
           <strong>${formatCompactCLP(econ.netProfit)}</strong>
         </div>
       </div>
@@ -604,12 +586,12 @@ export function renderMerchLab() {
       : `+ Sample to Bag (${formatCLP(sampleShow)})`;
   }
 
-  // Render Saved PoC Projects Gallery (Panel 3)
   const pocGrid = document.getElementById('savedPocsGrid');
   if (pocGrid) {
     if (!s.pocProjects.length) {
       pocGrid.innerHTML = `<p class="member-empty">${lang === 'es' ? 'Aún no has guardado proyectos PoC. Diseña un artículo en Merch Designer 2.0 y pulsa "Guardar Proyecto PoC".' : 'No PoC projects saved yet. Customize an item in Merch Designer 2.0 and click "Save PoC Project".'}</p>`;
     } else {
+      const batchUnit = lang === 'es' ? 'u.' : 'units';
       pocGrid.innerHTML = s.pocProjects.map(poc => {
         const pe = computePocEconomics(poc);
         return `
@@ -617,7 +599,7 @@ export function renderMerchLab() {
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
               <div>
                 <span class="badge-pill teal">${poc.sku}</span>
-                <span class="badge-pill acid">${poc.batchQty} u. · ${pe.marginPct}%</span>
+                <span class="badge-pill acid">${poc.batchQty} ${batchUnit} · ${pe.marginPct}%</span>
               </div>
               <small class="micro-label">${poc.date}</small>
             </div>
@@ -628,11 +610,11 @@ export function renderMerchLab() {
             </div>
             <div class="poc-mini-stats">
               <span>${lang === 'es' ? 'Costo' : 'Cost'}: <strong>${formatCLP(poc.unitCostCLP)}</strong></span>
-              <span>PVP: <strong>${formatCLP(poc.retailCLP)}</strong></span>
+              <span>${lang === 'es' ? 'PVP' : 'Retail'}: <strong>${formatCLP(poc.retailCLP)}</strong></span>
               <span>${lang === 'es' ? 'Neto Lote' : 'Batch Net'}: <strong style="color:var(--teal);">${formatCLP(pe.netProfit)}</strong></span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;">
-              <button type="button" class="btn btn-primary btn-sm" data-poc-cart="${poc.id}">+ Bag</button>
+              <button type="button" class="btn btn-primary btn-sm" data-poc-cart="${poc.id}">${lang === 'es' ? '+ Bolsa' : '+ Bag'}</button>
               <button type="button" class="btn btn-glass btn-sm" data-poc-md="${poc.id}">.md ↓</button>
               <button type="button" class="btn btn-glass btn-sm" data-poc-json="${poc.id}">.json ↓</button>
               <button type="button" class="btn btn-acid btn-sm" data-poc-png="${poc.id}">Tech-Pack PNG</button>

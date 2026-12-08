@@ -26,15 +26,16 @@ function ensureCustomAmountField() {
 
   let input = document.getElementById('donorCustomAmountInput');
   if (!input) {
+    const lang = getLang();
     const fieldWrap = document.createElement('div');
     fieldWrap.className = 'field';
     fieldWrap.id = 'customAmountFieldWrap';
     fieldWrap.innerHTML = `
-      <label for="donorCustomAmountInput" id="customAmountLabel">Monto personalizado CLP (opcional)</label>
+      <label for="donorCustomAmountInput" id="customAmountLabel">${lang === 'es' ? 'Monto personalizado CLP (opcional)' : 'Custom CLP amount (optional)'}</label>
       <div class="clp-input-wrap">
         <span class="clp-prefix" aria-hidden="true">$</span>
         <input id="donorCustomAmountInput" type="text" inputmode="numeric" autocomplete="off"
-               data-clp-input="1" data-max-digits="8" value="" placeholder="Ej. 15.000" />
+               data-clp-input="1" data-max-digits="8" value="" placeholder="${lang === 'es' ? 'Ej. 15.000' : 'e.g., 15.000'}" />
         <span class="clp-suffix" aria-hidden="true">CLP</span>
       </div>
       <div class="clp-hint" id="customAmountHint"></div>
@@ -72,20 +73,20 @@ function updateCustomAmountReadouts() {
     } else if (custom >= MIN_CUSTOM_CLP) {
       hintEl.className = 'clp-hint';
       hintEl.textContent = lang === 'es'
-        ? `Monto activo: $${formatChileanInt(custom)} CLP (${isMonthly ? 'mensual' : 'único'}).`
-        : `Active amount: $${formatChileanInt(custom)} CLP (${isMonthly ? 'monthly' : 'one-time'}).`;
+        ? `Donación activa: $${formatChileanInt(custom)} CLP (${isMonthly ? 'mensual' : 'única'}).`
+        : `Active donation: $${formatChileanInt(custom)} CLP (${isMonthly ? 'monthly' : 'one-time'}).`;
     } else {
       hintEl.className = 'clp-hint';
       hintEl.textContent = lang === 'es'
-        ? 'Déjalo vacío para usar el monto del plan seleccionado.'
-        : 'Leave blank to use the selected plan amount.';
+        ? 'Déjalo vacío para usar el monto del tramo seleccionado.'
+        : 'Leave blank to use the selected donor tier amount.';
     }
   }
 
   const submitBtn = document.getElementById('checkoutSubmitBtn');
   if (submitBtn) {
     submitBtn.textContent = isMonthly
-      ? `${lang === 'es' ? 'Registrar' : 'Register'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
+      ? `${lang === 'es' ? 'Registrar Donación' : 'Pledge'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
       : `${lang === 'es' ? 'Registrar Aporte Único' : 'Log One-Time Gift'} (${formatCLP(currentAmt)})`;
     submitBtn.className = `btn ${isMonthly ? 'btn-primary' : 'btn-coral'}`;
   }
@@ -109,7 +110,7 @@ function updateWalletCardPreviewOnly() {
         ? (s.memberDiscountActive && s.activeMemberTier === plan.id
             ? (lang === 'es' ? '15% OFF ACTIVO ✓' : '15% OFF ACTIVE ✓')
             : (lang === 'es' ? '15% OFF en Tienda' : '15% Boutique OFF'))
-        : (lang === 'es' ? 'Socio Preventivo' : 'Standard Member'));
+        : (lang === 'es' ? 'Socio Preventivo' : 'Standard Donor'));
 
   const tierEl = document.getElementById('wcTier');
   const nameEl = document.getElementById('wcName');
@@ -214,11 +215,11 @@ export function renderSubscriptions() {
   const customLabel = document.getElementById('customAmountLabel');
   if (customLabel) {
     customLabel.textContent = lang === 'es'
-      ? 'Otro monto CLP (opcional)'
+      ? 'Monto personalizado CLP (opcional)'
       : 'Custom CLP amount (optional)';
   }
   if (customInput) {
-    customInput.placeholder = lang === 'es' ? 'Ej. 15.000' : 'e.g. 15.000';
+    customInput.placeholder = lang === 'es' ? 'Ej. 15.000' : 'e.g., 15.000';
     if (document.activeElement !== customInput) {
       const formatted = s.customAmountCLP ? formatChileanInt(s.customAmountCLP) : '';
       if (customInput.value !== formatted) customInput.value = formatted;
@@ -230,21 +231,21 @@ export function renderSubscriptions() {
 
   if (checkoutTitle) {
     checkoutTitle.textContent = isMonthly
-      ? (lang === 'es' ? 'Activa tu Escudo Mensual' : 'Activate Monthly Shield')
+      ? (lang === 'es' ? 'Activa tu Donación Mensual' : 'Activate Monthly Donor Shield')
       : (lang === 'es' ? 'Completar Aporte Único' : 'Complete One-Time Gift');
   }
   if (checkoutSub) {
     checkoutSub.textContent = isMonthly
       ? (plan.hasStoreDiscount
           ? (lang === 'es'
-              ? 'Registra tu compromiso en línea, genera tu Tarjeta PNG y desbloquea 15% OFF automático en la Tienda.'
-              : 'Logs your live pledge, issues your Wallet Card PNG, and unlocks 15% OFF in the Boutique.')
+              ? 'Registra tu compromiso solidario mensual, emite tu Tarjeta PNG y desbloquea 15% OFF de agradecimiento en la Tienda.'
+              : 'Logs your live monthly donation pledge, issues your Donor Card PNG, and unlocks a thank-you 15% Boutique discount.')
           : (lang === 'es'
-              ? 'Registra tu compromiso y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
-              : 'Logs your live pledge and issues your Wallet Card PNG. Upgrade to Guardian ($12k) anytime for 15% OFF.'))
+              ? 'Registra tu compromiso solidario mensual y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
+              : 'Logs your live monthly pledge and issues your Donor Card PNG. Upgrade to Guardian ($12k) anytime for 15% Boutique OFF.'))
       : (lang === 'es'
-          ? 'Registra un aporte aislado sin sumar suscriptores recurrentes ni activar el 15% OFF mensual.'
-          : 'Logs a single transfer commitment without adding a recurring subscriber or activating the 15% monthly boutique perk.');
+          ? 'Registra un aporte aislado sin sumar socios mensuales ni activar el 15% OFF en Tienda.'
+          : 'Logs a single transfer commitment without joining the monthly donor base or activating the 15% boutique thank-you perk.');
   }
 
   const coffeeEl = document.getElementById('coffeeEquivGrid');
@@ -296,7 +297,7 @@ export function renderSubscriptions() {
       receipt.classList.add('show');
       document.getElementById('onetimeReceiptText').innerHTML = lang === 'es'
         ? `<strong>¡Gracias por registrar tu aporte único de ${formatCLP(s.lastOneTimeReceipt.amount)}!</strong>
-           <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Los aportes únicos no suman previsibilidad mensual ni activan el 15% OFF en Tienda. Puedes pasar al plan Guardián ($12.000/mes) cuando quieras.</div>`
+           <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Los aportes únicos no suman previsibilidad mensual ni activan el 15% OFF en Tienda. Puedes pasar al tramo Guardián ($12.000/mes) cuando quieras.</div>`
         : `<strong>Thank you for logging your ${formatCLP(s.lastOneTimeReceipt.amount)} one-time gift!</strong>
            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">One-time transfers do not add recurring predictability or unlock 15% Boutique pricing. Switch to a $12.000 CLP/mo Guardian Shield anytime.</div>`;
     } else {
@@ -341,7 +342,7 @@ export function downloadWalletCardPNG() {
   ctx.fill();
 
   const orb = ctx.createRadialGradient(840, 80, 10, 840, 80, 260);
-  orb.addColorStop(0, 'rgba(196, 240, 82, 0.36)');
+  orb.addColorStop(0, 'rgba(196, 240, 82, 0.28)');
   orb.addColorStop(1, 'rgba(196, 240, 82, 0)');
   ctx.fillStyle = orb;
   ctx.fillRect(0, 0, 960, 560);
@@ -360,7 +361,7 @@ export function downloadWalletCardPNG() {
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = "700 56px 'Outfit', 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText(s.donorName.trim() || 'Galgo Supporter', 56, 232);
+  ctx.fillText(s.donorName.trim() || (lang === 'es' ? 'Socio Galgos' : 'Galgo Supporter'), 56, 232);
 
   ctx.fillStyle = '#DAFF75';
   ctx.font = "600 25px 'Plus Jakarta Sans', sans-serif";
@@ -380,7 +381,7 @@ export function downloadWalletCardPNG() {
   ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('ID', 56, 434);
   ctx.fillText(isMonthly ? (lang === 'es' ? 'ESCUDO MENSUAL' : 'MONTHLY SHIELD') : (lang === 'es' ? 'CONTRIBUCIÓN' : 'CONTRIBUTION'), 360, 434);
-  ctx.fillText(lang === 'es' ? 'BENEFICIO' : 'MEMBER PERK', 660, 434);
+  ctx.fillText(lang === 'es' ? 'BENEFICIO' : 'DONOR PERK', 660, 434);
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = "700 26px 'Outfit', 'Plus Jakarta Sans', sans-serif";
@@ -445,7 +446,7 @@ export function initSubscriptions() {
     const customParsed = customInput ? parseChileanInt(customInput.value) : (Number(s.customAmountCLP) || 0);
     const amountCLP = getSelectedAmount(plan, s.billingMode, customParsed);
     const isCustom = customParsed >= MIN_CUSTOM_CLP;
-    const donorName = (s.donorName || '').trim() || 'Socio Galgos';
+    const donorName = (s.donorName || '').trim() || (lang === 'es' ? 'Socio Galgos' : 'Galgo Supporter');
     const donorEmail = (s.donorEmail || '').trim();
     const memberCardId = document.getElementById('wcId')?.textContent || ('SUB-' + Date.now().toString().slice(-4));
     const unlocksDiscount = Boolean(plan.hasStoreDiscount || amountCLP >= 12000);

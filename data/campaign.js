@@ -28,7 +28,7 @@ export const CAMPAIGN = {
       month: { en: 'February', es: 'Febrero' },
       weeks: { en: 'Weeks 9–12 · Conversion', es: 'Semanas 9–12 · Conversión' },
       focus: {
-        en: 'Feb 1 World Galgo Day Galgo-a-thon, Ley 21.020 kids workshop, and 30% attendee-to-monthly conversion push.',
+        en: 'Feb 1 World Galgo Day Galgo-a-thon, Ley 21.020 kids workshop, and 30% attendee-to-monthly donor push.',
         es: 'Galgo-a-thon 1 de febrero (Día Mundial del Galgo), taller infantil Ley 21.020 y meta de 30% conversión a socios.'
       }
     }
@@ -55,8 +55,8 @@ export const CAMPAIGN = {
       location: { en: 'Rancagua Community Hub', es: 'Centro Comunitario Rancagua' },
       title: { en: 'Summer Community Bingo Night', es: 'Bingo Comunitario por los Galgos' },
       desc: {
-        en: 'Family-friendly bingo night with local CSR prizes, veggie snacks, and QR tables linking one-time tickets to $12k Guardian plans.',
-        es: 'Noche familiar de bingo con premios de aliados locales, cafetería y QR en mesas para sumarse al plan Guardián.'
+        en: 'Family-friendly bingo night with local CSR prizes, veggie snacks, and QR tables linking one-time tickets to $12k Guardian pledges.',
+        es: 'Noche familiar de bingo con premios de aliados locales, cafetería y QR en mesas para sumarse al tramo Guardián.'
       },
       action: 'rsvp'
     },
@@ -130,7 +130,7 @@ export const CAMPAIGN = {
     { id: 'art-3', artist: '@sofia.foto', title: 'Atardecer con Merlín', medium: 'Photography', likes: 41 }
   ],
   baselineWallNotes: [
-    { author: 'Catalina M.', city: 'Rancagua', msg: { en: 'Just signed up as a monthly guardian for Bowie! Let’s hit 210 guardians!', es: '¡Me sumé como guardiana mensual por Bowie! ¡Vamos por esos 210 socios!' }, time: '2h' },
+    { author: 'Catalina M.', city: 'Rancagua', msg: { en: 'Just signed up as a monthly guardian for Bowie! Let’s hit 210 monthly donors!', es: '¡Me sumé como guardiana mensual por Bowie! ¡Vamos por esos 210 socios!' }, time: '2h' },
     { author: 'Javier & Nino', city: 'Viña del Mar', msg: { en: 'Nino sends big sofa hugs to every rescued galgo waiting for home.', es: 'Nino manda abrazos desde el sillón a cada galgo que espera su familia.' }, time: '5h' },
     { author: 'Matías R.', city: 'Santiago', msg: { en: 'Ordered the Run Free organic tee + Martingale for our January meet-up.', es: 'Pedimos la polera Run Free y collar Martingale para el encuentro de enero.' }, time: '1d' }
   ],
@@ -138,7 +138,7 @@ export const CAMPAIGN = {
     {
       id: 'foster',
       tone: 'coral',
-      trackValue: 'Zero-Cost Foster Home (Rancagua / Lampa / National)',
+      trackValue: 'foster',
       badge: { en: 'Urgent · Rancagua & Lampa', es: 'Urgente · Rancagua y Lampa' },
       title: { en: 'Zero-Cost Foster Homes ($0)', es: 'Red de Temporales Costo Cero' },
       desc: {
@@ -149,7 +149,7 @@ export const CAMPAIGN = {
     {
       id: 'content',
       tone: 'aqua',
-      trackValue: 'Content & Storytelling Team (Equipo de Contenidos)',
+      trackValue: 'content',
       badge: { en: 'Remote · Nationwide', es: 'Remoto · Todo Chile' },
       title: { en: 'Content & Storytelling Squad', es: 'Equipo de Contenidos' },
       desc: {
@@ -160,7 +160,7 @@ export const CAMPAIGN = {
     {
       id: 'field',
       tone: 'teal',
-      trackValue: 'Field Volunteer (Fairs, Bingo & Transport)',
+      trackValue: 'field',
       badge: { en: 'Summer Events · Dec–Feb', es: 'Eventos Verano · Dic–Feb' },
       title: { en: 'Field & Bingo Volunteers', es: 'Voluntariado en Terreno' },
       desc: {

@@ -10,7 +10,7 @@ export const DICT = {
     navShop: 'Boutique',
     navSummer: 'Summer',
     navAbout: 'Ley 21.020',
-    pitchBtn: 'Pitch',
+    pitchBtn: 'Impact',
     bagLabel: 'Bag',
     labCustomTextLbl: 'Custom Text Overlay (Optional)',
     labScaleLbl: 'Print Size',
@@ -24,7 +24,7 @@ export const DICT = {
     pubTransCard2Sub: '100% of food, Martingale collars & coats covered by monthly shields',
     pubTransCard3Title: 'Quarterly Open Reports',
     pubTransCard3Sub: 'Every donor receives itemized clinic & rescue transparency summaries',
-    footerPitchLink: 'Executive Pitch (P)',
+    footerPitchLink: 'Executive Impact Deck (P)',
 
     memberBtn: 'Member',
     walletOpenPanel: 'Open Member Control Center →',
@@ -33,7 +33,7 @@ export const DICT = {
     heroBadge: 'Since 2018 · Quilicura to Nationwide',
     heroTitlePre: 'Give Every Rescued Galgo a ',
     heroTitleAccent: 'Predictable Future.',
-    heroLead: 'Over 500 greyhounds are abandoned every year in Chile after illegal racing. A small monthly shield—the cost of a daily coffee—funds 100% of their veterinary recovery and $0 foster care.',
+    heroLead: 'Over 500 greyhounds are abandoned every year in Chile after illegal racing. A small monthly donation—the cost of a daily coffee—funds 100% of their veterinary recovery and $0 foster care.',
     heroCtaPrimary: 'Become a Monthly Guardian',
     heroCtaAlert: 'Report Galgo in Danger',
     heroCtaPack: 'Meet the Pack',
@@ -45,7 +45,7 @@ export const DICT = {
     shieldCancel: 'Cancel anytime',
     shieldTitle: 'Pick Your Monthly Impact',
     shieldSub: '100% open-book CLP allocation.',
-    shieldCta: 'Continue to Checkout →',
+    shieldCta: 'Continue to Monthly Gift →',
 
     plansBadge: 'Monthly Rescue Shield',
     plansTitle: 'Choose How You Stand With Them',
@@ -56,7 +56,7 @@ export const DICT = {
     nudgeBtn: 'Switch to Monthly',
     lblName: 'Your Name',
     lblEmail: 'Email for Open-Book Reports',
-    lblPlan: 'Selected Plan',
+    lblPlan: 'Selected Donor Tier',
     lblDog: 'Dedicate to a Rescued Galgo',
     walletDownload: 'Download Wallet Card PNG',
     walletInspect: 'See How Funds Help →',
@@ -64,20 +64,20 @@ export const DICT = {
     simBadge: 'Open-Book Transparency',
     simTitle: 'Where Every Monthly Peso Goes',
     simDesc: 'We publish our monthly care budget openly so every guardian knows exactly how their support heals rescued greyhounds.',
-    simLabel: 'Simulated Monthly Guardians',
-    simSubLabel: 'active recurring donors',
+    simLabel: 'Simulated Monthly Donors',
+    simSubLabel: 'active monthly donors',
     presetBase: 'Baseline (85)',
     presetFloor: '+50% Floor (128)',
     presetM6: '6-Mo 100% Vet (210)',
     presetM12: '12-Mo Goal (380)',
-    simKpiRev: 'Predictable Monthly Revenue',
+    simKpiRev: 'Predictable Monthly Funding',
     simKpiDogs: 'Galgo Rehabs Funded',
     simKpiStatus: 'Operational Stability',
     donutEyebrow: 'Transparent Allocation (Tap Any Pillar)',
     donutTitle: 'Where Every Monthly Peso Goes',
     areaEyebrow: '12-Month Cash Flow · Tap Any Month',
-    areaTitle: '65% Subscription vs. 35% One-Time',
-    legendSub: 'Monthly Funnel (65% Retention)',
+    areaTitle: '65% Monthly Donors vs. 35% One-Time',
+    legendSub: 'Monthly Donors (65% Retention)',
     legendOne: 'Sporadic Transfers (35% Retention)',
 
     mapBadge: 'National Rescue Network',
@@ -113,7 +113,7 @@ export const DICT = {
 
     shopBadge: 'Galgo Gear & Organic Apparel',
     shopTitle: 'Sighthound Boutique & Design Studios',
-    shopDesc: '100% of net proceeds fund sighthound rehabilitation & zero-cost fosters. Guardian and Protector members save 15% and earn up to 2× Galgo Points.',
+    shopDesc: '100% of net proceeds fund sighthound rehabilitation & zero-cost fosters. Guardian and Protector donors save 15% and earn up to 2× Galgo Points.',
     smartMerchLabel: 'Summer Merch SMART Goal',
     studioTabLab: 'Merch Designer 2.0 & PoC',
     studioTabDress: 'Dress Your Galgo Studio',
@@ -121,11 +121,11 @@ export const DICT = {
     shopFilterGear: 'Sighthound Gear',
     shopFilterApparel: 'Donor Apparel',
     shopFilterBundle: 'Summer Bundles',
-    previewDiscountLabel: 'Preview 15% Guardian Member Pricing',
+    previewDiscountLabel: 'Preview 15% Guardian Donor Pricing',
 
     bagTitle: 'Your Rescue Bag',
     bagSubtotal: 'Subtotal',
-    bagDiscount: 'Guardian Member Perk (15% OFF)',
+    bagDiscount: 'Guardian Donor Perk (15% OFF)',
     bagCouponRowLbl: 'Points Coupon Applied',
     bagDemoFill: '⚡ Demo',
     bagTotal: 'Total',
@@ -134,16 +134,19 @@ export const DICT = {
     alertModalBadge: 'Urgent Protection · Ley 21.020',
     alertModalTitle: 'Saw a Galgo in Danger?',
     alertModalDesc: 'Log location and safe evidence anonymously. Never confront aggressors directly; file with Carabineros / PDI (BIDEMA) to obtain a Fiscalía RUC.',
-    alertLocLbl: 'Comuna & Region',
+    alertLocLbl: 'City / District & Region',
     alertRucLbl: 'Fiscalía RUC Number (Optional)',
     alertDetLbl: 'Situation & Evidence Available',
     alertSubmit: 'Register Confidential Alert',
 
-    fosterModalBadge: 'Hogar Temporal Costo Cero',
+    fosterModalBadge: 'Zero-Cost Foster Program',
     fosterModalTitle: 'Join Our Foster & Volunteer Network',
     fosterModalDesc: 'We cover 100% of food, vet visits, and Martingale gear for foster homes—or join our Content Team from home.',
     fosterNameLbl: 'Your Name',
     fosterTrackLbl: 'Volunteer Track',
+    fosterOptFoster: 'Zero-Cost Foster Home (Rancagua / Lampa / Nationwide)',
+    fosterOptContent: 'Content & Storytelling Team',
+    fosterOptField: 'Field Volunteer (Fairs, Bingo & Transport)',
     fosterSubmit: 'Submit Application',
     resetDemo: '↺ Reset Demo',
     studioTagline: '100% Organic Cotton & Sighthound Fit',
@@ -247,9 +250,6 @@ export const DICT = {
     phCsrEmail: 'partners@company.cl',
     phArtHandle: '@yourhandle',
     phArtTitle: 'e.g., Dawn Sprint in Rancagua'
-
-
-
   },
 
   es: {
@@ -261,7 +261,7 @@ export const DICT = {
     navShop: 'Tienda',
     navSummer: 'Verano',
     navAbout: 'Ley 21.020',
-    pitchBtn: 'Pitch',
+    pitchBtn: 'Impacto',
     bagLabel: 'Bolsa',
     labCustomTextLbl: 'Texto Personalizado (Opcional)',
     labScaleLbl: 'Escala Estampado',
@@ -275,7 +275,7 @@ export const DICT = {
     pubTransCard2Sub: '100% de alimento, collar Martingale y abrigo cubiertos por socios',
     pubTransCard3Title: 'Reportes Trimestrales',
     pubTransCard3Sub: 'Cada socio recibe rendición abierta de gastos clínicos y rescates',
-    footerPitchLink: 'Modo Pitch (P)',
+    footerPitchLink: 'Deck Ejecutivo (P)',
 
     memberBtn: 'Mi Panel',
     walletOpenPanel: 'Abrir Centro de Miembro →',
@@ -284,7 +284,7 @@ export const DICT = {
     heroBadge: 'Desde 2018 · De Quilicura a Todo Chile',
     heroTitlePre: 'Dale a Cada Galgo Rescatado un ',
     heroTitleAccent: 'Futuro Predecible.',
-    heroLead: 'Más de 500 galgos son abandonados cada año en Chile tras carreras ilegales. Un pequeño escudo mensual —el valor de un café diario— financia el 100% de su recuperación veterinaria y hogares temporales costo cero.',
+    heroLead: 'Más de 500 galgos son abandonados cada año en Chile tras carreras ilegales. Una pequeña donación mensual —el valor de un café diario— financia el 100% de su recuperación veterinaria y hogares temporales costo cero.',
     heroCtaPrimary: 'Hazte Guardián Mensual',
     heroCtaAlert: 'Reportar Galgo en Peligro',
     heroCtaPack: 'Conoce la Manada',
@@ -296,18 +296,18 @@ export const DICT = {
     shieldCancel: 'Cancela cuando quieras',
     shieldTitle: 'Elige tu Impacto Mensual',
     shieldSub: 'Asignación 100% transparente en CLP.',
-    shieldCta: 'Continuar al Registro →',
+    shieldCta: 'Continuar a tu Aporte →',
 
     plansBadge: 'Escudo Mensual de Rescate',
     plansTitle: 'Elige Cómo Acompañar su Recuperación',
     modeMonthly: 'Guardián Mensual',
     modeOnetime: 'Aporte Único',
     nudgeStrong: '¿Sabías que el 65% de los donantes únicos no vuelve a donar?',
-    nudgeSub: 'Incluso con $5.000 CLP/mes das estabilidad todo el año a las clínicas, y el plan Guardián ($12k) desbloquea 15% OFF en la Tienda.',
+    nudgeSub: 'Incluso con $5.000 CLP/mes das estabilidad todo el año a las clínicas, y el tramo Guardián ($12k) desbloquea 15% OFF en la Tienda.',
     nudgeBtn: 'Cambiar a Mensual',
     lblName: 'Tu Nombre',
     lblEmail: 'Correo para Reportes Transparentes',
-    lblPlan: 'Plan Seleccionado',
+    lblPlan: 'Tramo de Donación',
     lblDog: 'Apadrina a un Galgo Rescatado',
     walletDownload: 'Descargar Tarjeta Digital PNG',
     walletInspect: 'Ver Destino de Fondos →',
@@ -315,20 +315,20 @@ export const DICT = {
     simBadge: 'Transparencia a Libro Abierto',
     simTitle: 'Cómo se Distribuye Cada Peso',
     simDesc: 'Publicamos nuestra estructura mensual a libro abierto para que cada socio sepa exactamente cómo su aporte sana a los galgos rescatados.',
-    simLabel: 'Guardianes Mensuales Simulados',
-    simSubLabel: 'donantes recurrentes activos',
+    simLabel: 'Socios Mensuales Simulados',
+    simSubLabel: 'donantes mensuales activos',
     presetBase: 'Base Actual (85)',
     presetFloor: 'Piso +50% (128)',
     presetM6: 'Mes 6 · 100% Vet (210)',
     presetM12: 'Meta 12m (380)',
-    simKpiRev: 'Ingreso Mensual Predecible',
+    simKpiRev: 'Base Mensual Predecible',
     simKpiDogs: 'Galgos Rehabilitados / Año',
     simKpiStatus: 'Estabilidad Operativa',
     donutEyebrow: 'Asignación Transparente (Toca un Pilar)',
     donutTitle: 'Dónde Va Cada Peso Mensual',
     areaEyebrow: 'Flujo de Caja a 12 Meses · Toca un Mes',
-    areaTitle: 'Suscripciones (65%) vs. Aporte Único (35%)',
-    legendSub: 'Embudo Mensual (65% Retención)',
+    areaTitle: 'Socios Mensuales (65%) vs. Aporte Único (35%)',
+    legendSub: 'Socios Mensuales (65% Retención)',
     legendOne: 'Transferencias Esporádicas (35%)',
 
     mapBadge: 'Red Nacional de Rescate',
@@ -395,6 +395,9 @@ export const DICT = {
     fosterModalDesc: 'Cubrimos el 100% de alimento, veterinario y collar Martingale en hogares temporales — o súmate al Equipo de Contenidos desde casa.',
     fosterNameLbl: 'Tu Nombre',
     fosterTrackLbl: 'Área de Voluntariado',
+    fosterOptFoster: 'Hogar Temporal Costo Cero (Rancagua / Lampa / Todo Chile)',
+    fosterOptContent: 'Equipo de Contenidos y Difusión',
+    fosterOptField: 'Voluntariado en Terreno (Ferias, Bingo y Traslados)',
     fosterSubmit: 'Enviar Postulación',
     resetDemo: '↺ Reiniciar Demo',
     studioTagline: 'Algodón Orgánico 100% y Calce para Lebreles',
@@ -498,9 +501,6 @@ export const DICT = {
     phCsrEmail: 'alianzas@empresa.cl',
     phArtHandle: '@tuusuario',
     phArtTitle: 'ej., Carrera Libre al Amanecer'
-
-
-
   }
 };
 
@@ -536,7 +536,6 @@ export function applyStaticI18n() {
     if (translated) el.setAttribute('placeholder', translated);
   });
 
-  // Update EN / ES pill buttons
   document.querySelectorAll('[data-set-lang]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.setLang === lang);
   });

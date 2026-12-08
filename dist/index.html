@@ -3253,7 +3253,7 @@ section[id] {
 
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px; font-size:0.82rem; color:var(--text-secondary);">
               <span><strong>+40%</strong> <span data-i18n="kpiMalnourished">Arrive malnourished</span></span>
-              <span><strong>$0</strong> Hogar Temporal</span>
+              <span data-i18n="baFosterChip" style="font-weight:700;">$0 Foster Care</span>
               <span><strong>60%</strong> <span data-i18n="kpiRecovery">Full recovery today</span></span>
             </div>
           </div>
@@ -3758,10 +3758,10 @@ section[id] {
         <div class="field">
           <label for="fosterTrack" data-i18n="fosterTrackLbl">Volunteer Track</label>
           <select id="fosterTrack">
-            <option>Zero-Cost Foster Home (Rancagua / Lampa / National)</option>
-            <option>Content &amp; Storytelling Team (Equipo de Contenidos)</option>
-            <option>Field Volunteer (Fairs, Bingo &amp; Transport)</option>
-          </select>
+          <option value="foster" data-i18n="fosterOptFoster">Zero-Cost Foster Home (Rancagua / Lampa / Nationwide)</option>
+          <option value="content" data-i18n="fosterOptContent">Content &amp; Storytelling Team</option>
+          <option value="field" data-i18n="fosterOptField">Field Volunteer (Fairs, Bingo &amp; Transport)</option>
+        </select>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="fosterSubmit">Submit Application</button>
       </form>
@@ -4244,9 +4244,9 @@ const COMMERCE = {
     }
   ],
   allocation: [
-    { id: 'vet', label: { en: 'Vet & Rehab', es: 'Vet y Rehab' }, pct: 45, color: '#0C5A5C' },
-    { id: 'foster', label: { en: 'Food & $0 Fosters', es: 'Alimento y Temp.' }, pct: 28, color: '#EE6C35' },
-    { id: 'legal', label: { en: 'Legal RUC & Outreach', es: 'Legal RUC y Difusión' }, pct: 15, color: '#0EA5A4' },
+    { id: 'vet', label: { en: 'Vet & Rehab', es: 'Vet y Rehab' }, pct: 45, color: '#0B585B' },
+    { id: 'foster', label: { en: 'Food & $0 Fosters', es: 'Alimento y Temp.' }, pct: 28, color: '#D9551E' },
+    { id: 'legal', label: { en: 'Legal RUC & Outreach', es: 'Legal RUC y Difusión' }, pct: 15, color: '#0D9D9C' },
     { id: 'digital', label: { en: 'Retention & Merch Ops', es: 'Retención y Merch' }, pct: 12, color: '#84BD00' }
   ],
   products: [
@@ -4345,7 +4345,7 @@ const CAMPAIGN = {
       month: { en: 'February', es: 'Febrero' },
       weeks: { en: 'Weeks 9–12 · Conversion', es: 'Semanas 9–12 · Conversión' },
       focus: {
-        en: 'Feb 1 World Galgo Day Galgo-a-thon, Ley 21.020 kids workshop, and 30% attendee-to-monthly conversion push.',
+        en: 'Feb 1 World Galgo Day Galgo-a-thon, Ley 21.020 kids workshop, and 30% attendee-to-monthly donor push.',
         es: 'Galgo-a-thon 1 de febrero (Día Mundial del Galgo), taller infantil Ley 21.020 y meta de 30% conversión a socios.'
       }
     }
@@ -4372,8 +4372,8 @@ const CAMPAIGN = {
       location: { en: 'Rancagua Community Hub', es: 'Centro Comunitario Rancagua' },
       title: { en: 'Summer Community Bingo Night', es: 'Bingo Comunitario por los Galgos' },
       desc: {
-        en: 'Family-friendly bingo night with local CSR prizes, veggie snacks, and QR tables linking one-time tickets to $12k Guardian plans.',
-        es: 'Noche familiar de bingo con premios de aliados locales, cafetería y QR en mesas para sumarse al plan Guardián.'
+        en: 'Family-friendly bingo night with local CSR prizes, veggie snacks, and QR tables linking one-time tickets to $12k Guardian pledges.',
+        es: 'Noche familiar de bingo con premios de aliados locales, cafetería y QR en mesas para sumarse al tramo Guardián.'
       },
       action: 'rsvp'
     },
@@ -4447,7 +4447,7 @@ const CAMPAIGN = {
     { id: 'art-3', artist: '@sofia.foto', title: 'Atardecer con Merlín', medium: 'Photography', likes: 41 }
   ],
   baselineWallNotes: [
-    { author: 'Catalina M.', city: 'Rancagua', msg: { en: 'Just signed up as a monthly guardian for Bowie! Let’s hit 210 guardians!', es: '¡Me sumé como guardiana mensual por Bowie! ¡Vamos por esos 210 socios!' }, time: '2h' },
+    { author: 'Catalina M.', city: 'Rancagua', msg: { en: 'Just signed up as a monthly guardian for Bowie! Let’s hit 210 monthly donors!', es: '¡Me sumé como guardiana mensual por Bowie! ¡Vamos por esos 210 socios!' }, time: '2h' },
     { author: 'Javier & Nino', city: 'Viña del Mar', msg: { en: 'Nino sends big sofa hugs to every rescued galgo waiting for home.', es: 'Nino manda abrazos desde el sillón a cada galgo que espera su familia.' }, time: '5h' },
     { author: 'Matías R.', city: 'Santiago', msg: { en: 'Ordered the Run Free organic tee + Martingale for our January meet-up.', es: 'Pedimos la polera Run Free y collar Martingale para el encuentro de enero.' }, time: '1d' }
   ],
@@ -4455,7 +4455,7 @@ const CAMPAIGN = {
     {
       id: 'foster',
       tone: 'coral',
-      trackValue: 'Zero-Cost Foster Home (Rancagua / Lampa / National)',
+      trackValue: 'foster',
       badge: { en: 'Urgent · Rancagua & Lampa', es: 'Urgente · Rancagua y Lampa' },
       title: { en: 'Zero-Cost Foster Homes ($0)', es: 'Red de Temporales Costo Cero' },
       desc: {
@@ -4466,7 +4466,7 @@ const CAMPAIGN = {
     {
       id: 'content',
       tone: 'aqua',
-      trackValue: 'Content & Storytelling Team (Equipo de Contenidos)',
+      trackValue: 'content',
       badge: { en: 'Remote · Nationwide', es: 'Remoto · Todo Chile' },
       title: { en: 'Content & Storytelling Squad', es: 'Equipo de Contenidos' },
       desc: {
@@ -4477,7 +4477,7 @@ const CAMPAIGN = {
     {
       id: 'field',
       tone: 'teal',
-      trackValue: 'Field Volunteer (Fairs, Bingo & Transport)',
+      trackValue: 'field',
       badge: { en: 'Summer Events · Dec–Feb', es: 'Eventos Verano · Dic–Feb' },
       title: { en: 'Field & Bingo Volunteers', es: 'Voluntariado en Terreno' },
       desc: {
@@ -5953,7 +5953,7 @@ const DICT = {
     navShop: 'Boutique',
     navSummer: 'Summer',
     navAbout: 'Ley 21.020',
-    pitchBtn: 'Pitch',
+    pitchBtn: 'Impact',
     bagLabel: 'Bag',
     labCustomTextLbl: 'Custom Text Overlay (Optional)',
     labScaleLbl: 'Print Size',
@@ -5967,7 +5967,7 @@ const DICT = {
     pubTransCard2Sub: '100% of food, Martingale collars & coats covered by monthly shields',
     pubTransCard3Title: 'Quarterly Open Reports',
     pubTransCard3Sub: 'Every donor receives itemized clinic & rescue transparency summaries',
-    footerPitchLink: 'Executive Pitch (P)',
+    footerPitchLink: 'Executive Impact Deck (P)',
 
     memberBtn: 'Member',
     walletOpenPanel: 'Open Member Control Center →',
@@ -5976,7 +5976,7 @@ const DICT = {
     heroBadge: 'Since 2018 · Quilicura to Nationwide',
     heroTitlePre: 'Give Every Rescued Galgo a ',
     heroTitleAccent: 'Predictable Future.',
-    heroLead: 'Over 500 greyhounds are abandoned every year in Chile after illegal racing. A small monthly shield—the cost of a daily coffee—funds 100% of their veterinary recovery and $0 foster care.',
+    heroLead: 'Over 500 greyhounds are abandoned every year in Chile after illegal racing. A small monthly donation—the cost of a daily coffee—funds 100% of their veterinary recovery and $0 foster care.',
     heroCtaPrimary: 'Become a Monthly Guardian',
     heroCtaAlert: 'Report Galgo in Danger',
     heroCtaPack: 'Meet the Pack',
@@ -5988,7 +5988,7 @@ const DICT = {
     shieldCancel: 'Cancel anytime',
     shieldTitle: 'Pick Your Monthly Impact',
     shieldSub: '100% open-book CLP allocation.',
-    shieldCta: 'Continue to Checkout →',
+    shieldCta: 'Continue to Monthly Gift →',
 
     plansBadge: 'Monthly Rescue Shield',
     plansTitle: 'Choose How You Stand With Them',
@@ -5999,7 +5999,7 @@ const DICT = {
     nudgeBtn: 'Switch to Monthly',
     lblName: 'Your Name',
     lblEmail: 'Email for Open-Book Reports',
-    lblPlan: 'Selected Plan',
+    lblPlan: 'Selected Donor Tier',
     lblDog: 'Dedicate to a Rescued Galgo',
     walletDownload: 'Download Wallet Card PNG',
     walletInspect: 'See How Funds Help →',
@@ -6007,20 +6007,20 @@ const DICT = {
     simBadge: 'Open-Book Transparency',
     simTitle: 'Where Every Monthly Peso Goes',
     simDesc: 'We publish our monthly care budget openly so every guardian knows exactly how their support heals rescued greyhounds.',
-    simLabel: 'Simulated Monthly Guardians',
-    simSubLabel: 'active recurring donors',
+    simLabel: 'Simulated Monthly Donors',
+    simSubLabel: 'active monthly donors',
     presetBase: 'Baseline (85)',
     presetFloor: '+50% Floor (128)',
     presetM6: '6-Mo 100% Vet (210)',
     presetM12: '12-Mo Goal (380)',
-    simKpiRev: 'Predictable Monthly Revenue',
+    simKpiRev: 'Predictable Monthly Funding',
     simKpiDogs: 'Galgo Rehabs Funded',
     simKpiStatus: 'Operational Stability',
     donutEyebrow: 'Transparent Allocation (Tap Any Pillar)',
     donutTitle: 'Where Every Monthly Peso Goes',
     areaEyebrow: '12-Month Cash Flow · Tap Any Month',
-    areaTitle: '65% Subscription vs. 35% One-Time',
-    legendSub: 'Monthly Funnel (65% Retention)',
+    areaTitle: '65% Monthly Donors vs. 35% One-Time',
+    legendSub: 'Monthly Donors (65% Retention)',
     legendOne: 'Sporadic Transfers (35% Retention)',
 
     mapBadge: 'National Rescue Network',
@@ -6056,7 +6056,7 @@ const DICT = {
 
     shopBadge: 'Galgo Gear & Organic Apparel',
     shopTitle: 'Sighthound Boutique & Design Studios',
-    shopDesc: '100% of net proceeds fund sighthound rehabilitation & zero-cost fosters. Guardian and Protector members save 15% and earn up to 2× Galgo Points.',
+    shopDesc: '100% of net proceeds fund sighthound rehabilitation & zero-cost fosters. Guardian and Protector donors save 15% and earn up to 2× Galgo Points.',
     smartMerchLabel: 'Summer Merch SMART Goal',
     studioTabLab: 'Merch Designer 2.0 & PoC',
     studioTabDress: 'Dress Your Galgo Studio',
@@ -6064,11 +6064,11 @@ const DICT = {
     shopFilterGear: 'Sighthound Gear',
     shopFilterApparel: 'Donor Apparel',
     shopFilterBundle: 'Summer Bundles',
-    previewDiscountLabel: 'Preview 15% Guardian Member Pricing',
+    previewDiscountLabel: 'Preview 15% Guardian Donor Pricing',
 
     bagTitle: 'Your Rescue Bag',
     bagSubtotal: 'Subtotal',
-    bagDiscount: 'Guardian Member Perk (15% OFF)',
+    bagDiscount: 'Guardian Donor Perk (15% OFF)',
     bagCouponRowLbl: 'Points Coupon Applied',
     bagDemoFill: '⚡ Demo',
     bagTotal: 'Total',
@@ -6077,16 +6077,19 @@ const DICT = {
     alertModalBadge: 'Urgent Protection · Ley 21.020',
     alertModalTitle: 'Saw a Galgo in Danger?',
     alertModalDesc: 'Log location and safe evidence anonymously. Never confront aggressors directly; file with Carabineros / PDI (BIDEMA) to obtain a Fiscalía RUC.',
-    alertLocLbl: 'Comuna & Region',
+    alertLocLbl: 'City / District & Region',
     alertRucLbl: 'Fiscalía RUC Number (Optional)',
     alertDetLbl: 'Situation & Evidence Available',
     alertSubmit: 'Register Confidential Alert',
 
-    fosterModalBadge: 'Hogar Temporal Costo Cero',
+    fosterModalBadge: 'Zero-Cost Foster Program',
     fosterModalTitle: 'Join Our Foster & Volunteer Network',
     fosterModalDesc: 'We cover 100% of food, vet visits, and Martingale gear for foster homes—or join our Content Team from home.',
     fosterNameLbl: 'Your Name',
     fosterTrackLbl: 'Volunteer Track',
+    fosterOptFoster: 'Zero-Cost Foster Home (Rancagua / Lampa / Nationwide)',
+    fosterOptContent: 'Content & Storytelling Team',
+    fosterOptField: 'Field Volunteer (Fairs, Bingo & Transport)',
     fosterSubmit: 'Submit Application',
     resetDemo: '↺ Reset Demo',
     studioTagline: '100% Organic Cotton & Sighthound Fit',
@@ -6190,9 +6193,6 @@ const DICT = {
     phCsrEmail: 'partners@company.cl',
     phArtHandle: '@yourhandle',
     phArtTitle: 'e.g., Dawn Sprint in Rancagua'
-
-
-
   },
 
   es: {
@@ -6204,7 +6204,7 @@ const DICT = {
     navShop: 'Tienda',
     navSummer: 'Verano',
     navAbout: 'Ley 21.020',
-    pitchBtn: 'Pitch',
+    pitchBtn: 'Impacto',
     bagLabel: 'Bolsa',
     labCustomTextLbl: 'Texto Personalizado (Opcional)',
     labScaleLbl: 'Escala Estampado',
@@ -6218,7 +6218,7 @@ const DICT = {
     pubTransCard2Sub: '100% de alimento, collar Martingale y abrigo cubiertos por socios',
     pubTransCard3Title: 'Reportes Trimestrales',
     pubTransCard3Sub: 'Cada socio recibe rendición abierta de gastos clínicos y rescates',
-    footerPitchLink: 'Modo Pitch (P)',
+    footerPitchLink: 'Deck Ejecutivo (P)',
 
     memberBtn: 'Mi Panel',
     walletOpenPanel: 'Abrir Centro de Miembro →',
@@ -6227,7 +6227,7 @@ const DICT = {
     heroBadge: 'Desde 2018 · De Quilicura a Todo Chile',
     heroTitlePre: 'Dale a Cada Galgo Rescatado un ',
     heroTitleAccent: 'Futuro Predecible.',
-    heroLead: 'Más de 500 galgos son abandonados cada año en Chile tras carreras ilegales. Un pequeño escudo mensual —el valor de un café diario— financia el 100% de su recuperación veterinaria y hogares temporales costo cero.',
+    heroLead: 'Más de 500 galgos son abandonados cada año en Chile tras carreras ilegales. Una pequeña donación mensual —el valor de un café diario— financia el 100% de su recuperación veterinaria y hogares temporales costo cero.',
     heroCtaPrimary: 'Hazte Guardián Mensual',
     heroCtaAlert: 'Reportar Galgo en Peligro',
     heroCtaPack: 'Conoce la Manada',
@@ -6239,18 +6239,18 @@ const DICT = {
     shieldCancel: 'Cancela cuando quieras',
     shieldTitle: 'Elige tu Impacto Mensual',
     shieldSub: 'Asignación 100% transparente en CLP.',
-    shieldCta: 'Continuar al Registro →',
+    shieldCta: 'Continuar a tu Aporte →',
 
     plansBadge: 'Escudo Mensual de Rescate',
     plansTitle: 'Elige Cómo Acompañar su Recuperación',
     modeMonthly: 'Guardián Mensual',
     modeOnetime: 'Aporte Único',
     nudgeStrong: '¿Sabías que el 65% de los donantes únicos no vuelve a donar?',
-    nudgeSub: 'Incluso con $5.000 CLP/mes das estabilidad todo el año a las clínicas, y el plan Guardián ($12k) desbloquea 15% OFF en la Tienda.',
+    nudgeSub: 'Incluso con $5.000 CLP/mes das estabilidad todo el año a las clínicas, y el tramo Guardián ($12k) desbloquea 15% OFF en la Tienda.',
     nudgeBtn: 'Cambiar a Mensual',
     lblName: 'Tu Nombre',
     lblEmail: 'Correo para Reportes Transparentes',
-    lblPlan: 'Plan Seleccionado',
+    lblPlan: 'Tramo de Donación',
     lblDog: 'Apadrina a un Galgo Rescatado',
     walletDownload: 'Descargar Tarjeta Digital PNG',
     walletInspect: 'Ver Destino de Fondos →',
@@ -6258,20 +6258,20 @@ const DICT = {
     simBadge: 'Transparencia a Libro Abierto',
     simTitle: 'Cómo se Distribuye Cada Peso',
     simDesc: 'Publicamos nuestra estructura mensual a libro abierto para que cada socio sepa exactamente cómo su aporte sana a los galgos rescatados.',
-    simLabel: 'Guardianes Mensuales Simulados',
-    simSubLabel: 'donantes recurrentes activos',
+    simLabel: 'Socios Mensuales Simulados',
+    simSubLabel: 'donantes mensuales activos',
     presetBase: 'Base Actual (85)',
     presetFloor: 'Piso +50% (128)',
     presetM6: 'Mes 6 · 100% Vet (210)',
     presetM12: 'Meta 12m (380)',
-    simKpiRev: 'Ingreso Mensual Predecible',
+    simKpiRev: 'Base Mensual Predecible',
     simKpiDogs: 'Galgos Rehabilitados / Año',
     simKpiStatus: 'Estabilidad Operativa',
     donutEyebrow: 'Asignación Transparente (Toca un Pilar)',
     donutTitle: 'Dónde Va Cada Peso Mensual',
     areaEyebrow: 'Flujo de Caja a 12 Meses · Toca un Mes',
-    areaTitle: 'Suscripciones (65%) vs. Aporte Único (35%)',
-    legendSub: 'Embudo Mensual (65% Retención)',
+    areaTitle: 'Socios Mensuales (65%) vs. Aporte Único (35%)',
+    legendSub: 'Socios Mensuales (65% Retención)',
     legendOne: 'Transferencias Esporádicas (35%)',
 
     mapBadge: 'Red Nacional de Rescate',
@@ -6338,6 +6338,9 @@ const DICT = {
     fosterModalDesc: 'Cubrimos el 100% de alimento, veterinario y collar Martingale en hogares temporales — o súmate al Equipo de Contenidos desde casa.',
     fosterNameLbl: 'Tu Nombre',
     fosterTrackLbl: 'Área de Voluntariado',
+    fosterOptFoster: 'Hogar Temporal Costo Cero (Rancagua / Lampa / Todo Chile)',
+    fosterOptContent: 'Equipo de Contenidos y Difusión',
+    fosterOptField: 'Voluntariado en Terreno (Ferias, Bingo y Traslados)',
     fosterSubmit: 'Enviar Postulación',
     resetDemo: '↺ Reiniciar Demo',
     studioTagline: 'Algodón Orgánico 100% y Calce para Lebreles',
@@ -6441,9 +6444,6 @@ const DICT = {
     phCsrEmail: 'alianzas@empresa.cl',
     phArtHandle: '@tuusuario',
     phArtTitle: 'ej., Carrera Libre al Amanecer'
-
-
-
   }
 };
 function getLang() {
@@ -6475,7 +6475,6 @@ function applyStaticI18n() {
     if (translated) el.setAttribute('placeholder', translated);
   });
 
-  // Update EN / ES pill buttons
   document.querySelectorAll('[data-set-lang]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.setLang === lang);
   });
@@ -6690,55 +6689,11 @@ function initGlobalUI() {
 }
 
 /* --- core/pitchMode.js --- */
-let pitchSecondsLeft = 120;
-let pitchTimerId = null;
+const DEFAULT_FAIR_SHARE_URL = 'https://solopez-pedro.github.io/fundacion-galgos/?lang=en';
 function computeMonthlyRevenue(s) {
   const baseActual = COMMERCE.benchmarks.baselineSubscribers * COMMERCE.benchmarks.avgTicketCLP + s.contractedMonthlyMRRDelta;
   const sliderDeltaSubs = s.simSubscribers - s.subscribers;
   return Math.max(0, baseActual + sliderDeltaSubs * COMMERCE.benchmarks.avgTicketCLP);
-}
-
-function formatMMSS(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
-function updateTimerDisplay() {
-  const el = document.getElementById('pitchTimerDisplay');
-  if (!el) return;
-  el.textContent = formatMMSS(pitchSecondsLeft);
-  el.style.color = pitchSecondsLeft <= 20 ? 'var(--danger)' : 'var(--teal)';
-}
-
-function stopPitchTimer() {
-  if (pitchTimerId) {
-    clearInterval(pitchTimerId);
-    pitchTimerId = null;
-  }
-}
-
-function togglePitchTimer() {
-  if (pitchTimerId) {
-    stopPitchTimer();
-  } else {
-    if (pitchSecondsLeft <= 0) pitchSecondsLeft = 120;
-    pitchTimerId = setInterval(() => {
-      pitchSecondsLeft = Math.max(0, pitchSecondsLeft - 1);
-      updateTimerDisplay();
-      if (pitchSecondsLeft === 0) stopPitchTimer();
-    }, 1000);
-  }
-  const btn = document.getElementById('pitchTimerStartBtn');
-  if (btn) btn.textContent = pitchTimerId ? 'Pause' : 'Start';
-}
-
-function resetPitchTimer() {
-  stopPitchTimer();
-  pitchSecondsLeft = 120;
-  updateTimerDisplay();
-  const btn = document.getElementById('pitchTimerStartBtn');
-  if (btn) btn.textContent = 'Start';
 }
 function loadFullExecutiveDemo() {
   const collar = COMMERCE.products.find(p => p.id === 'p1');
@@ -6755,17 +6710,17 @@ function loadFullExecutiveDemo() {
   });
   showToast(
     getLang() === 'es'
-      ? '⚡ Demo Completa cargada: Socio Guardián (640 pts), Carrito listo y Simulador en 210 socios (100% Vet).'
-      : '⚡ Full Demo loaded: Guardian Member (640 pts), Demo Cart ready & Simulator at 210 guardians (100% Vet).'
+      ? 'Demo Completa cargada: Socio Guardián (640 pts), Bolsa lista y Simulador en 210 socios (100% Vet).'
+      : 'Full Demo loaded: Guardian Member (640 pts), Rescue Bag ready & Simulator at 210 monthly donors (100% Vet).'
   );
 }
 
 function getEffectiveShareUrl(s) {
   if (s.publicShareUrl && s.publicShareUrl.trim()) return s.publicShareUrl.trim();
   if (typeof window !== 'undefined' && /^https?:/i.test(window.location.href)) {
-    return window.location.origin + window.location.pathname;
+    return window.location.origin + window.location.pathname + '?lang=en';
   }
-  return 'https://galgos.cl/';
+  return DEFAULT_FAIR_SHARE_URL;
 }
 
 function downloadStateJson() {
@@ -6788,7 +6743,7 @@ function renderPitchSheet() {
   const body = document.getElementById('pitchModalBody');
   if (!body) return;
 
-  const activeTab = s.pitchTab || 'thesis';
+  const activeTab = s.pitchTab === 'defense' ? 'fair' : (s.pitchTab || 'thesis');
   const monthlyRev = computeMonthlyRevenue(s);
   const vetAllocated = Math.round(monthlyRev * 0.45);
   const vetCoverage = Math.min(100, Math.round((vetAllocated / COMMERCE.benchmarks.monthlyVetBaselineCLP) * 100));
@@ -6796,19 +6751,20 @@ function renderPitchSheet() {
   let tabHtml = '';
 
   if (activeTab === 'thesis') {
+    const txLabel = lang === 'es' ? 'mov.' : 'entries';
     tabHtml = `
       <div class="pitch-kpi-grid" style="margin-top:0;">
         <div class="pitch-box">
           <strong>35% → 65%</strong>
-          <span>${lang === 'es' ? 'Meta Retención (FEP 2025)' : 'Retention Target (FEP 2025)'}</span>
+          <span>${lang === 'es' ? 'Meta Retención Donantes (FEP 2025)' : 'Donor Retention Target (FEP 2025)'}</span>
         </div>
         <div class="pitch-box">
           <strong>30% Conv.</strong>
-          <span>${lang === 'es' ? 'Asistentes → Mensual' : 'Attendee → Monthly'}</span>
+          <span>${lang === 'es' ? 'Asistentes → Socio Mensual' : 'Attendee → Monthly Donor'}</span>
         </div>
         <div class="pitch-box">
           <strong>${formatCLP(monthlyRev)}</strong>
-          <span>MRR (${vetCoverage}% Vet)</span>
+          <span>${lang === 'es' ? `Base Mensual (${vetCoverage}% Vet)` : `Monthly Funding (${vetCoverage}% Vet)`}</span>
         </div>
       </div>
 
@@ -6818,15 +6774,15 @@ function renderPitchSheet() {
           <ul class="member-rules-list">
             <li><strong>500+</strong> ${lang === 'es' ? 'galgos abandonados al año tras carreras ilegales.' : 'greyhounds abandoned yearly after illegal racing.'}</li>
             <li><strong>+40%</strong> ${lang === 'es' ? 'ingresa con desnutrición severa o lesiones.' : 'arrive with severe malnutrition or track injuries.'}</li>
-            <li><strong>65% pérdida anual</strong> ${lang === 'es' ? 'de donantes únicos (FEP 2025) → caja volátil.' : 'annual one-time donor churn (FEP 2025) → volatile cash.'}</li>
+            <li><strong>${lang === 'es' ? '65% pérdida anual' : '65% annual churn'}</strong> ${lang === 'es' ? 'en donantes únicos (FEP 2025) → caja volátil.' : 'among one-time donors (FEP 2025) → volatile cash.'}</li>
           </ul>
         </div>
         <div class="member-subcard">
-          <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Motor de Retención + Lealtad v4.0-atelier' : 'Retention + Loyalty Engine v4.0-atelier'}</span>
+          <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Motor de Retención y Lealtad' : 'Donor Retention & Loyalty Engine'}</span>
           <ul class="member-rules-list">
-            <li><strong>Escudo Mensual:</strong> $5k / $12k / $25k CLP (valor de un café diario).</li>
-            <li><strong>Loyalty Guardrails:</strong> ${lang === 'es' ? '500 pts = $3k (mín. $20k, 1/pedido) o 1 Vacuna Solidaria.' : '500 pts = $3k ($20k min, 1/order) or 1 Solidarity Vaccine.'}</li>
-            <li><strong>Merch PoC Lab:</strong> ${lang === 'es' ? 'Escandallo por lote + tech-packs exportables.' : 'Batch unit economics + exportable tech-packs.'}</li>
+            <li><strong>${lang === 'es' ? 'Escudo Mensual:' : 'Monthly Shield:'}</strong> ${lang === 'es' ? '$5k / $12k / $25k CLP en donaciones mensuales (valor de un café diario).' : '$5k / $12k / $25k CLP monthly donations (cost of a daily coffee).'}</li>
+            <li><strong>${lang === 'es' ? 'Resguardos de Lealtad:' : 'Loyalty Guardrails:'}</strong> ${lang === 'es' ? '500 pts = $3k (mín. $20k, 1/pedido) o 1 Vacuna Solidaria.' : '500 pts = $3k ($20k min, 1/order) or 1 Solidarity Vaccine.'}</li>
+            <li><strong>${lang === 'es' ? 'Merch Solidario PoC:' : 'Solidarity Merch PoC:'}</strong> ${lang === 'es' ? 'Escandallo por lote + fichas técnicas exportables.' : 'Batch unit economics + exportable tech-packs.'}</li>
           </ul>
         </div>
       </div>
@@ -6834,12 +6790,12 @@ function renderPitchSheet() {
       <div class="member-subcard">
         <div class="micro-label" style="color:var(--teal); margin-bottom:8px;">${lang === 'es' ? 'Telemetría Completa de Sesión en Vivo' : 'Live Session Telemetry'}</div>
         <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; font-size:0.8rem; color:var(--text-secondary);">
-          <div>• <strong>Guardians:</strong> ${s.subscribers}</div>
-          <div>• <strong>One-Time:</strong> ${s.oneTimeDonationsCount} (${formatCompactCLP(s.oneTimeTotalCLP)})</div>
-          <div>• <strong>Points:</strong> ${s.loyalty.points} pts (${s.loyalty.ledger.length} mov.)</div>
-          <div>• <strong>QR Check-ins:</strong> ${s.loyalty.checkedInEventIds.length}</div>
-          <div>• <strong>PoC Projects:</strong> ${s.pocProjects.length}</div>
-          <div>• <strong>Alerts / Adopts:</strong> ${s.submissions.alerts.length} / ${s.submissions.adoptions.length}</div>
+          <div>• <strong>${lang === 'es' ? 'Socios Mensuales:' : 'Monthly Donors:'}</strong> ${s.subscribers}</div>
+          <div>• <strong>${lang === 'es' ? 'Aportes Únicos:' : 'One-Time Gifts:'}</strong> ${s.oneTimeDonationsCount} (${formatCompactCLP(s.oneTimeTotalCLP)})</div>
+          <div>• <strong>${lang === 'es' ? 'Puntos Galgo:' : 'Galgo Points:'}</strong> ${s.loyalty.points} pts (${s.loyalty.ledger.length} ${txLabel})</div>
+          <div>• <strong>${lang === 'es' ? 'Check-ins QR:' : 'QR Check-ins:'}</strong> ${s.loyalty.checkedInEventIds.length}</div>
+          <div>• <strong>${lang === 'es' ? 'Proyectos PoC:' : 'PoC Projects:'}</strong> ${s.pocProjects.length}</div>
+          <div>• <strong>${lang === 'es' ? 'Alertas / Adopciones:' : 'Alerts / Adoptions:'}</strong> ${s.submissions.alerts.length} / ${s.submissions.adoptions.length}</div>
         </div>
       </div>
     `;
@@ -6855,17 +6811,19 @@ function renderPitchSheet() {
     const convPct = Math.min(100, Math.round((liveConv / g.conversionPct) * 100));
     const totalCsrCLP = [...CAMPAIGN.baselineCsrAllies, ...s.submissions.csr].reduce((acc, x) => acc + x.amount, 0);
 
+    const batchUnit = lang === 'es' ? 'u.' : 'units';
+    const surgeriesWord = lang === 'es' ? 'cirugías' : 'surgeries';
     const pocRows = s.pocProjects.map(p => {
       const e = computePocEconomics(p);
       return `
         <tr>
           <td><strong>${p.sku}</strong><br><small style="color:var(--text-muted);">${pick(p.supportName)}</small></td>
-          <td>${p.batchQty} u.</td>
+          <td>${p.batchQty} ${batchUnit}</td>
           <td>${formatCLP(p.unitCostCLP)}</td>
           <td>${formatCLP(p.retailCLP)}</td>
           <td style="color:var(--success); font-weight:700;">${e.marginPct}%</td>
-          <td><strong>${formatCLP(e.netProfit)}</strong><br><small style="color:var(--teal);">~${e.surgeriesFunded} cirugías</small></td>
-          <td><button type="button" class="btn btn-glass btn-sm" style="min-height:30px; padding:4px 10px;" data-pm-poc-md="${p.id}">.md</button></td>
+          <td><strong>${formatCLP(e.netProfit)}</strong><br><small style="color:var(--teal);">~${e.surgeriesFunded} ${surgeriesWord}</small></td>
+          <td><button type="button" class="btn btn-glass btn-sm" style="min-height:44px; padding:6px 12px;" data-pm-poc-md="${p.id}">.md</button></td>
         </tr>
       `;
     }).join('');
@@ -6886,7 +6844,7 @@ function renderPitchSheet() {
           <span class="micro-label">${lang === 'es' ? 'Aliados RSE' : 'CSR Allies'}</span>
           <strong>${s.csrSponsors}/${g.csrSponsors}</strong>
           <div class="prog-track"><div class="prog-fill" style="width:${csrPct}%;"></div></div>
-          <small style="color:var(--teal); font-size:0.72rem;">${formatCompactCLP(totalCsrCLP)} pledged</small>
+          <small style="color:var(--teal); font-size:0.72rem;">${formatCompactCLP(totalCsrCLP)} ${lang === 'es' ? 'comprometidos' : 'pledged'}</small>
         </div>
         <div class="smart-kpi-card">
           <span class="micro-label">${lang === 'es' ? 'Conversión' : 'Conversion'}</span>
@@ -6898,13 +6856,19 @@ function renderPitchSheet() {
       <div class="member-subcard">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Unit Economics · Proyectos PoC Merch Lab' : 'Unit Economics · Merch Lab PoC Projects'} (${s.pocProjects.length})</span>
-          <button type="button" class="btn btn-acid btn-sm" id="pmJumpLabBtn" style="min-height:32px;">${lang === 'es' ? 'Abrir Merch Lab 2.0 →' : 'Open Merch Lab 2.0 →'}</button>
+          <button type="button" class="btn btn-acid btn-sm" id="pmJumpLabBtn" style="min-height:44px;">${lang === 'es' ? 'Abrir Merch Lab 2.0 →' : 'Open Merch Lab 2.0 →'}</button>
         </div>
         <div style="overflow-x:auto;">
           <table class="poc-pitch-table">
             <thead>
               <tr>
-                <th>SKU / Support</th><th>Batch</th><th>Unit Cost</th><th>PVP</th><th>Margin</th><th>Net Profit</th><th>Spec</th>
+                <th>${lang === 'es' ? 'SKU / Soporte' : 'SKU / Support'}</th>
+                <th>${lang === 'es' ? 'Lote' : 'Batch'}</th>
+                <th>${lang === 'es' ? 'Costo Unit.' : 'Unit Cost'}</th>
+                <th>${lang === 'es' ? 'PVP' : 'Retail'}</th>
+                <th>${lang === 'es' ? 'Margen' : 'Margin'}</th>
+                <th>${lang === 'es' ? 'Utilidad Neta' : 'Net Profit'}</th>
+                <th>${lang === 'es' ? 'Ficha' : 'Spec'}</th>
               </tr>
             </thead>
             <tbody>${pocRows}</tbody>
@@ -6913,91 +6877,84 @@ function renderPitchSheet() {
       </div>
     `;
   } else {
-    // Defense Room Tab + Phase 14 State Transfer & Live QR
+    // Tab 4: Live Fair & QR (Zero scripts, zero countdown timers — pure interactive stand hub)
     const shareUrl = getEffectiveShareUrl(s);
-    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=148x148&margin=6&data=${encodeURIComponent(shareUrl)}`;
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(shareUrl)}`;
 
     tabHtml = `
-      <div class="pitch-timer-bar">
-        <div>
-          <span class="micro-label">${lang === 'es' ? 'Cronómetro Pitch Oral (< 2 Min · ENG1205-5) · Space / R' : 'Oral Pitch Countdown (< 2 Min · ENG1205-5) · Space / R'}</span>
-          <strong id="pitchTimerDisplay" class="display-font" style="font-size:1.9rem; display:block; color:var(--teal);">${formatMMSS(pitchSecondsLeft)}</strong>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="pitchTimerStartBtn">${pitchTimerId ? 'Pause' : 'Start'}</button>
-          <button type="button" class="btn btn-glass btn-sm" id="pitchTimerResetBtn">↺ 02:00</button>
-        </div>
-      </div>
-
-      <div class="member-subcard" style="margin-bottom:14px;">
-        <div class="micro-label" style="color:var(--teal); margin-bottom:8px;">${lang === 'es' ? 'Defensa Q&A · Respuestas Condicionales (ENG1205-5)' : 'Roundtable Q&A · Conditional Defense Cues'}</div>
-        <div style="font-size:0.82rem; color:var(--text-secondary); display:grid; gap:8px;">
-          <div><strong>1. What if donors hesitate to subscribe?</strong> → <em>If</em> they attend Bingo or buy a Run Free tee first, community trust lowers friction—starting at $5.000 CLP/mo (a daily coffee) with zero lock-in.</div>
-          <div><strong>2. How do you prove veterinary sustainability?</strong> → <em>At 210 monthly guardians</em>, 45% of MRR covers 100% of the $1.102.500 CLP/mo clinical baseline—ending emergency program cuts.</div>
-          <div><strong>3. Why involve municipal &amp; CSR partners?</strong> → <em>If</em> 5 local businesses co-sponsor Summer Bingo and Feb 1 Galgo-a-thon, event overhead drops near zero so 100% of proceeds fund rescues.</div>
-          <div><strong>4. Do Loyalty Points erode foundation margins?</strong> → <em>No</em>—points use strict guardrails (500 pts = $3k coupon on $20k+ orders, 1/order, capped at ~6–12% effective cashback) on 57–70% margin merch, while offering 500-pt solidarity vaccine redemptions with zero cash leakage.</div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="gap:14px;">
-        <div class="member-subcard">
-          <div class="micro-label" style="color:var(--coral-deep); margin-bottom:8px;">${lang === 'es' ? 'Controles Demo & Transferencia (.json)' : 'Demo Controls & State Transfer (.json)'}</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <button type="button" class="btn btn-acid btn-sm" id="pmLoadFullDemoBtn">${lang === 'es' ? '⚡ Demo Completa (D)' : '⚡ Full Demo (D)'}</button>
-            <button type="button" class="btn btn-primary btn-sm" id="pmJumpMemberBtn">${lang === 'es' ? 'Member Panel →' : 'Member Panel →'}</button>
-            <button type="button" class="btn btn-glass btn-sm" id="pmJumpCartBtn">${lang === 'es' ? 'Concept Cart →' : 'Concept Cart →'}</button>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-glass btn-sm" id="pmExportStateBtn">${lang === 'es' ? '↓ Exportar .json' : '↓ Export .json'}</button>
-            <button type="button" class="btn btn-glass btn-sm" id="pmImportStateBtn">${lang === 'es' ? '↑ Importar .json' : '↑ Import .json'}</button>
-            <button type="button" class="btn btn-glass btn-sm" id="pmCleanResetBtn">${lang === 'es' ? '↺ Reset' : '↺ Reset'}</button>
-            <input type="file" id="pmImportStateFile" accept="application/json,.json" style="display:none;" />
-          </div>
-        </div>
-
-        <div class="member-subcard" style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
-          <div style="flex:1; min-width:0;">
-            <div class="micro-label" style="color:var(--teal); margin-bottom:6px;">${lang === 'es' ? 'QR Audiencia (Deploy Público)' : 'Live Audience QR (Public Deploy)'}</div>
-            <input id="pmShareUrlInput" type="url" value="${shareUrl}" placeholder="https://tu-sitio.netlify.app"
-              style="width:100%; padding:7px 10px; font-size:0.76rem; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF; margin-bottom:8px;" />
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-glass btn-sm" id="pmSaveShareUrlBtn" style="min-height:30px; font-size:0.74rem;">${lang === 'es' ? 'Actualizar QR' : 'Update QR'}</button>
-              <button type="button" class="btn btn-glass btn-sm" id="pmCopyShareUrlBtn" style="min-height:30px; font-size:0.74rem;">${lang === 'es' ? 'Copiar URL' : 'Copy URL'}</button>
+      <div class="grid-2" style="gap:16px; align-items:stretch; margin-bottom:14px;">
+        <div class="member-subcard" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;">
+          <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Escanea para Probar el Prototipo en Vivo' : 'Scan to Try the Live Prototype'}</span>
+          <div style="background:#FFFFFF; padding:10px; border-radius:16px; border:1px solid var(--glass-border-strong); box-shadow:var(--glass-shadow-soft);">
+            <img id="pmQrImg" src="${qrSrc}" alt="${lang === 'es' ? 'Código QR al prototipo en vivo' : 'QR Code to live prototype'}" width="176" height="176" style="display:block; border-radius:8px;"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none; width:176px; height:176px; align-items:center; justify-content:center; font-size:0.78rem; color:var(--text-muted); padding:8px;">
+              ${lang === 'es' ? 'Modo Sin Conexión' : 'Offline Mode'}
             </div>
           </div>
-          <div style="flex-shrink:0; background:#FFFFFF; padding:6px; border-radius:12px; border:1px solid var(--glass-border); text-align:center;">
-            <img id="pmQrImg" src="${qrSrc}" alt="QR Code" width="104" height="104" style="display:block; border-radius:6px;"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div style="display:none; width:104px; height:104px; align-items:center; justify-content:center; font-size:0.7rem; color:var(--text-muted); padding:6px;">
-              Offline Mode
+          <small style="color:var(--text-muted); font-size:0.74rem; word-break:break-all; max-width:260px;">${shareUrl}</small>
+        </div>
+
+        <div class="member-subcard" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <div class="micro-label" style="color:var(--teal); margin-bottom:8px;">${lang === 'es' ? 'Accesos Rápidos de Stand' : 'Live Stand Shortcuts'}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-acid btn-sm" id="pmLoadFullDemoBtn" style="min-height:44px;">${lang === 'es' ? 'Cargar Demo (D)' : 'Load Full Demo (D)'}</button>
+              <button type="button" class="btn btn-primary btn-sm" id="pmJumpMemberBtn" style="min-height:44px;">${lang === 'es' ? 'Panel de Socio →' : 'Member Panel →'}</button>
+              <button type="button" class="btn btn-glass btn-sm" id="pmJumpCartBtn" style="min-height:44px;">${lang === 'es' ? 'Bolsa de Rescate →' : 'Rescue Bag →'}</button>
+              <button type="button" class="btn btn-glass btn-sm" id="pmJumpLabFairBtn" style="min-height:44px;">${lang === 'es' ? 'Merch Lab →' : 'Merch Lab →'}</button>
+              <button type="button" class="btn btn-glass btn-sm" id="pmCleanResetBtn" style="min-height:44px;">${lang === 'es' ? 'Reiniciar Demo' : 'Reset Demo'}</button>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--glass-border); padding-top:12px;">
+            <label for="pmShareUrlInput" class="micro-label" style="display:block; color:var(--text-muted); margin-bottom:6px;">
+              ${lang === 'es' ? 'URL Pública del QR' : 'Public QR Share URL'}
+            </label>
+            <input id="pmShareUrlInput" type="url" value="${shareUrl}" placeholder="https://solopez-pedro.github.io/fundacion-galgos/"
+                   style="width:100%; min-height:44px; padding:8px 12px; font-size:1rem; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF; margin-bottom:8px;" />
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-glass btn-sm" id="pmSaveShareUrlBtn" style="min-height:44px;">${lang === 'es' ? 'Actualizar QR' : 'Update QR'}</button>
+              <button type="button" class="btn btn-glass btn-sm" id="pmCopyShareUrlBtn" style="min-height:44px;">${lang === 'es' ? 'Copiar URL' : 'Copy URL'}</button>
             </div>
           </div>
         </div>
       </div>
+
+      <details class="member-subcard" style="padding:12px 14px;">
+        <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--text-secondary); min-height:44px; display:flex; align-items:center;">
+          ${lang === 'es' ? 'Utilidades Técnicas · Transferencia de Estado (.json)' : 'Technical Utilities · State Transfer (.json)'}
+        </summary>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button type="button" class="btn btn-glass btn-sm" id="pmExportStateBtn" style="min-height:44px;">${lang === 'es' ? '↓ Exportar .json' : '↓ Export .json'}</button>
+          <button type="button" class="btn btn-glass btn-sm" id="pmImportStateBtn" style="min-height:44px;">${lang === 'es' ? '↑ Importar .json' : '↑ Import .json'}</button>
+          <input type="file" id="pmImportStateFile" accept="application/json,.json" style="display:none;" />
+        </div>
+      </details>
     `;
   }
 
   body.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding-right:34px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding-right:44px;">
       <div>
-        <span class="badge-pill coral">${lang === 'es' ? 'Pitch Mode 2.0 · Deck Ejecutivo (v4.0-atelier)' : 'Pitch Mode 2.0 · Executive Deck (v4.0-atelier)'}</span>
-        <h2 style="font-size:1.55rem; margin:8px 0 4px;">${lang === 'es' ? 'Presentación Estratégica — Fundación Galgos Chile' : 'Executive Strategy Deck — Fundación Galgos Chile'}</h2>
+        <span class="badge-pill teal">${lang === 'es' ? 'Deck de Impacto Ejecutivo · 2026' : 'Executive Impact Deck · 2026'}</span>
+        <h2 style="font-size:1.55rem; margin:8px 0 4px;">${lang === 'es' ? 'Impacto y Sostenibilidad — Fundación Galgos Chile' : 'Impact & Sustainability — Fundación Galgos Chile'}</h2>
       </div>
-      <span class="micro-label" style="margin-top:6px;">Keys: P · 1–4 · Space · D · Esc</span>
+      <span class="micro-label" style="margin-top:6px;">${lang === 'es' ? 'Atajos: P · 1–4 · D · Esc' : 'Keys: P · 1–4 · D · Esc'}</span>
     </div>
 
     <div class="pill-bar" style="margin:14px 0 18px;">
       <button type="button" class="pill-btn ${activeTab === 'thesis' ? 'active' : ''}" data-pm-tab="thesis">${lang === 'es' ? '1. Tesis e Impacto' : '1. Thesis & Impact'}</button>
       <button type="button" class="pill-btn ${activeTab === 'simulator' ? 'active' : ''}" data-pm-tab="simulator">${lang === 'es' ? '2. Simulador 12m' : '2. Financial Simulator'}</button>
       <button type="button" class="pill-btn ${activeTab === 'smart' ? 'active' : ''}" data-pm-tab="smart">${lang === 'es' ? '3. Verano & PoC Merch' : '3. SMART & PoC Merch'}</button>
-      <button type="button" class="pill-btn ${activeTab === 'defense' ? 'active' : ''}" data-pm-tab="defense">${lang === 'es' ? '4. Sala de Defensa' : '4. Defense Room'}</button>
+      <button type="button" class="pill-btn ${activeTab === 'fair' ? 'active' : ''}" data-pm-tab="fair">${lang === 'es' ? '4. Feria en Vivo y QR' : '4. Live Fair & QR'}</button>
     </div>
 
     <div>${tabHtml}</div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid var(--glass-border);">
-      <span class="micro-label">ENG1205-5 · Universidad de O'Higgins</span>
-      <button type="button" class="btn btn-primary btn-sm" id="closePitchBtn">${lang === 'es' ? 'Volver a Vista Donante' : 'Return to Donor View'}</button>
+      <span class="micro-label">${lang === 'es' ? 'Fundación Galgos Chile · Prototipo Interactivo' : 'Fundación Galgos Chile · Interactive Prototype'}</span>
+      <button type="button" class="btn btn-primary btn-sm" id="closePitchBtn" style="min-height:44px;">${lang === 'es' ? 'Volver a Vista Donante' : 'Return to Donor View'}</button>
     </div>
   `;
 
@@ -7018,21 +6975,20 @@ function renderPitchSheet() {
     });
   });
 
-  document.getElementById('pmJumpLabBtn')?.addEventListener('click', () => {
-    stopPitchTimer();
+  const jumpToLab = () => {
     closeOverlay('pitchModal');
     store.update(st => { st.activeStudioTab = 'merchlab'; });
     document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
-  });
+  };
+  document.getElementById('pmJumpLabBtn')?.addEventListener('click', jumpToLab);
+  document.getElementById('pmJumpLabFairBtn')?.addEventListener('click', jumpToLab);
 
   document.getElementById('pmLoadFullDemoBtn')?.addEventListener('click', loadFullExecutiveDemo);
   document.getElementById('pmJumpMemberBtn')?.addEventListener('click', () => {
-    stopPitchTimer();
     closeOverlay('pitchModal');
     openOverlay('memberModal');
   });
   document.getElementById('pmJumpCartBtn')?.addEventListener('click', () => {
-    stopPitchTimer();
     closeOverlay('pitchModal');
     openOverlay('bagDrawer');
   });
@@ -7052,7 +7008,7 @@ function renderPitchSheet() {
     reader.onload = () => {
       try {
         store.importSnapshot(String(reader.result || ''));
-        showToast(lang === 'es' ? '✓ Estado .json importado correctamente.' : '✓ State .json imported successfully.');
+        showToast(lang === 'es' ? 'Estado .json importado correctamente.' : 'State .json imported successfully.');
       } catch {
         showToast(lang === 'es' ? 'Error: archivo .json inválido.' : 'Error: invalid .json state file.');
       }
@@ -7077,16 +7033,11 @@ function renderPitchSheet() {
     }
   });
 
-  document.getElementById('pitchTimerStartBtn')?.addEventListener('click', togglePitchTimer);
-  document.getElementById('pitchTimerResetBtn')?.addEventListener('click', resetPitchTimer);
-
   document.getElementById('closePitchBtn')?.addEventListener('click', () => {
-    stopPitchTimer();
     closeOverlay('pitchModal');
   });
 }
 function initPitchMode() {
-  onOverlayClose((id) => { if (id === 'pitchModal') stopPitchTimer(); });
   document.getElementById('pitchModeBtn')?.addEventListener('click', () => {
     renderPitchSheet();
     openOverlay('pitchModal');
@@ -7105,30 +7056,16 @@ function initPitchMode() {
     const isOpen = Boolean(modal?.classList.contains('open'));
 
     if (key === 'p') {
-      if (isOpen) { stopPitchTimer(); closeOverlay('pitchModal'); }
+      if (isOpen) { closeOverlay('pitchModal'); }
       else { renderPitchSheet(); openOverlay('pitchModal'); }
       return;
     }
 
     if (!isOpen) return;
 
-    const tabMap = { '1': 'thesis', '2': 'simulator', '3': 'smart', '4': 'defense' };
+    const tabMap = { '1': 'thesis', '2': 'simulator', '3': 'smart', '4': 'fair' };
     if (tabMap[key]) {
       store.update(st => { st.pitchTab = tabMap[key]; });
-      return;
-    }
-
-    if (e.code === 'Space') {
-      e.preventDefault();
-      if (store.get().pitchTab !== 'defense') {
-        store.update(st => { st.pitchTab = 'defense'; });
-      }
-      togglePitchTimer();
-      return;
-    }
-
-    if (key === 'r') {
-      resetPitchTimer();
       return;
     }
 
@@ -7158,15 +7095,16 @@ function ensureCustomAmountField() {
 
   let input = document.getElementById('donorCustomAmountInput');
   if (!input) {
+    const lang = getLang();
     const fieldWrap = document.createElement('div');
     fieldWrap.className = 'field';
     fieldWrap.id = 'customAmountFieldWrap';
     fieldWrap.innerHTML = `
-      <label for="donorCustomAmountInput" id="customAmountLabel">Monto personalizado CLP (opcional)</label>
+      <label for="donorCustomAmountInput" id="customAmountLabel">${lang === 'es' ? 'Monto personalizado CLP (opcional)' : 'Custom CLP amount (optional)'}</label>
       <div class="clp-input-wrap">
         <span class="clp-prefix" aria-hidden="true">$</span>
         <input id="donorCustomAmountInput" type="text" inputmode="numeric" autocomplete="off"
-               data-clp-input="1" data-max-digits="8" value="" placeholder="Ej. 15.000" />
+               data-clp-input="1" data-max-digits="8" value="" placeholder="${lang === 'es' ? 'Ej. 15.000' : 'e.g., 15.000'}" />
         <span class="clp-suffix" aria-hidden="true">CLP</span>
       </div>
       <div class="clp-hint" id="customAmountHint"></div>
@@ -7204,20 +7142,20 @@ function updateCustomAmountReadouts() {
     } else if (custom >= MIN_CUSTOM_CLP) {
       hintEl.className = 'clp-hint';
       hintEl.textContent = lang === 'es'
-        ? `Monto activo: $${formatChileanInt(custom)} CLP (${isMonthly ? 'mensual' : 'único'}).`
-        : `Active amount: $${formatChileanInt(custom)} CLP (${isMonthly ? 'monthly' : 'one-time'}).`;
+        ? `Donación activa: $${formatChileanInt(custom)} CLP (${isMonthly ? 'mensual' : 'única'}).`
+        : `Active donation: $${formatChileanInt(custom)} CLP (${isMonthly ? 'monthly' : 'one-time'}).`;
     } else {
       hintEl.className = 'clp-hint';
       hintEl.textContent = lang === 'es'
-        ? 'Déjalo vacío para usar el monto del plan seleccionado.'
-        : 'Leave blank to use the selected plan amount.';
+        ? 'Déjalo vacío para usar el monto del tramo seleccionado.'
+        : 'Leave blank to use the selected donor tier amount.';
     }
   }
 
   const submitBtn = document.getElementById('checkoutSubmitBtn');
   if (submitBtn) {
     submitBtn.textContent = isMonthly
-      ? `${lang === 'es' ? 'Registrar' : 'Register'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
+      ? `${lang === 'es' ? 'Registrar Donación' : 'Pledge'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
       : `${lang === 'es' ? 'Registrar Aporte Único' : 'Log One-Time Gift'} (${formatCLP(currentAmt)})`;
     submitBtn.className = `btn ${isMonthly ? 'btn-primary' : 'btn-coral'}`;
   }
@@ -7241,7 +7179,7 @@ function updateWalletCardPreviewOnly() {
         ? (s.memberDiscountActive && s.activeMemberTier === plan.id
             ? (lang === 'es' ? '15% OFF ACTIVO ✓' : '15% OFF ACTIVE ✓')
             : (lang === 'es' ? '15% OFF en Tienda' : '15% Boutique OFF'))
-        : (lang === 'es' ? 'Socio Preventivo' : 'Standard Member'));
+        : (lang === 'es' ? 'Socio Preventivo' : 'Standard Donor'));
 
   const tierEl = document.getElementById('wcTier');
   const nameEl = document.getElementById('wcName');
@@ -7345,11 +7283,11 @@ function renderSubscriptions() {
   const customLabel = document.getElementById('customAmountLabel');
   if (customLabel) {
     customLabel.textContent = lang === 'es'
-      ? 'Otro monto CLP (opcional)'
+      ? 'Monto personalizado CLP (opcional)'
       : 'Custom CLP amount (optional)';
   }
   if (customInput) {
-    customInput.placeholder = lang === 'es' ? 'Ej. 15.000' : 'e.g. 15.000';
+    customInput.placeholder = lang === 'es' ? 'Ej. 15.000' : 'e.g., 15.000';
     if (document.activeElement !== customInput) {
       const formatted = s.customAmountCLP ? formatChileanInt(s.customAmountCLP) : '';
       if (customInput.value !== formatted) customInput.value = formatted;
@@ -7361,21 +7299,21 @@ function renderSubscriptions() {
 
   if (checkoutTitle) {
     checkoutTitle.textContent = isMonthly
-      ? (lang === 'es' ? 'Activa tu Escudo Mensual' : 'Activate Monthly Shield')
+      ? (lang === 'es' ? 'Activa tu Donación Mensual' : 'Activate Monthly Donor Shield')
       : (lang === 'es' ? 'Completar Aporte Único' : 'Complete One-Time Gift');
   }
   if (checkoutSub) {
     checkoutSub.textContent = isMonthly
       ? (plan.hasStoreDiscount
           ? (lang === 'es'
-              ? 'Registra tu compromiso en línea, genera tu Tarjeta PNG y desbloquea 15% OFF automático en la Tienda.'
-              : 'Logs your live pledge, issues your Wallet Card PNG, and unlocks 15% OFF in the Boutique.')
+              ? 'Registra tu compromiso solidario mensual, emite tu Tarjeta PNG y desbloquea 15% OFF de agradecimiento en la Tienda.'
+              : 'Logs your live monthly donation pledge, issues your Donor Card PNG, and unlocks a thank-you 15% Boutique discount.')
           : (lang === 'es'
-              ? 'Registra tu compromiso y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
-              : 'Logs your live pledge and issues your Wallet Card PNG. Upgrade to Guardian ($12k) anytime for 15% OFF.'))
+              ? 'Registra tu compromiso solidario mensual y emite tu Tarjeta PNG. Sube a Guardián ($12k) cuando quieras para 15% OFF.'
+              : 'Logs your live monthly pledge and issues your Donor Card PNG. Upgrade to Guardian ($12k) anytime for 15% Boutique OFF.'))
       : (lang === 'es'
-          ? 'Registra un aporte aislado sin sumar suscriptores recurrentes ni activar el 15% OFF mensual.'
-          : 'Logs a single transfer commitment without adding a recurring subscriber or activating the 15% monthly boutique perk.');
+          ? 'Registra un aporte aislado sin sumar socios mensuales ni activar el 15% OFF en Tienda.'
+          : 'Logs a single transfer commitment without joining the monthly donor base or activating the 15% boutique thank-you perk.');
   }
 
   const coffeeEl = document.getElementById('coffeeEquivGrid');
@@ -7427,7 +7365,7 @@ function renderSubscriptions() {
       receipt.classList.add('show');
       document.getElementById('onetimeReceiptText').innerHTML = lang === 'es'
         ? `<strong>¡Gracias por registrar tu aporte único de ${formatCLP(s.lastOneTimeReceipt.amount)}!</strong>
-           <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Los aportes únicos no suman previsibilidad mensual ni activan el 15% OFF en Tienda. Puedes pasar al plan Guardián ($12.000/mes) cuando quieras.</div>`
+           <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">Los aportes únicos no suman previsibilidad mensual ni activan el 15% OFF en Tienda. Puedes pasar al tramo Guardián ($12.000/mes) cuando quieras.</div>`
         : `<strong>Thank you for logging your ${formatCLP(s.lastOneTimeReceipt.amount)} one-time gift!</strong>
            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">One-time transfers do not add recurring predictability or unlock 15% Boutique pricing. Switch to a $12.000 CLP/mo Guardian Shield anytime.</div>`;
     } else {
@@ -7471,7 +7409,7 @@ function downloadWalletCardPNG() {
   ctx.fill();
 
   const orb = ctx.createRadialGradient(840, 80, 10, 840, 80, 260);
-  orb.addColorStop(0, 'rgba(196, 240, 82, 0.36)');
+  orb.addColorStop(0, 'rgba(196, 240, 82, 0.28)');
   orb.addColorStop(1, 'rgba(196, 240, 82, 0)');
   ctx.fillStyle = orb;
   ctx.fillRect(0, 0, 960, 560);
@@ -7490,7 +7428,7 @@ function downloadWalletCardPNG() {
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = "700 56px 'Outfit', 'Plus Jakarta Sans', sans-serif";
-  ctx.fillText(s.donorName.trim() || 'Galgo Supporter', 56, 232);
+  ctx.fillText(s.donorName.trim() || (lang === 'es' ? 'Socio Galgos' : 'Galgo Supporter'), 56, 232);
 
   ctx.fillStyle = '#DAFF75';
   ctx.font = "600 25px 'Plus Jakarta Sans', sans-serif";
@@ -7510,7 +7448,7 @@ function downloadWalletCardPNG() {
   ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('ID', 56, 434);
   ctx.fillText(isMonthly ? (lang === 'es' ? 'ESCUDO MENSUAL' : 'MONTHLY SHIELD') : (lang === 'es' ? 'CONTRIBUCIÓN' : 'CONTRIBUTION'), 360, 434);
-  ctx.fillText(lang === 'es' ? 'BENEFICIO' : 'MEMBER PERK', 660, 434);
+  ctx.fillText(lang === 'es' ? 'BENEFICIO' : 'DONOR PERK', 660, 434);
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = "700 26px 'Outfit', 'Plus Jakarta Sans', sans-serif";
@@ -7574,7 +7512,7 @@ function initSubscriptions() {
     const customParsed = customInput ? parseChileanInt(customInput.value) : (Number(s.customAmountCLP) || 0);
     const amountCLP = getSelectedAmount(plan, s.billingMode, customParsed);
     const isCustom = customParsed >= MIN_CUSTOM_CLP;
-    const donorName = (s.donorName || '').trim() || 'Socio Galgos';
+    const donorName = (s.donorName || '').trim() || (lang === 'es' ? 'Socio Galgos' : 'Galgo Supporter');
     const donorEmail = (s.donorEmail || '').trim();
     const memberCardId = document.getElementById('wcId')?.textContent || ('SUB-' + Date.now().toString().slice(-4));
     const unlocksDiscount = Boolean(plan.hasStoreDiscount || amountCLP >= 12000);
@@ -7687,10 +7625,9 @@ function buildDonutInto(slicesId, legendId, pctId, lblId, totalRev, selectedIdx)
   if (lblEl) lblEl.textContent = pick(active.label);
 }
 
-// Public Donor View: Clean Open-Book Transparency (Zero technical sliders or retention jargon)
+// Public Donor View: Clean Open-Book Transparency
 function renderSimulator() {
   const s = store.get();
-  const lang = getLang();
   const fullBudget = COMMERCE.benchmarks.fullCoverageBudgetCLP;
 
   buildDonutInto('pubDonutSlices', 'pubDonutLegend', 'pubDonutPct', 'pubDonutLbl', fullBudget, s.selectedDonutIdx);
@@ -7712,8 +7649,8 @@ function renderSimulator() {
         es: 'Sostiene denuncias RUC en Fiscalía bajo Ley 21.020, traslados de rescate rural y talleres comunitarios.'
       },
       digital: {
-        en: 'Keeps recurring payment gateways, quarterly open-book donor reports, and member benefits running transparently.',
-        es: 'Mantiene pasarelas de aporte seguro, reportes trimestrales a libro abierto y gestión de beneficios para socios.'
+        en: 'Keeps recurring donation channels, quarterly open-book donor reports, and supporter benefits running transparently.',
+        es: 'Mantiene canales de aporte seguro, reportes trimestrales a libro abierto y gestión de beneficios para socios.'
       }
     };
     noteEl.innerHTML = `
@@ -7723,7 +7660,7 @@ function renderSimulator() {
   }
 }
 
-// Executive Pitch Mode 2.0 (Tab 2): Full Interactive 85->500 Financial Simulator & 12-Month Curve
+// Executive Impact Deck (Tab 2): Interactive 50->500 Financial Simulator & 12-Month Curve
 function renderExecutiveSimulator(container) {
   if (!container) return;
   const s = store.get();
@@ -7743,25 +7680,25 @@ function renderExecutiveSimulator(container) {
   container.innerHTML = `
     <div class="sim-header-bar">
       <div>
-        <span class="micro-label">${lang === 'es' ? 'Guardianes Mensuales Simulados' : 'Simulated Monthly Guardians'}</span>
+        <span class="micro-label">${lang === 'es' ? 'Socios Mensuales Simulados' : 'Simulated Monthly Donors'}</span>
         <div style="display:flex; align-items:baseline; gap:10px; margin-top:2px;">
           <strong class="display-font" style="font-size:2rem; color:var(--teal);">${subs}</strong>
-          <span style="font-size:0.84rem; color:var(--text-muted);">${lang === 'es' ? 'socios recurrentes' : 'active recurring donors'}</span>
+          <span style="font-size:0.84rem; color:var(--text-muted);">${lang === 'es' ? 'donantes mensuales activos' : 'active monthly donors'}</span>
         </div>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-glass btn-sm" data-pm-preset="85">${lang === 'es' ? 'Base (85)' : 'Baseline (85)'}</button>
         <button type="button" class="btn btn-glass btn-sm" data-pm-preset="128">+50% (128)</button>
         <button type="button" class="btn btn-glass btn-sm" data-pm-preset="210">100% Vet (210)</button>
-        <button type="button" class="btn btn-acid btn-sm" data-pm-preset="380">12m Goal (380)</button>
+        <button type="button" class="btn btn-acid btn-sm" data-pm-preset="380">${lang === 'es' ? 'Meta 12m (380)' : '12m Goal (380)'}</button>
       </div>
     </div>
 
-    <input type="range" id="pmSimSlider" class="sim-slider" min="50" max="500" value="${subs}" aria-label="Simulated monthly guardians" />
+    <input type="range" id="pmSimSlider" class="sim-slider" min="50" max="500" value="${subs}" aria-label="${lang === 'es' ? 'Socios mensuales simulados' : 'Simulated monthly donors'}" />
 
     <div class="sim-kpis" style="margin-bottom:16px;">
-      <div class="sim-kpi"><strong>${formatCLP(monthlyRev)}</strong><span>${lang === 'es' ? 'MRR Predecible' : 'Predictable MRR'}</span></div>
-      <div class="sim-kpi"><strong>${vetPct}%</strong><span>${formatCompactCLP(vetAllocated)} / $1.10M vet</span></div>
+      <div class="sim-kpi"><strong>${formatCLP(monthlyRev)}</strong><span>${lang === 'es' ? 'Base Mensual Predecible' : 'Predictable Monthly Funding'}</span></div>
+      <div class="sim-kpi"><strong>${vetPct}%</strong><span>${formatCompactCLP(vetAllocated)} / $1.10M ${lang === 'es' ? 'base vet' : 'vet'}</span></div>
       <div class="sim-kpi"><strong>${dogsRehab} / ${lang === 'es' ? 'año' : 'yr'}</strong><span>${lang === 'es' ? 'Galgos Rehab.' : 'Galgos Funded'}</span></div>
       <div class="sim-kpi"><strong>${status}</strong><span>${lang === 'es' ? 'Estabilidad' : 'Stability'}</span></div>
     </div>
@@ -7771,31 +7708,31 @@ function renderExecutiveSimulator(container) {
         <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Asignación Mensual CLP' : 'Monthly CLP Allocation'}</span>
         <div class="donut-wrap" style="margin-top:10px;">
           <svg width="160" height="160" viewBox="0 0 180 180">
-            <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(11,37,46,0.08)" stroke-width="22"/>
+            <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(9,33,41,0.08)" stroke-width="22"/>
             <g id="pmDonutSlices"></g>
-            <text x="90" y="86" text-anchor="middle" fill="#0B252E" font-size="16" font-weight="700" id="pmDonutPct">45%</text>
-            <text x="90" y="104" text-anchor="middle" fill="#0C5A5C" font-size="10" font-weight="600" id="pmDonutLbl">Vet &amp; Rehab</text>
+            <text x="90" y="86" text-anchor="middle" fill="#092129" font-size="16" font-weight="700" id="pmDonutPct">45%</text>
+            <text x="90" y="104" text-anchor="middle" fill="#0B585B" font-size="10" font-weight="600" id="pmDonutLbl">${lang === 'es' ? 'Vet y Rehab' : 'Vet &amp; Rehab'}</text>
           </svg>
           <div class="donut-legend" id="pmDonutLegend"></div>
         </div>
       </div>
 
       <div style="background:var(--bg-soft); border:1px solid var(--glass-border); border-radius:var(--radius-md); padding:16px;">
-        <span class="micro-label" style="color:var(--coral-deep);">${lang === 'es' ? 'Proyección 12m · 65% Suscripción vs 35% Único' : '12-Mo Cash Flow · 65% Sub vs 35% One-Time'}</span>
+        <span class="micro-label" style="color:var(--coral-deep);">${lang === 'es' ? 'Proyección 12m · 65% Socios vs 35% Único' : '12-Mo Cash Flow · 65% Monthly vs 35% One-Time'}</span>
         <div class="chart-readout-bar" id="pmChartReadout" style="margin-top:8px;"></div>
         <svg viewBox="0 0 468 192" style="width:100%; height:auto;">
           <defs>
             <linearGradient id="pmSubGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0EA5A4" stop-opacity="0.30"/>
-              <stop offset="100%" stop-color="#C7F25A" stop-opacity="0.03"/>
+              <stop offset="0%" stop-color="#0D9D9C" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#C4F052" stop-opacity="0.04"/>
             </linearGradient>
           </defs>
           <g id="pmYAxisLabels"></g>
           <path id="pmSubArea" fill="url(#pmSubGrad)"/>
-          <path id="pmSubLine" fill="none" stroke="#0C5A5C" stroke-width="3.2" stroke-linecap="round"/>
-          <path id="pmOneLine" fill="none" stroke="#EE6C35" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <path id="pmSubLine" fill="none" stroke="#0B585B" stroke-width="3.2" stroke-linecap="round"/>
+          <path id="pmOneLine" fill="none" stroke="#D9551E" stroke-width="2.4" stroke-dasharray="6 5"/>
           <g id="pmAreaPoints"></g>
-          <g fill="#67808A" font-size="10" font-weight="600" text-anchor="middle">
+          <g fill="#56707B" font-size="10" font-weight="600" text-anchor="middle">
             <text x="56" y="184">M1</text><text x="127" y="184">M3</text><text x="199" y="184">M5</text>
             <text x="270" y="184">M7</text><text x="341" y="184">M9</text><text x="413" y="184">M11</text><text x="448" y="184">M12</text>
           </g>
@@ -7842,8 +7779,8 @@ function renderPitchAreaChart(monthlyRev, activeMonthIdx) {
       const val = maxVal * t;
       const y = botY - t * (botY - topY);
       return `
-        <line x1="${leftX}" y1="${y.toFixed(1)}" x2="${rightX}" y2="${y.toFixed(1)}" stroke="rgba(11,37,46,0.09)" stroke-width="1"/>
-        <text x="${leftX - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#67808A" font-size="10" font-weight="600">${formatCompactCLP(val)}</text>
+        <line x1="${leftX}" y1="${y.toFixed(1)}" x2="${rightX}" y2="${y.toFixed(1)}" stroke="rgba(9,33,41,0.09)" stroke-width="1"/>
+        <text x="${leftX - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#56707B" font-size="10" font-weight="600">${formatCompactCLP(val)}</text>
       `;
     }).join('');
   }
@@ -7860,10 +7797,12 @@ function renderPitchAreaChart(monthlyRev, activeMonthIdx) {
   const mIdx = Math.max(0, Math.min(11, activeMonthIdx ?? 11));
   if (readoutBar) {
     const gap = subSeries[mIdx] - oneSeries[mIdx];
+    const monthlyLbl = lang === 'es' ? '65% Socios:' : '65% Monthly:';
+    const oneLbl = lang === 'es' ? '35% Único:' : '35% One-Time:';
     readoutBar.innerHTML = `
       <span><strong>M${mIdx + 1}</strong></span>
-      <span>65% Sub: <strong style="color:var(--teal);">${formatCompactCLP(subSeries[mIdx])}</strong></span>
-      <span>35% One: <strong style="color:var(--coral-deep);">${formatCompactCLP(oneSeries[mIdx])}</strong></span>
+      <span>${monthlyLbl} <strong style="color:var(--teal);">${formatCompactCLP(subSeries[mIdx])}</strong></span>
+      <span>${oneLbl} <strong style="color:var(--coral-deep);">${formatCompactCLP(oneSeries[mIdx])}</strong></span>
       <span>+${formatCompactCLP(gap)}</span>
     `;
   }
@@ -7882,7 +7821,7 @@ function renderPitchAreaChart(monthlyRev, activeMonthIdx) {
     const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     dot.setAttribute('cx', cx.toFixed(1)); dot.setAttribute('cy', cySub.toFixed(1));
     dot.setAttribute('r', isAct ? '5.5' : '3.2');
-    dot.setAttribute('fill', isAct ? '#0C5A5C' : '#0EA5A4');
+    dot.setAttribute('fill', isAct ? '#0B585B' : '#0D9D9C');
     dot.setAttribute('stroke', '#FFFFFF'); dot.setAttribute('stroke-width', '2');
     const pickM = () => { if (store.get().selectedChartMonth !== i) store.update(st => { st.selectedChartMonth = i; }); };
     g.addEventListener('click', pickM);
@@ -7895,9 +7834,37 @@ function initSimulator() {
 }
 
 /* --- modules/mapAndGuide.js --- */
+let _mgLastLang = null;
+
+function mountBilingualSvgs() {
+  const mapSlot = document.getElementById('chileMapSvgSlot');
+  if (mapSlot) {
+    mapSlot.innerHTML = SVGS.chileMap;
+    mapSlot.querySelectorAll('[data-region-poly]').forEach(poly => {
+      poly.addEventListener('click', () => {
+        store.update(st => { st.selectedRegionId = poly.dataset.regionPoly; });
+      });
+    });
+    mapSlot.querySelectorAll('[data-region-node]').forEach(node => {
+      node.addEventListener('click', () => {
+        store.update(st => { st.selectedRegionId = node.dataset.regionNode; });
+      });
+    });
+  }
+
+  const beforeSlot = document.getElementById('baBeforeLayer');
+  const afterSlot = document.getElementById('baAfterLayer');
+  if (beforeSlot) beforeSlot.innerHTML = SVGS.beforeScene;
+  if (afterSlot) afterSlot.innerHTML = SVGS.afterScene;
+}
 function renderMapAndGuide() {
   const s = store.get();
   const lang = getLang();
+
+  if (_mgLastLang !== lang) {
+    mountBilingualSvgs();
+    _mgLastLang = lang;
+  }
 
   const region = FOUNDATION.regions.find(r => r.id === s.selectedRegionId) || FOUNDATION.regions[2];
   const pillsEl = document.getElementById('regionPills');
@@ -7967,20 +7934,8 @@ function applyBeforeAfterPosition(pct) {
   if (range && Number(range.value) !== pct) range.value = String(pct);
 }
 function initMapAndGuide() {
-  const mapSlot = document.getElementById('chileMapSvgSlot');
-  if (mapSlot) {
-    mapSlot.innerHTML = SVGS.chileMap;
-    mapSlot.querySelectorAll('[data-region-poly]').forEach(poly => {
-      poly.addEventListener('click', () => {
-        store.update(st => { st.selectedRegionId = poly.dataset.regionPoly; });
-      });
-    });
-    mapSlot.querySelectorAll('[data-region-node]').forEach(node => {
-      node.addEventListener('click', () => {
-        store.update(st => { st.selectedRegionId = node.dataset.regionNode; });
-      });
-    });
-  }
+  mountBilingualSvgs();
+  _mgLastLang = getLang();
 
   const anatomySlot = document.getElementById('anatomySvgSlot');
   if (anatomySlot) {
@@ -7991,11 +7946,6 @@ function initMapAndGuide() {
       });
     });
   }
-
-  const beforeSlot = document.getElementById('baBeforeLayer');
-  const afterSlot = document.getElementById('baAfterLayer');
-  if (beforeSlot) beforeSlot.innerHTML = SVGS.beforeScene;
-  if (afterSlot) afterSlot.innerHTML = SVGS.afterScene;
 
   const range = document.getElementById('baRangeInput');
   if (range) {
@@ -8699,8 +8649,8 @@ const MERCH_SUPPORTS = [
 
 const LAB_COLORS = [
   { hex: '#0B585B', ink: '#FFFFFF', accent: '#C4F052', name: 'Petrol Teal', code: 'TEA' },
-  { hex: '#EA662E', ink: '#FFFFFF', accent: '#DAFF75', name: 'Warm Coral', code: 'COR' },
-  { hex: '#F4EFE6', ink: '#092129', accent: '#EA662E', name: 'Sand Cream', code: 'CRM' },
+  { hex: '#D9551E', ink: '#FFFFFF', accent: '#DAFF75', name: 'Warm Coral', code: 'COR' },
+  { hex: '#F4EFE6', ink: '#092129', accent: '#D9551E', name: 'Sand Cream', code: 'CRM' },
   { hex: '#162026', ink: '#FFFFFF', accent: '#C4F052', name: 'Charcoal', code: 'CHA' },
   { hex: '#0D9D9C', ink: '#FFFFFF', accent: '#DAFF75', name: 'Bright Aqua', code: 'AQU' }
 ];
@@ -8749,7 +8699,6 @@ function renderMerchLabSVG(ml) {
   const scaleFactor = ml.scale === 'S' ? 0.84 : ml.scale === 'L' ? 1.14 : 1.0;
   const yShift = ml.posY === 'top' ? -14 : ml.posY === 'low' ? 14 : 0;
 
-  // Inner graphic block centered around (130, 120)
   let motif = '';
   if (ml.side === 'back') {
     motif = `
@@ -8800,11 +8749,8 @@ function renderMerchLabSVG(ml) {
   if (ml.support === 'hoodie') {
     return `
       <svg viewBox="0 0 260 245" style="width:236px; height:auto;" aria-label="Hoodie PoC Preview">
-        <!-- Hood -->
         <path d="M90 36 C96 10, 164 10, 170 36 L158 54 C144 42, 116 42, 102 54 Z" fill="${ml.color}" stroke="rgba(9,33,41,0.18)" stroke-width="2"/>
-        <!-- Body + Long Sleeves -->
         <path d="M74 36 L102 32 C115 44, 145 44, 158 32 L186 36 L236 104 L214 120 L188 86 L188 220 L72 220 L72 86 L46 120 L24 104 Z" fill="${ml.color}" stroke="rgba(9,33,41,0.16)" stroke-width="2"/>
-        <!-- Drawstrings & Kangaroo Pocket -->
         <line x1="118" y1="42" x2="116" y2="76" stroke="${acc}" stroke-width="2.2" stroke-linecap="round"/>
         <line x1="142" y1="42" x2="144" y2="76" stroke="${acc}" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M94 182 H166 L174 214 H86 Z" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>
@@ -8852,7 +8798,6 @@ function renderMerchLabSVG(ml) {
     `;
   }
 
-  // Default: Organic Boxy Tee
   return `
     <svg viewBox="0 0 260 245" style="width:236px; height:auto;" aria-label="Organic Tee PoC Preview">
       <path d="M72 30 L104 22 C115 36, 145 36, 156 22 L188 30 L238 72 L212 108 L190 90 L190 222 L70 222 L70 90 L48 108 L22 72 Z" fill="${ml.color}" stroke="rgba(9,33,41,0.16)" stroke-width="2"/>
@@ -8863,19 +8808,20 @@ function renderMerchLabSVG(ml) {
 }
 function exportPocMarkdown(poc) {
   const econ = computePocEconomics(poc);
+  const lang = getLang();
   const md = `# PoC Merch Spec Sheet — ${poc.sku}
 
 **Fundación Galgos Chile · Merch Lab PoC**  
 **Project ID:** \`${poc.id}\` | **Date:** ${poc.date}
 
 ## 1. Technical Specification (Tech-Pack)
-* **Support / Garment:** ${poc.supportName.es} / ${poc.supportName.en}
-* **Material:** ${poc.material.es}
+* **Support / Garment:** ${pick(poc.supportName)}
+* **Material:** ${pick(poc.material)}
 * **Base Colorway:** ${poc.colorName} (\`${poc.color}\`) · Ink \`${poc.ink}\` · Accent \`${poc.accent}\`
 * **Campaign Graphic:** ${poc.editionLabel} (${poc.side === 'front' ? 'Front' : 'Back'})
 * **Custom Text Overlay:** \`${poc.customText || 'None'}\`
 * **Print Scale & Position:** Scale \`${poc.scale}\` · Alignment \`${poc.posY}\`
-* **Recommended Production Technique:** ${poc.technique.es}
+* **Recommended Production Technique:** ${pick(poc.technique)}
 * **Suggested Size Curve:** ${poc.sizeCurve}
 
 ## 2. Batch Unit Economics (CLP)
@@ -8883,7 +8829,7 @@ function exportPocMarkdown(poc) {
 | :--- | :--- |
 | **Batch Volume** | ${poc.batchQty} units |
 | **Estimated Unit Cost** | ${formatCLP(poc.unitCostCLP)} |
-| **Suggested Retail Price (PVP)** | ${formatCLP(poc.retailCLP)} |
+| **Suggested Retail Price** | ${formatCLP(poc.retailCLP)} |
 | **Net Margin per Unit** | ${formatCLP(econ.unitMargin)} (${econ.marginPct}%) |
 | **Total Production Outlay** | ${formatCLP(econ.totalCost)} |
 | **Gross Batch Revenue** | ${formatCLP(econ.grossRevenue)} |
@@ -8899,7 +8845,7 @@ function exportPocMarkdown(poc) {
   a.download = `${poc.sku}_TechPack.md`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(getLang() === 'es' ? `Ficha PoC ${poc.sku}.md descargada para Obsidian.` : `PoC Tech-Pack ${poc.sku}.md downloaded!`);
+  showToast(lang === 'es' ? `Ficha PoC ${poc.sku}.md descargada.` : `PoC Tech-Pack ${poc.sku}.md downloaded!`);
 }
 function exportPocJSON(poc) {
   const payload = { ...poc, economics: computePocEconomics(poc) };
@@ -8919,28 +8865,24 @@ function exportPocTechPackPNG(poc) {
   c.width = 1200; c.height = 700;
   const ctx = c.getContext('2d');
 
-  // Light daylight board background
   ctx.fillStyle = '#FCFDFC';
   ctx.fillRect(0, 0, 1200, 700);
 
-  // Header band
   ctx.fillStyle = '#0B585B';
   ctx.fillRect(0, 0, 1200, 96);
   ctx.fillStyle = '#C4F052';
-  ctx.font = "700 18px 'Google Sans', sans-serif";
+  ctx.font = "700 18px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('FUNDACIÓN GALGOS CHILE · MERCH LAB 2.0 TECH-PACK', 44, 42);
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = "700 28px 'Google Sans', sans-serif";
+  ctx.font = "700 28px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(`${poc.sku} — ${pick(poc.supportName)}`, 44, 76);
 
-  // Left visual swatch & garment mockup box
-  ctx.fillStyle = '#F3F8F6';
+  ctx.fillStyle = '#F3F7F6';
   ctx.fillRect(44, 126, 460, 520);
   ctx.strokeStyle = 'rgba(9,33,41,0.12)';
   ctx.lineWidth = 2;
   ctx.strokeRect(44, 126, 460, 520);
 
-  // Stylized garment card inside board
   ctx.fillStyle = poc.color;
   ctx.beginPath();
   ctx.roundRect ? ctx.roundRect(114, 186, 320, 320, 28) : ctx.fillRect(114, 186, 320, 320);
@@ -8948,16 +8890,15 @@ function exportPocTechPackPNG(poc) {
 
   ctx.fillStyle = poc.ink;
   ctx.textAlign = 'center';
-  ctx.font = "700 32px 'Google Sans', sans-serif";
+  ctx.font = "700 32px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(poc.editionLabel.toUpperCase(), 274, 320);
   ctx.fillStyle = poc.accent;
-  ctx.font = "700 22px 'Google Sans', sans-serif";
+  ctx.font = "700 22px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText((poc.customText || 'FUNDACIÓN GALGOS CHILE').toUpperCase(), 274, 370);
   ctx.fillStyle = poc.ink;
-  ctx.font = "600 16px 'Google Sans', sans-serif";
+  ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(`${poc.side.toUpperCase()} · SCALE ${poc.scale} · POS ${poc.posY.toUpperCase()}`, 274, 420);
 
-  // Color Chips
   ctx.textAlign = 'left';
   const chips = [
     { lbl: 'BASE', hex: poc.color },
@@ -8971,17 +8912,16 @@ function exportPocTechPackPNG(poc) {
     ctx.strokeStyle = '#092129';
     ctx.strokeRect(cx, 540, 36, 36);
     ctx.fillStyle = '#092129';
-    ctx.font = "700 13px 'Google Sans', sans-serif";
+    ctx.font = "700 13px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(ch.lbl, cx + 44, 554);
-    ctx.fillStyle = '#58727D';
-    ctx.font = "600 13px 'Google Sans', sans-serif";
+    ctx.fillStyle = '#56707B';
+    ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(ch.hex, cx + 44, 572);
   });
 
-  // Right Tech Specs + Unit Economics
   const rx = 540;
   ctx.fillStyle = '#0B585B';
-  ctx.font = "700 16px 'Google Sans', sans-serif";
+  ctx.font = "700 16px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(lang === 'es' ? '1. ESPECIFICACIÓN TÉCNICA' : '1. TECHNICAL SPECIFICATION', rx, 156);
 
   const specs = [
@@ -8991,17 +8931,17 @@ function exportPocTechPackPNG(poc) {
     `${lang === 'es' ? 'Curva Tallas' : 'Size Curve'}: ${poc.sizeCurve}`,
     `${lang === 'es' ? 'Colorway' : 'Colorway'}: ${poc.colorName} (${poc.color})`
   ];
-  ctx.fillStyle = '#33505B';
-  ctx.font = "500 17px 'Google Sans', sans-serif";
+  ctx.fillStyle = '#314C57';
+  ctx.font = "500 17px 'Plus Jakarta Sans', sans-serif";
   specs.forEach((line, i) => ctx.fillText(`• ${line}`, rx, 192 + i * 32));
 
-  ctx.fillStyle = '#EA662E';
-  ctx.font = "700 16px 'Google Sans', sans-serif";
+  ctx.fillStyle = '#D9551E';
+  ctx.font = "700 16px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(lang === 'es' ? `2. UNIT ECONOMICS · LOTE ${poc.batchQty} UNIDADES` : `2. UNIT ECONOMICS · ${poc.batchQty}-UNIT BATCH`, rx, 390);
 
   const metrics = [
     { k: lang === 'es' ? 'Costo Unit.' : 'Unit Cost', v: formatCLP(poc.unitCostCLP) },
-    { k: 'PVP', v: formatCLP(poc.retailCLP) },
+    { k: lang === 'es' ? 'PVP' : 'Retail', v: formatCLP(poc.retailCLP) },
     { k: lang === 'es' ? 'Margen Unit.' : 'Unit Margin', v: `${formatCLP(econ.unitMargin)} (${econ.marginPct}%)` },
     { k: lang === 'es' ? 'Recaudación Neta' : 'Net Batch Profit', v: formatCLP(econ.netProfit) }
   ];
@@ -9010,23 +8950,22 @@ function exportPocTechPackPNG(poc) {
     const row = Math.floor(i / 2);
     const bx = rx + col * 310;
     const by = 412 + row * 82;
-    ctx.fillStyle = '#F3F8F6';
+    ctx.fillStyle = '#F3F7F6';
     ctx.fillRect(bx, by, 294, 68);
     ctx.strokeStyle = 'rgba(11,88,91,0.18)';
     ctx.strokeRect(bx, by, 294, 68);
-    ctx.fillStyle = '#58727D';
-    ctx.font = "600 13px 'Google Sans', sans-serif";
+    ctx.fillStyle = '#56707B';
+    ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(m.k.toUpperCase(), bx + 14, by + 24);
     ctx.fillStyle = '#0B585B';
-    ctx.font = "700 22px 'Google Sans', sans-serif";
+    ctx.font = "700 22px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(m.v, bx + 14, by + 54);
   });
 
-  // Clinical Impact bar
   ctx.fillStyle = '#C4F052';
   ctx.fillRect(rx, 588, 604, 58);
   ctx.fillStyle = '#092129';
-  ctx.font = "700 17px 'Google Sans', sans-serif";
+  ctx.font = "700 17px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText(
     lang === 'es'
       ? `IMPACTO CLÍNICO: Financia ~${econ.surgeriesFunded} cirugías (${econ.vetMonthsCovered} meses base vet)`
@@ -9116,7 +9055,6 @@ function renderMerchLab() {
   };
   const econ = computePocEconomics(draftPoc);
 
-  // Sync studio tab counts
   const pocTabBtn = document.getElementById('tabStudioPocs');
   if (pocTabBtn) {
     pocTabBtn.textContent = lang === 'es'
@@ -9124,7 +9062,6 @@ function renderMerchLab() {
       : `PoC Projects (${s.pocProjects.length})`;
   }
 
-  // Render Merch Designer 2.0 Canvas & Controls
   const svgSlot = document.getElementById('merchLabSvgSlot');
   if (svgSlot) svgSlot.innerHTML = renderMerchLabSVG(ml);
 
@@ -9133,11 +9070,10 @@ function renderMerchLab() {
     metaEl.textContent = `${sku} · ${pick(sup.short)} · ${ml.colorName} · ${ml.scale} · ${ml.side.toUpperCase()}`;
   }
 
-  // Support pills
   const supPills = document.getElementById('labSupportPills');
   if (supPills) {
     supPills.innerHTML = MERCH_SUPPORTS.map(sp => `
-      <button type="button" class="pill-btn ${sp.id === ml.support ? 'active' : ''}" data-lab-support="${sp.id}" style="padding:6px 12px; font-size:0.76rem;">
+      <button type="button" class="pill-btn ${sp.id === ml.support ? 'active' : ''}" data-lab-support="${sp.id}" style="padding:6px 12px; font-size:0.78rem;">
         ${pick(sp.short)}
       </button>
     `).join('');
@@ -9146,11 +9082,9 @@ function renderMerchLab() {
     });
   }
 
-  // Side pills
   document.getElementById('labSideFront')?.classList.toggle('active', ml.side === 'front');
   document.getElementById('labSideBack')?.classList.toggle('active', ml.side === 'back');
 
-  // Edition dropdown
   const edSel = document.getElementById('labEditionSelect');
   if (edSel) {
     edSel.innerHTML = LAB_EDITIONS.map(e =>
@@ -9158,7 +9092,6 @@ function renderMerchLab() {
     ).join('');
   }
 
-  // Scale & Pos selectors
   const scSel = document.getElementById('labScaleSelect');
   if (scSel) scSel.value = ml.scale;
   const posSel = document.getElementById('labPosSelect');
@@ -9166,12 +9099,11 @@ function renderMerchLab() {
   const txtInp = document.getElementById('labCustomTextInput');
   if (txtInp && document.activeElement !== txtInp && txtInp.value !== ml.customText) txtInp.value = ml.customText;
 
-  // Colorway swatches
   const swEl = document.getElementById('labColorSwatches');
   if (swEl) {
     swEl.innerHTML = LAB_COLORS.map(c => `
       <button type="button" class="swatch-dot ${c.hex === ml.color ? 'active' : ''}"
-        style="background:${c.hex};" title="${c.name} (${c.hex})" data-lab-color="${c.hex}"></button>
+              style="background:${c.hex};" title="${c.name} (${c.hex})" aria-label="${c.name}" data-lab-color="${c.hex}"></button>
     `).join('');
     swEl.querySelectorAll('[data-lab-color]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -9187,12 +9119,12 @@ function renderMerchLab() {
     });
   }
 
-  // Batch volume pills
   document.querySelectorAll('[data-lab-batch]').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.dataset.labBatch) === ml.batchQty);
+    const qty = Number(btn.dataset.labBatch);
+    btn.classList.toggle('active', qty === ml.batchQty);
+    btn.textContent = lang === 'es' ? `${qty} u.` : `${qty} units`;
   });
 
-  // Live Unit Economics Strip
   const econBox = document.getElementById('labUnitEconBox');
   if (econBox) {
     const sampleShow = (s.memberDiscountActive || s.previewMemberPrices) ? Math.round(sup.retailCLP * 0.85) : sup.retailCLP;
@@ -9204,7 +9136,7 @@ function renderMerchLab() {
           <strong>${formatCLP(unitCostCLP)}</strong>
         </div>
         <div class="poc-econ-cell">
-          <span class="micro-label">PVP · +${samplePts} pts</span>
+          <span class="micro-label">${lang === 'es' ? 'PVP' : 'Retail'} · +${samplePts} pts</span>
           <strong>${formatCLP(sup.retailCLP)}</strong>
         </div>
         <div class="poc-econ-cell">
@@ -9212,7 +9144,7 @@ function renderMerchLab() {
           <strong style="color:var(--success);">${econ.marginPct}%</strong>
         </div>
         <div class="poc-econ-cell">
-          <span class="micro-label">${lang === 'es' ? `Utilidad (${ml.batchQty}u)` : `Net (${ml.batchQty}u)`}</span>
+          <span class="micro-label">${lang === 'es' ? `Utilidad (${ml.batchQty} u.)` : `Net (${ml.batchQty} units)`}</span>
           <strong>${formatCompactCLP(econ.netProfit)}</strong>
         </div>
       </div>
@@ -9232,12 +9164,12 @@ function renderMerchLab() {
       : `+ Sample to Bag (${formatCLP(sampleShow)})`;
   }
 
-  // Render Saved PoC Projects Gallery (Panel 3)
   const pocGrid = document.getElementById('savedPocsGrid');
   if (pocGrid) {
     if (!s.pocProjects.length) {
       pocGrid.innerHTML = `<p class="member-empty">${lang === 'es' ? 'Aún no has guardado proyectos PoC. Diseña un artículo en Merch Designer 2.0 y pulsa "Guardar Proyecto PoC".' : 'No PoC projects saved yet. Customize an item in Merch Designer 2.0 and click "Save PoC Project".'}</p>`;
     } else {
+      const batchUnit = lang === 'es' ? 'u.' : 'units';
       pocGrid.innerHTML = s.pocProjects.map(poc => {
         const pe = computePocEconomics(poc);
         return `
@@ -9245,7 +9177,7 @@ function renderMerchLab() {
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
               <div>
                 <span class="badge-pill teal">${poc.sku}</span>
-                <span class="badge-pill acid">${poc.batchQty} u. · ${pe.marginPct}%</span>
+                <span class="badge-pill acid">${poc.batchQty} ${batchUnit} · ${pe.marginPct}%</span>
               </div>
               <small class="micro-label">${poc.date}</small>
             </div>
@@ -9256,11 +9188,11 @@ function renderMerchLab() {
             </div>
             <div class="poc-mini-stats">
               <span>${lang === 'es' ? 'Costo' : 'Cost'}: <strong>${formatCLP(poc.unitCostCLP)}</strong></span>
-              <span>PVP: <strong>${formatCLP(poc.retailCLP)}</strong></span>
+              <span>${lang === 'es' ? 'PVP' : 'Retail'}: <strong>${formatCLP(poc.retailCLP)}</strong></span>
               <span>${lang === 'es' ? 'Neto Lote' : 'Batch Net'}: <strong style="color:var(--teal);">${formatCLP(pe.netProfit)}</strong></span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;">
-              <button type="button" class="btn btn-primary btn-sm" data-poc-cart="${poc.id}">+ Bag</button>
+              <button type="button" class="btn btn-primary btn-sm" data-poc-cart="${poc.id}">${lang === 'es' ? '+ Bolsa' : '+ Bag'}</button>
               <button type="button" class="btn btn-glass btn-sm" data-poc-md="${poc.id}">.md ↓</button>
               <button type="button" class="btn btn-glass btn-sm" data-poc-json="${poc.id}">.json ↓</button>
               <button type="button" class="btn btn-acid btn-sm" data-poc-png="${poc.id}">Tech-Pack PNG</button>
@@ -9919,7 +9851,6 @@ let isPlaying = true;
 let isVisible = true;
 let rafId = null;
 
-
 function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '';
@@ -9949,7 +9880,6 @@ function drawRunningGalgo(ctx, x, y, phase, color, scale = 1) {
   ctx.fillStyle = color;
   ctx.lineCap = 'round';
 
-  // Articulated hind legs
   ctx.lineWidth = 7;
   ctx.beginPath();
   ctx.moveTo(-42, 4);
@@ -9963,7 +9893,6 @@ function drawRunningGalgo(ctx, x, y, phase, color, scale = 1) {
   ctx.lineTo(-32 - stride * 24, 48);
   ctx.stroke();
 
-  // Articulated front legs
   ctx.beginPath();
   ctx.moveTo(32, 4);
   ctx.lineTo(44 - stride2 * 18, 28);
@@ -9976,14 +9905,12 @@ function drawRunningGalgo(ctx, x, y, phase, color, scale = 1) {
   ctx.lineTo(42 + stride2 * 22, 48);
   ctx.stroke();
 
-  // Curved tail
   ctx.lineWidth = 5;
   ctx.beginPath();
   ctx.moveTo(-46, -2);
   ctx.quadraticCurveTo(-70, -6 + stride * 8, -74, 14);
   ctx.stroke();
 
-  // Sleek aerodynamic torso, arched neck & narrow sighthound head
   ctx.beginPath();
   ctx.moveTo(-48, 0);
   ctx.bezierCurveTo(-40, -22, 6, -22, 34, -12);
@@ -9996,8 +9923,7 @@ function drawRunningGalgo(ctx, x, y, phase, color, scale = 1) {
   ctx.closePath();
   ctx.fill();
 
-  // Chartreuse collar glow
-  ctx.strokeStyle = '#C7F25A';
+  ctx.strokeStyle = '#C4F052';
   ctx.lineWidth = 6;
   ctx.beginPath();
   ctx.moveTo(49, -22);
@@ -10019,24 +9945,21 @@ function drawFootageFrame() {
   ctx.clearRect(0, 0, w, h);
 
   if (idx === 0) {
-    // Reel 1: Merlín 2018 -> Freedom Dawn Run
     const sky = ctx.createLinearGradient(0, 0, w, h);
-    sky.addColorStop(0, '#09353B');
-    sky.addColorStop(0.6, '#126C70');
-    sky.addColorStop(1, '#EE6C35');
+    sky.addColorStop(0, '#072A2E');
+    sky.addColorStop(0.6, '#0B585B');
+    sky.addColorStop(1, '#D9551E');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, w, h);
 
-    // Rising sun orb
     const sunX = 540 + Math.sin(animTime * 0.4) * 18;
     const orb = ctx.createRadialGradient(sunX, 92, 12, sunX, 92, 130);
-    orb.addColorStop(0, 'rgba(217, 255, 116, 0.72)');
-    orb.addColorStop(1, 'rgba(217, 255, 116, 0)');
+    orb.addColorStop(0, 'rgba(218, 255, 117, 0.72)');
+    orb.addColorStop(1, 'rgba(218, 255, 117, 0)');
     ctx.fillStyle = orb;
     ctx.fillRect(0, 0, w, h);
 
-    // Rolling parallax Andean hills
-    ctx.fillStyle = 'rgba(7, 36, 42, 0.55)';
+    ctx.fillStyle = 'rgba(7, 42, 46, 0.55)';
     ctx.beginPath();
     ctx.moveTo(0, h);
     for (let x = 0; x <= w; x += 20) {
@@ -10047,12 +9970,10 @@ function drawFootageFrame() {
     ctx.closePath();
     ctx.fill();
 
-    // Ground strip
-    ctx.fillStyle = '#07272D';
+    ctx.fillStyle = '#072A2E';
     ctx.fillRect(0, 268, w, h - 268);
 
-    // Speed lines
-    ctx.strokeStyle = 'rgba(199, 242, 90, 0.35)';
+    ctx.strokeStyle = 'rgba(196, 240, 82, 0.35)';
     ctx.lineWidth = 2;
     for (let i = 0; i < 6; i++) {
       const lx = ((w - ((animTime * 240 + i * 130) % (w + 140))) + w) % (w + 140) - 70;
@@ -10060,118 +9981,104 @@ function drawFootageFrame() {
       ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 58, ly); ctx.stroke();
     }
 
-    // Running Merlín
     const bob = Math.sin(animTime * 8) * 5;
     drawRunningGalgo(ctx, 290, 224 + bob, animTime * 8.5, '#FFFFFF', 1.15);
 
-    // Caption overlay
-    ctx.fillStyle = '#C7F25A';
-    ctx.font = "700 13px 'Google Sans', sans-serif";
+    ctx.fillStyle = '#C4F052';
+    ctx.font = "700 13px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'DESDE QUILICURA 2018 · #PONGAMOSLAPATA' : 'FROM QUILICURA 2018 · #PONGAMOSLAPATA', 28, 42);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 28px 'Google Sans', sans-serif";
+    ctx.font = "700 28px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'Merlín Encendió el Cambio' : 'Merlín Sparked the Movement', 28, 78);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = "500 14px 'Google Sans', sans-serif";
+    ctx.font = "500 14px 'Plus Jakarta Sans', sans-serif";
     drawWrappedText(ctx, lang === 'es' ? 'De un pronóstico de 3 meses en Quilicura a una red nacional de rescates' : 'From a 3-month prognosis in Quilicura to Chile’s national sighthound shield', 28, 104, w - 56, 20);
 
   } else if (idx === 1) {
-    // Reel 2: Luna 60-Day Rehab Sweep
-    const progress = (Math.sin(animTime * 0.9 - Math.PI / 2) + 1) / 2; // 0..1 smooth wave
+    const progress = (Math.sin(animTime * 0.9 - Math.PI / 2) + 1) / 2;
     const splitX = 60 + progress * (w - 120);
 
-    // Dark side (Day 1)
-    ctx.fillStyle = '#14232B';
+    ctx.fillStyle = '#092129';
     ctx.fillRect(0, 0, w, h);
-    // Warm sunlit side (Day 60)
-    ctx.fillStyle = '#F2F9F6';
+    ctx.fillStyle = '#F3F7F6';
     ctx.fillRect(splitX, 0, w - splitX, h);
 
-    // Warm sun & sofa glow on right
     const warm = ctx.createRadialGradient(w - 90, 70, 10, w - 90, 70, 140);
-    warm.addColorStop(0, 'rgba(199,242,90,0.45)');
-    warm.addColorStop(1, 'rgba(199,242,90,0)');
+    warm.addColorStop(0, 'rgba(196,240,82,0.45)');
+    warm.addColorStop(1, 'rgba(196,240,82,0)');
     ctx.fillStyle = warm;
     ctx.fillRect(splitX, 0, w - splitX, h);
 
-    // Divider line
-    ctx.strokeStyle = '#EE6C35';
+    ctx.strokeStyle = '#D9551E';
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, h); ctx.stroke();
 
-    // Central Galgo transitioning
-    drawRunningGalgo(ctx, w / 2, 222, animTime * 4, splitX < w / 2 ? '#0C5A5C' : '#94A8B0', 1.05);
+    drawRunningGalgo(ctx, w / 2, 222, animTime * 4, splitX < w / 2 ? '#0B585B' : '#94A8B0', 1.05);
 
-    // Progress bar & labels
-    ctx.fillStyle = 'rgba(11, 37, 46, 0.86)';
+    ctx.fillStyle = 'rgba(9, 33, 41, 0.88)';
     ctx.fillRect(24, 24, 330, 72);
-    ctx.fillStyle = '#C7F25A';
-    ctx.font = "700 12px 'Google Sans', sans-serif";
-    ctx.fillText(lang === 'es' ? 'REHABILITACIÓN FINANCIADA POR SOCIOS' : 'GUARDIAN-FUNDED REHABILITATION', 38, 48);
+    ctx.fillStyle = '#C4F052';
+    ctx.font = "700 12px 'Outfit', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(lang === 'es' ? 'REHABILITACIÓN FINANCIADA POR SOCIOS' : 'DONOR-FUNDED REHABILITATION', 38, 48);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 21px 'Google Sans', sans-serif";
+    ctx.font = "700 21px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     const dayNum = Math.max(1, Math.round(progress * 60));
     ctx.fillText(lang === 'es' ? `Luna · Día ${dayNum} de 60` : `Luna · Day ${dayNum} of 60`, 38, 78);
 
   } else {
-    // Reel 3: Feb 1 World Galgo Day Galgo-a-thon
     const bg = ctx.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, '#08363B');
-    bg.addColorStop(0.5, '#0F5D61');
-    bg.addColorStop(1, '#1E7E7C');
+    bg.addColorStop(0, '#072A2E');
+    bg.addColorStop(0.5, '#0B4D50');
+    bg.addColorStop(1, '#127B7E');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Animated floating festive orbs
     for (let i = 0; i < 14; i++) {
       const px = ((i * 61 + animTime * (22 + (i % 4) * 9)) % (w + 40)) - 20;
       const py = 50 + ((i * 47) % 240) + Math.sin(animTime * 2 + i) * 14;
-      ctx.fillStyle = i % 3 === 0 ? 'rgba(199,242,90,0.42)' : i % 3 === 1 ? 'rgba(238,108,53,0.36)' : 'rgba(255,255,255,0.16)';
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(196,240,82,0.42)' : i % 3 === 1 ? 'rgba(217,85,30,0.36)' : 'rgba(255,255,255,0.16)';
       ctx.beginPath(); ctx.arc(px, py, 6 + (i % 4) * 4, 0, Math.PI * 2); ctx.fill();
     }
 
-    ctx.fillStyle = '#C7F25A';
-    ctx.font = "700 14px 'Google Sans', sans-serif";
+    ctx.fillStyle = '#C4F052';
+    ctx.font = "700 14px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? '1 DE FEBRERO · DÍA MUNDIAL DEL GALGO · RANCAGUA' : 'FEBRUARY 1 · WORLD GALGO DAY · RANCAGUA', 32, 54);
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 38px 'Google Sans', sans-serif";
+    ctx.font = "700 38px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('GALGO-A-THON 2026', 32, 106);
 
-    // Live SMART counters burned directly into the reel!
     const boxY = 140;
     const pills = [
       { k: lang === 'es' ? 'ASISTENTES' : 'ATTENDEES', v: `${s.attendees} / 200` },
       { k: lang === 'es' ? 'MERCH VERANO' : 'SUMMER MERCH', v: `${s.merchSold} / 300` },
-      { k: lang === 'es' ? 'GUARDIANES' : 'GUARDIANS', v: `${s.subscribers}` }
+      { k: lang === 'es' ? 'SOCIOS' : 'GUARDIANS', v: `${s.subscribers}` }
     ];
     pills.forEach((pl, i) => {
       const bx = 32 + i * 195;
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
       ctx.fillRect(bx, boxY, 180, 68);
-      ctx.fillStyle = '#D9FF74';
-      ctx.font = "700 11px 'Google Sans', sans-serif";
+      ctx.fillStyle = '#DAFF75';
+      ctx.font = "700 11px 'Outfit', 'Plus Jakarta Sans', sans-serif";
       ctx.fillText(pl.k, bx + 14, boxY + 24);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = "700 22px 'Google Sans', sans-serif";
+      ctx.font = "700 22px 'Outfit', 'Plus Jakarta Sans', sans-serif";
       ctx.fillText(pl.v, bx + 14, boxY + 54);
     });
 
-    drawRunningGalgo(ctx, (animTime * 110) % (w + 180) - 90, 272, animTime * 7.5, '#C7F25A', 0.85);
+    drawRunningGalgo(ctx, (animTime * 110) % (w + 180) - 90, 272, animTime * 7.5, '#C4F052', 0.85);
   }
 
-  // Subtle timeline progress bar at bottom edge
   const loopPct = (animTime % 10) / 10;
   ctx.fillStyle = 'rgba(255,255,255,0.18)';
   ctx.fillRect(0, h - 5, w, 5);
-  ctx.fillStyle = '#C7F25A';
+  ctx.fillStyle = '#C4F052';
   ctx.fillRect(0, h - 5, w * loopPct, 5);
 }
 
-
 function tick(now) {
   if (!lastFrameTs) lastFrameTs = now;
-  const dt = Math.min((now - lastFrameTs) / 1000, 0.05); // deltaTime capped for 60Hz/120Hz consistency
+  const dt = Math.min((now - lastFrameTs) / 1000, 0.05);
   lastFrameTs = now;
 
   if (isPlaying && isVisible) {
@@ -10190,87 +10097,83 @@ function downloadAssetPNG(assetId) {
   const ctx = c.getContext('2d');
   const w = c.width, h = c.height;
 
-  // Background per asset
   const g = ctx.createLinearGradient(0, 0, w, h);
   if (assetId === 'shield') {
-    g.addColorStop(0, '#09353B'); g.addColorStop(0.6, '#0F5D61'); g.addColorStop(1, '#148487');
+    g.addColorStop(0, '#072A2E'); g.addColorStop(0.6, '#0B4D50'); g.addColorStop(1, '#127B7E');
   } else if (assetId === 'feb1') {
-    g.addColorStop(0, '#EE6C35'); g.addColorStop(0.55, '#0C5A5C'); g.addColorStop(1, '#08383C');
+    g.addColorStop(0, '#D9551E'); g.addColorStop(0.55, '#0B585B'); g.addColorStop(1, '#072A2E');
   } else if (assetId === 'foster') {
-    g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#EBF7F4');
+    g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#F3F7F6');
   } else {
-    g.addColorStop(0, '#0B252E'); g.addColorStop(1, '#10494E');
+    g.addColorStop(0, '#092129'); g.addColorStop(1, '#0B4D50');
   }
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
 
-  // Decorative luminous orb
   const orb = ctx.createRadialGradient(w * 0.85, h * 0.14, 20, w * 0.85, h * 0.14, 380);
-  orb.addColorStop(0, 'rgba(199,242,90,0.34)');
-  orb.addColorStop(1, 'rgba(199,242,90,0)');
+  orb.addColorStop(0, 'rgba(196,240,82,0.34)');
+  orb.addColorStop(1, 'rgba(196,240,82,0)');
   ctx.fillStyle = orb;
   ctx.fillRect(0, 0, w, h);
 
   const isLight = assetId === 'foster';
-  const mainInk = isLight ? '#0B252E' : '#FFFFFF';
-  const accentInk = isLight ? '#EE6C35' : '#C7F25A';
+  const mainInk = isLight ? '#092129' : '#FFFFFF';
+  const accentInk = isLight ? '#D9551E' : '#C4F052';
 
   ctx.fillStyle = accentInk;
-  ctx.font = "700 32px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 32px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('FUNDACIÓN GALGOS CHILE · GALGOS.CL', 80, 120);
 
   ctx.fillStyle = mainInk;
   if (assetId === 'shield') {
-    ctx.font = "700 84px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 84px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'ESCUDO' : 'MONTHLY', 80, 320);
     ctx.fillText(lang === 'es' ? 'MENSUAL' : 'RESCUE SHIELD', 80, 420);
-    ctx.fillStyle = '#C7F25A';
-    ctx.font = "700 62px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#C4F052';
+    ctx.font = "700 62px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('$12.000 CLP / ' + (lang === 'es' ? 'MES' : 'MO'), 80, 560);
     ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = "500 36px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "500 36px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'Financia cirugías, vacunas y 15% OFF Tienda' : 'Funds surgeries, vaccines & 15% Boutique OFF', 80, 650);
   } else if (assetId === 'feb1') {
-    ctx.font = "700 44px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
-    ctx.fillStyle = '#D9FF74';
+    ctx.font = "700 44px 'Outfit', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#DAFF75';
     ctx.fillText(lang === 'es' ? 'DÍA MUNDIAL DEL GALGO' : 'WORLD GALGO DAY', 80, 270);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 120px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 120px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('FEB 01', 80, 420);
-    ctx.font = "700 52px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 52px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('GALGO-A-THON RANCAGUA', 80, 530);
   } else if (assetId === 'foster') {
-    ctx.font = "700 78px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 78px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'HOGAR TEMPORAL' : 'FOSTER A GALGO', 80, 320);
-    ctx.fillStyle = '#EE6C35';
+    ctx.fillStyle = '#D9551E';
     ctx.fillText(lang === 'es' ? 'COSTO CERO ($0)' : 'AT $0 COST', 80, 420);
-    ctx.fillStyle = '#0C5A5C';
-    ctx.font = "600 40px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#0B585B';
+    ctx.font = "600 40px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('Rancagua (O’Higgins) · Lampa (RM)', 80, 540);
-    ctx.fillStyle = '#3D5863';
-    ctx.font = "500 34px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#314C57';
+    ctx.font = "500 34px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'Cubrimos el 100% de alimento, vet y Martingale' : 'We cover 100% of food, vet & Martingale gear', 80, 620);
   } else {
-    ctx.font = "700 40px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
-    ctx.fillStyle = '#C7F25A';
+    ctx.font = "700 40px 'Outfit', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#C4F052';
     ctx.fillText(lang === 'es' ? '24 DE ENERO · RANCAGUA' : 'JANUARY 24 · RANCAGUA', 80, 260);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 92px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 92px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('BINGO POR', 80, 390);
     ctx.fillText('LOS GALGOS', 80, 495);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = "500 36px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "500 36px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'Premios locales · 100% a cirugías veterinarias' : 'Local prizes · 100% funds vet surgeries', 80, 610);
   }
 
-  // Running galgo graphic at bottom
-  drawRunningGalgo(ctx, w * 0.5, h - 250, 0.4, isLight ? '#0C5A5C' : '#C7F25A', 3.0);
+  drawRunningGalgo(ctx, w * 0.5, h - 250, 0.4, isLight ? '#0B585B' : '#C4F052', 3.0);
 
-  // Footer pill
-  ctx.fillStyle = isLight ? '#0C5A5C' : '#C7F25A';
+  ctx.fillStyle = isLight ? '#0B585B' : '#C4F052';
   ctx.fillRect(80, h - 120, 460, 64);
-  ctx.fillStyle = isLight ? '#FFFFFF' : '#0B252E';
-  ctx.font = "700 28px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillStyle = isLight ? '#FFFFFF' : '#092129';
+  ctx.font = "700 28px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('#PONGAMOSLAPATA · GALGOS.CL', 110, h - 78);
 
   const link = document.createElement('a');
@@ -10283,7 +10186,6 @@ function renderMediaStudio() {
   const s = store.get();
   const lang = getLang();
 
-  // Reel switcher pills
   const pillsEl = document.getElementById('reelPills');
   if (pillsEl) {
     pillsEl.innerHTML = REELS.map((r, i) => `
@@ -10308,7 +10210,6 @@ function renderMediaStudio() {
   const speedBtn = document.getElementById('reelSpeedBtn');
   if (speedBtn) speedBtn.textContent = `${s.reelSpeed}×`;
 
-  // Asset Kit Grid
   const assetsGrid = document.getElementById('assetKitGrid');
   if (assetsGrid) {
     assetsGrid.innerHTML = ASSET_KIT.map(a => `
@@ -10329,7 +10230,6 @@ function renderMediaStudio() {
     });
   }
 
-  // Community Poll
   const pollEl = document.getElementById('communityPollList');
   if (pollEl) {
     const total = CAMPAIGN.pollOptions.reduce((sum, o) => sum + o.baseVotes + (s.pollVoteId === o.id ? 1 : 0), 0);
@@ -10354,8 +10254,6 @@ function renderMediaStudio() {
     });
   }
 
-
-  // Live #RunFreeArt2026 Community Gallery (Session entries + Baseline)
   const artEl = document.getElementById('artGalleryGrid');
   if (artEl) {
     const userArts = s.submissions.art.map((a, idx) => ({
@@ -10396,7 +10294,6 @@ function renderMediaStudio() {
     });
   }
 
-  // Live Community Donor Wall (User Notes + Baseline)
   const wallEl = document.getElementById('donorWallList');
   if (wallEl) {
     const combinedNotes = [
@@ -10437,7 +10334,6 @@ function initMediaStudio() {
     showToast(getLang() === 'es' ? 'Cuadro del Reel guardado en PNG.' : 'Reel frame saved as PNG!');
   });
 
-  // Pause canvas automatically when scrolled offscreen (mobile battery/GPU optimization)
   const canvas = document.getElementById('footageCanvas');
   if (canvas && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -10446,11 +10342,9 @@ function initMediaStudio() {
     io.observe(canvas);
   }
 
-  // Respect reduced motion preference
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     isPlaying = false;
   }
-
 
   document.getElementById('openArtFromGalleryBtn')?.addEventListener('click', () => openOverlay('artContestModal'));
 
@@ -11221,7 +11115,8 @@ function initShellInteractions() {
   document.getElementById('fosterForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('fosterName').value.trim();
-    const track = document.getElementById('fosterTrack').value;
+    const trackSel = document.getElementById('fosterTrack');
+    const track = trackSel.options?.[trackSel.selectedIndex]?.textContent?.trim() || trackSel.value;
     const entry = { name, track, date: new Date().toISOString().slice(0, 10) };
     store.update(st => { st.submissions.fosters.unshift(entry); });
     e.target.reset();
@@ -11254,9 +11149,10 @@ function applyLaunchQueryParams() {
 
   const pitchParam = (params.get('pitch') || '').toLowerCase();
   if (pitchParam && pitchParam !== '0' && pitchParam !== 'false') {
-    const validTabs = ['thesis', 'simulator', 'smart', 'defense'];
-    if (validTabs.includes(pitchParam)) {
-      store.update(st => { st.pitchTab = pitchParam; });
+    const normalizedTab = pitchParam === 'defense' ? 'fair' : pitchParam;
+    const validTabs = ['thesis', 'simulator', 'smart', 'fair'];
+    if (validTabs.includes(normalizedTab)) {
+      store.update(st => { st.pitchTab = normalizedTab; });
     }
     renderPitchSheet();
     openOverlay('pitchModal');

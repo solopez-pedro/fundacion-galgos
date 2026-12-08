@@ -43,7 +43,6 @@ let isPlaying = true;
 let isVisible = true;
 let rafId = null;
 
-
 function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '';
@@ -73,7 +72,6 @@ function drawRunningGalgo(ctx, x, y, phase, color, scale = 1) {
   ctx.fillStyle = color;
   ctx.lineCap = 'round';
 
-  // Articulated hind legs
   ctx.lineWidth = 7;
   ctx.beginPath();
   ctx.moveTo(-42, 4);
@@ -87,7 +85,6 @@ function drawRunningGalgo(ctx, x, y, phase, color, scale = 1) {
   ctx.lineTo(-32 - stride * 24, 48);
   ctx.stroke();
 
-  // Articulated front legs
   ctx.beginPath();
   ctx.moveTo(32, 4);
   ctx.lineTo(44 - stride2 * 18, 28);
@@ -100,14 +97,12 @@ function drawRunningGalgo(ctx, x, y, phase, color, scale = 1) {
   ctx.lineTo(42 + stride2 * 22, 48);
   ctx.stroke();
 
-  // Curved tail
   ctx.lineWidth = 5;
   ctx.beginPath();
   ctx.moveTo(-46, -2);
   ctx.quadraticCurveTo(-70, -6 + stride * 8, -74, 14);
   ctx.stroke();
 
-  // Sleek aerodynamic torso, arched neck & narrow sighthound head
   ctx.beginPath();
   ctx.moveTo(-48, 0);
   ctx.bezierCurveTo(-40, -22, 6, -22, 34, -12);
@@ -120,8 +115,7 @@ function drawRunningGalgo(ctx, x, y, phase, color, scale = 1) {
   ctx.closePath();
   ctx.fill();
 
-  // Chartreuse collar glow
-  ctx.strokeStyle = '#C7F25A';
+  ctx.strokeStyle = '#C4F052';
   ctx.lineWidth = 6;
   ctx.beginPath();
   ctx.moveTo(49, -22);
@@ -143,24 +137,21 @@ function drawFootageFrame() {
   ctx.clearRect(0, 0, w, h);
 
   if (idx === 0) {
-    // Reel 1: Merlín 2018 -> Freedom Dawn Run
     const sky = ctx.createLinearGradient(0, 0, w, h);
-    sky.addColorStop(0, '#09353B');
-    sky.addColorStop(0.6, '#126C70');
-    sky.addColorStop(1, '#EE6C35');
+    sky.addColorStop(0, '#072A2E');
+    sky.addColorStop(0.6, '#0B585B');
+    sky.addColorStop(1, '#D9551E');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, w, h);
 
-    // Rising sun orb
     const sunX = 540 + Math.sin(animTime * 0.4) * 18;
     const orb = ctx.createRadialGradient(sunX, 92, 12, sunX, 92, 130);
-    orb.addColorStop(0, 'rgba(217, 255, 116, 0.72)');
-    orb.addColorStop(1, 'rgba(217, 255, 116, 0)');
+    orb.addColorStop(0, 'rgba(218, 255, 117, 0.72)');
+    orb.addColorStop(1, 'rgba(218, 255, 117, 0)');
     ctx.fillStyle = orb;
     ctx.fillRect(0, 0, w, h);
 
-    // Rolling parallax Andean hills
-    ctx.fillStyle = 'rgba(7, 36, 42, 0.55)';
+    ctx.fillStyle = 'rgba(7, 42, 46, 0.55)';
     ctx.beginPath();
     ctx.moveTo(0, h);
     for (let x = 0; x <= w; x += 20) {
@@ -171,12 +162,10 @@ function drawFootageFrame() {
     ctx.closePath();
     ctx.fill();
 
-    // Ground strip
-    ctx.fillStyle = '#07272D';
+    ctx.fillStyle = '#072A2E';
     ctx.fillRect(0, 268, w, h - 268);
 
-    // Speed lines
-    ctx.strokeStyle = 'rgba(199, 242, 90, 0.35)';
+    ctx.strokeStyle = 'rgba(196, 240, 82, 0.35)';
     ctx.lineWidth = 2;
     for (let i = 0; i < 6; i++) {
       const lx = ((w - ((animTime * 240 + i * 130) % (w + 140))) + w) % (w + 140) - 70;
@@ -184,118 +173,104 @@ function drawFootageFrame() {
       ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 58, ly); ctx.stroke();
     }
 
-    // Running Merlín
     const bob = Math.sin(animTime * 8) * 5;
     drawRunningGalgo(ctx, 290, 224 + bob, animTime * 8.5, '#FFFFFF', 1.15);
 
-    // Caption overlay
-    ctx.fillStyle = '#C7F25A';
-    ctx.font = "700 13px 'Google Sans', sans-serif";
+    ctx.fillStyle = '#C4F052';
+    ctx.font = "700 13px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'DESDE QUILICURA 2018 · #PONGAMOSLAPATA' : 'FROM QUILICURA 2018 · #PONGAMOSLAPATA', 28, 42);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 28px 'Google Sans', sans-serif";
+    ctx.font = "700 28px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'Merlín Encendió el Cambio' : 'Merlín Sparked the Movement', 28, 78);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = "500 14px 'Google Sans', sans-serif";
+    ctx.font = "500 14px 'Plus Jakarta Sans', sans-serif";
     drawWrappedText(ctx, lang === 'es' ? 'De un pronóstico de 3 meses en Quilicura a una red nacional de rescates' : 'From a 3-month prognosis in Quilicura to Chile’s national sighthound shield', 28, 104, w - 56, 20);
 
   } else if (idx === 1) {
-    // Reel 2: Luna 60-Day Rehab Sweep
-    const progress = (Math.sin(animTime * 0.9 - Math.PI / 2) + 1) / 2; // 0..1 smooth wave
+    const progress = (Math.sin(animTime * 0.9 - Math.PI / 2) + 1) / 2;
     const splitX = 60 + progress * (w - 120);
 
-    // Dark side (Day 1)
-    ctx.fillStyle = '#14232B';
+    ctx.fillStyle = '#092129';
     ctx.fillRect(0, 0, w, h);
-    // Warm sunlit side (Day 60)
-    ctx.fillStyle = '#F2F9F6';
+    ctx.fillStyle = '#F3F7F6';
     ctx.fillRect(splitX, 0, w - splitX, h);
 
-    // Warm sun & sofa glow on right
     const warm = ctx.createRadialGradient(w - 90, 70, 10, w - 90, 70, 140);
-    warm.addColorStop(0, 'rgba(199,242,90,0.45)');
-    warm.addColorStop(1, 'rgba(199,242,90,0)');
+    warm.addColorStop(0, 'rgba(196,240,82,0.45)');
+    warm.addColorStop(1, 'rgba(196,240,82,0)');
     ctx.fillStyle = warm;
     ctx.fillRect(splitX, 0, w - splitX, h);
 
-    // Divider line
-    ctx.strokeStyle = '#EE6C35';
+    ctx.strokeStyle = '#D9551E';
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, h); ctx.stroke();
 
-    // Central Galgo transitioning
-    drawRunningGalgo(ctx, w / 2, 222, animTime * 4, splitX < w / 2 ? '#0C5A5C' : '#94A8B0', 1.05);
+    drawRunningGalgo(ctx, w / 2, 222, animTime * 4, splitX < w / 2 ? '#0B585B' : '#94A8B0', 1.05);
 
-    // Progress bar & labels
-    ctx.fillStyle = 'rgba(11, 37, 46, 0.86)';
+    ctx.fillStyle = 'rgba(9, 33, 41, 0.88)';
     ctx.fillRect(24, 24, 330, 72);
-    ctx.fillStyle = '#C7F25A';
-    ctx.font = "700 12px 'Google Sans', sans-serif";
-    ctx.fillText(lang === 'es' ? 'REHABILITACIÓN FINANCIADA POR SOCIOS' : 'GUARDIAN-FUNDED REHABILITATION', 38, 48);
+    ctx.fillStyle = '#C4F052';
+    ctx.font = "700 12px 'Outfit', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(lang === 'es' ? 'REHABILITACIÓN FINANCIADA POR SOCIOS' : 'DONOR-FUNDED REHABILITATION', 38, 48);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 21px 'Google Sans', sans-serif";
+    ctx.font = "700 21px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     const dayNum = Math.max(1, Math.round(progress * 60));
     ctx.fillText(lang === 'es' ? `Luna · Día ${dayNum} de 60` : `Luna · Day ${dayNum} of 60`, 38, 78);
 
   } else {
-    // Reel 3: Feb 1 World Galgo Day Galgo-a-thon
     const bg = ctx.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, '#08363B');
-    bg.addColorStop(0.5, '#0F5D61');
-    bg.addColorStop(1, '#1E7E7C');
+    bg.addColorStop(0, '#072A2E');
+    bg.addColorStop(0.5, '#0B4D50');
+    bg.addColorStop(1, '#127B7E');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Animated floating festive orbs
     for (let i = 0; i < 14; i++) {
       const px = ((i * 61 + animTime * (22 + (i % 4) * 9)) % (w + 40)) - 20;
       const py = 50 + ((i * 47) % 240) + Math.sin(animTime * 2 + i) * 14;
-      ctx.fillStyle = i % 3 === 0 ? 'rgba(199,242,90,0.42)' : i % 3 === 1 ? 'rgba(238,108,53,0.36)' : 'rgba(255,255,255,0.16)';
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(196,240,82,0.42)' : i % 3 === 1 ? 'rgba(217,85,30,0.36)' : 'rgba(255,255,255,0.16)';
       ctx.beginPath(); ctx.arc(px, py, 6 + (i % 4) * 4, 0, Math.PI * 2); ctx.fill();
     }
 
-    ctx.fillStyle = '#C7F25A';
-    ctx.font = "700 14px 'Google Sans', sans-serif";
+    ctx.fillStyle = '#C4F052';
+    ctx.font = "700 14px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? '1 DE FEBRERO · DÍA MUNDIAL DEL GALGO · RANCAGUA' : 'FEBRUARY 1 · WORLD GALGO DAY · RANCAGUA', 32, 54);
 
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 38px 'Google Sans', sans-serif";
+    ctx.font = "700 38px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('GALGO-A-THON 2026', 32, 106);
 
-    // Live SMART counters burned directly into the reel!
     const boxY = 140;
     const pills = [
       { k: lang === 'es' ? 'ASISTENTES' : 'ATTENDEES', v: `${s.attendees} / 200` },
       { k: lang === 'es' ? 'MERCH VERANO' : 'SUMMER MERCH', v: `${s.merchSold} / 300` },
-      { k: lang === 'es' ? 'GUARDIANES' : 'GUARDIANS', v: `${s.subscribers}` }
+      { k: lang === 'es' ? 'SOCIOS' : 'GUARDIANS', v: `${s.subscribers}` }
     ];
     pills.forEach((pl, i) => {
       const bx = 32 + i * 195;
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
       ctx.fillRect(bx, boxY, 180, 68);
-      ctx.fillStyle = '#D9FF74';
-      ctx.font = "700 11px 'Google Sans', sans-serif";
+      ctx.fillStyle = '#DAFF75';
+      ctx.font = "700 11px 'Outfit', 'Plus Jakarta Sans', sans-serif";
       ctx.fillText(pl.k, bx + 14, boxY + 24);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = "700 22px 'Google Sans', sans-serif";
+      ctx.font = "700 22px 'Outfit', 'Plus Jakarta Sans', sans-serif";
       ctx.fillText(pl.v, bx + 14, boxY + 54);
     });
 
-    drawRunningGalgo(ctx, (animTime * 110) % (w + 180) - 90, 272, animTime * 7.5, '#C7F25A', 0.85);
+    drawRunningGalgo(ctx, (animTime * 110) % (w + 180) - 90, 272, animTime * 7.5, '#C4F052', 0.85);
   }
 
-  // Subtle timeline progress bar at bottom edge
   const loopPct = (animTime % 10) / 10;
   ctx.fillStyle = 'rgba(255,255,255,0.18)';
   ctx.fillRect(0, h - 5, w, 5);
-  ctx.fillStyle = '#C7F25A';
+  ctx.fillStyle = '#C4F052';
   ctx.fillRect(0, h - 5, w * loopPct, 5);
 }
 
-
 function tick(now) {
   if (!lastFrameTs) lastFrameTs = now;
-  const dt = Math.min((now - lastFrameTs) / 1000, 0.05); // deltaTime capped for 60Hz/120Hz consistency
+  const dt = Math.min((now - lastFrameTs) / 1000, 0.05);
   lastFrameTs = now;
 
   if (isPlaying && isVisible) {
@@ -314,87 +289,83 @@ function downloadAssetPNG(assetId) {
   const ctx = c.getContext('2d');
   const w = c.width, h = c.height;
 
-  // Background per asset
   const g = ctx.createLinearGradient(0, 0, w, h);
   if (assetId === 'shield') {
-    g.addColorStop(0, '#09353B'); g.addColorStop(0.6, '#0F5D61'); g.addColorStop(1, '#148487');
+    g.addColorStop(0, '#072A2E'); g.addColorStop(0.6, '#0B4D50'); g.addColorStop(1, '#127B7E');
   } else if (assetId === 'feb1') {
-    g.addColorStop(0, '#EE6C35'); g.addColorStop(0.55, '#0C5A5C'); g.addColorStop(1, '#08383C');
+    g.addColorStop(0, '#D9551E'); g.addColorStop(0.55, '#0B585B'); g.addColorStop(1, '#072A2E');
   } else if (assetId === 'foster') {
-    g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#EBF7F4');
+    g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#F3F7F6');
   } else {
-    g.addColorStop(0, '#0B252E'); g.addColorStop(1, '#10494E');
+    g.addColorStop(0, '#092129'); g.addColorStop(1, '#0B4D50');
   }
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
 
-  // Decorative luminous orb
   const orb = ctx.createRadialGradient(w * 0.85, h * 0.14, 20, w * 0.85, h * 0.14, 380);
-  orb.addColorStop(0, 'rgba(199,242,90,0.34)');
-  orb.addColorStop(1, 'rgba(199,242,90,0)');
+  orb.addColorStop(0, 'rgba(196,240,82,0.34)');
+  orb.addColorStop(1, 'rgba(196,240,82,0)');
   ctx.fillStyle = orb;
   ctx.fillRect(0, 0, w, h);
 
   const isLight = assetId === 'foster';
-  const mainInk = isLight ? '#0B252E' : '#FFFFFF';
-  const accentInk = isLight ? '#EE6C35' : '#C7F25A';
+  const mainInk = isLight ? '#092129' : '#FFFFFF';
+  const accentInk = isLight ? '#D9551E' : '#C4F052';
 
   ctx.fillStyle = accentInk;
-  ctx.font = "700 32px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.font = "700 32px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('FUNDACIÓN GALGOS CHILE · GALGOS.CL', 80, 120);
 
   ctx.fillStyle = mainInk;
   if (assetId === 'shield') {
-    ctx.font = "700 84px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 84px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'ESCUDO' : 'MONTHLY', 80, 320);
     ctx.fillText(lang === 'es' ? 'MENSUAL' : 'RESCUE SHIELD', 80, 420);
-    ctx.fillStyle = '#C7F25A';
-    ctx.font = "700 62px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#C4F052';
+    ctx.font = "700 62px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('$12.000 CLP / ' + (lang === 'es' ? 'MES' : 'MO'), 80, 560);
     ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = "500 36px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "500 36px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'Financia cirugías, vacunas y 15% OFF Tienda' : 'Funds surgeries, vaccines & 15% Boutique OFF', 80, 650);
   } else if (assetId === 'feb1') {
-    ctx.font = "700 44px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
-    ctx.fillStyle = '#D9FF74';
+    ctx.font = "700 44px 'Outfit', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#DAFF75';
     ctx.fillText(lang === 'es' ? 'DÍA MUNDIAL DEL GALGO' : 'WORLD GALGO DAY', 80, 270);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 120px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 120px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('FEB 01', 80, 420);
-    ctx.font = "700 52px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 52px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('GALGO-A-THON RANCAGUA', 80, 530);
   } else if (assetId === 'foster') {
-    ctx.font = "700 78px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 78px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'HOGAR TEMPORAL' : 'FOSTER A GALGO', 80, 320);
-    ctx.fillStyle = '#EE6C35';
+    ctx.fillStyle = '#D9551E';
     ctx.fillText(lang === 'es' ? 'COSTO CERO ($0)' : 'AT $0 COST', 80, 420);
-    ctx.fillStyle = '#0C5A5C';
-    ctx.font = "600 40px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#0B585B';
+    ctx.font = "600 40px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('Rancagua (O’Higgins) · Lampa (RM)', 80, 540);
-    ctx.fillStyle = '#3D5863';
-    ctx.font = "500 34px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#314C57';
+    ctx.font = "500 34px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'Cubrimos el 100% de alimento, vet y Martingale' : 'We cover 100% of food, vet & Martingale gear', 80, 620);
   } else {
-    ctx.font = "700 40px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
-    ctx.fillStyle = '#C7F25A';
+    ctx.font = "700 40px 'Outfit', 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = '#C4F052';
     ctx.fillText(lang === 'es' ? '24 DE ENERO · RANCAGUA' : 'JANUARY 24 · RANCAGUA', 80, 260);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = "700 92px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "700 92px 'Outfit', 'Plus Jakarta Sans', sans-serif";
     ctx.fillText('BINGO POR', 80, 390);
     ctx.fillText('LOS GALGOS', 80, 495);
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = "500 36px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    ctx.font = "500 36px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(lang === 'es' ? 'Premios locales · 100% a cirugías veterinarias' : 'Local prizes · 100% funds vet surgeries', 80, 610);
   }
 
-  // Running galgo graphic at bottom
-  drawRunningGalgo(ctx, w * 0.5, h - 250, 0.4, isLight ? '#0C5A5C' : '#C7F25A', 3.0);
+  drawRunningGalgo(ctx, w * 0.5, h - 250, 0.4, isLight ? '#0B585B' : '#C4F052', 3.0);
 
-  // Footer pill
-  ctx.fillStyle = isLight ? '#0C5A5C' : '#C7F25A';
+  ctx.fillStyle = isLight ? '#0B585B' : '#C4F052';
   ctx.fillRect(80, h - 120, 460, 64);
-  ctx.fillStyle = isLight ? '#FFFFFF' : '#0B252E';
-  ctx.font = "700 28px 'Google Sans', 'Plus Jakarta Sans', sans-serif";
+  ctx.fillStyle = isLight ? '#FFFFFF' : '#092129';
+  ctx.font = "700 28px 'Outfit', 'Plus Jakarta Sans', sans-serif";
   ctx.fillText('#PONGAMOSLAPATA · GALGOS.CL', 110, h - 78);
 
   const link = document.createElement('a');
@@ -408,7 +379,6 @@ export function renderMediaStudio() {
   const s = store.get();
   const lang = getLang();
 
-  // Reel switcher pills
   const pillsEl = document.getElementById('reelPills');
   if (pillsEl) {
     pillsEl.innerHTML = REELS.map((r, i) => `
@@ -433,7 +403,6 @@ export function renderMediaStudio() {
   const speedBtn = document.getElementById('reelSpeedBtn');
   if (speedBtn) speedBtn.textContent = `${s.reelSpeed}×`;
 
-  // Asset Kit Grid
   const assetsGrid = document.getElementById('assetKitGrid');
   if (assetsGrid) {
     assetsGrid.innerHTML = ASSET_KIT.map(a => `
@@ -454,7 +423,6 @@ export function renderMediaStudio() {
     });
   }
 
-  // Community Poll
   const pollEl = document.getElementById('communityPollList');
   if (pollEl) {
     const total = CAMPAIGN.pollOptions.reduce((sum, o) => sum + o.baseVotes + (s.pollVoteId === o.id ? 1 : 0), 0);
@@ -479,8 +447,6 @@ export function renderMediaStudio() {
     });
   }
 
-
-  // Live #RunFreeArt2026 Community Gallery (Session entries + Baseline)
   const artEl = document.getElementById('artGalleryGrid');
   if (artEl) {
     const userArts = s.submissions.art.map((a, idx) => ({
@@ -521,7 +487,6 @@ export function renderMediaStudio() {
     });
   }
 
-  // Live Community Donor Wall (User Notes + Baseline)
   const wallEl = document.getElementById('donorWallList');
   if (wallEl) {
     const combinedNotes = [
@@ -563,7 +528,6 @@ export function initMediaStudio() {
     showToast(getLang() === 'es' ? 'Cuadro del Reel guardado en PNG.' : 'Reel frame saved as PNG!');
   });
 
-  // Pause canvas automatically when scrolled offscreen (mobile battery/GPU optimization)
   const canvas = document.getElementById('footageCanvas');
   if (canvas && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -572,11 +536,9 @@ export function initMediaStudio() {
     io.observe(canvas);
   }
 
-  // Respect reduced motion preference
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     isPlaying = false;
   }
-
 
   document.getElementById('openArtFromGalleryBtn')?.addEventListener('click', () => openOverlay('artContestModal'));
 

@@ -444,7 +444,7 @@
 
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px; font-size:0.82rem; color:var(--text-secondary);">
               <span><strong>+40%</strong> <span data-i18n="kpiMalnourished">Arrive malnourished</span></span>
-              <span><strong>$0</strong> Hogar Temporal</span>
+              <span data-i18n="baFosterChip" style="font-weight:700;">$0 Foster Care</span>
               <span><strong>60%</strong> <span data-i18n="kpiRecovery">Full recovery today</span></span>
             </div>
           </div>
@@ -949,10 +949,10 @@
         <div class="field">
           <label for="fosterTrack" data-i18n="fosterTrackLbl">Volunteer Track</label>
           <select id="fosterTrack">
-            <option>Zero-Cost Foster Home (Rancagua / Lampa / National)</option>
-            <option>Content &amp; Storytelling Team (Equipo de Contenidos)</option>
-            <option>Field Volunteer (Fairs, Bingo &amp; Transport)</option>
-          </select>
+          <option value="foster" data-i18n="fosterOptFoster">Zero-Cost Foster Home (Rancagua / Lampa / Nationwide)</option>
+          <option value="content" data-i18n="fosterOptContent">Content &amp; Storytelling Team</option>
+          <option value="field" data-i18n="fosterOptField">Field Volunteer (Fairs, Bingo &amp; Transport)</option>
+        </select>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="fosterSubmit">Submit Application</button>
       </form>

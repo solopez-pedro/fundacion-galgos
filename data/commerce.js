@@ -69,9 +69,9 @@ export const COMMERCE = {
     }
   ],
   allocation: [
-    { id: 'vet', label: { en: 'Vet & Rehab', es: 'Vet y Rehab' }, pct: 45, color: '#0C5A5C' },
-    { id: 'foster', label: { en: 'Food & $0 Fosters', es: 'Alimento y Temp.' }, pct: 28, color: '#EE6C35' },
-    { id: 'legal', label: { en: 'Legal RUC & Outreach', es: 'Legal RUC y Difusión' }, pct: 15, color: '#0EA5A4' },
+    { id: 'vet', label: { en: 'Vet & Rehab', es: 'Vet y Rehab' }, pct: 45, color: '#0B585B' },
+    { id: 'foster', label: { en: 'Food & $0 Fosters', es: 'Alimento y Temp.' }, pct: 28, color: '#D9551E' },
+    { id: 'legal', label: { en: 'Legal RUC & Outreach', es: 'Legal RUC y Difusión' }, pct: 15, color: '#0D9D9C' },
     { id: 'digital', label: { en: 'Retention & Merch Ops', es: 'Retención y Merch' }, pct: 12, color: '#84BD00' }
   ],
   products: [

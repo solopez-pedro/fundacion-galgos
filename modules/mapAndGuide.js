@@ -4,9 +4,38 @@ import { store } from '../core/store.js';
 import { getLang, pick } from '../core/i18n.js';
 import { openOverlay, showToast } from '../core/ui.js';
 
+let _mgLastLang = null;
+
+function mountBilingualSvgs() {
+  const mapSlot = document.getElementById('chileMapSvgSlot');
+  if (mapSlot) {
+    mapSlot.innerHTML = SVGS.chileMap;
+    mapSlot.querySelectorAll('[data-region-poly]').forEach(poly => {
+      poly.addEventListener('click', () => {
+        store.update(st => { st.selectedRegionId = poly.dataset.regionPoly; });
+      });
+    });
+    mapSlot.querySelectorAll('[data-region-node]').forEach(node => {
+      node.addEventListener('click', () => {
+        store.update(st => { st.selectedRegionId = node.dataset.regionNode; });
+      });
+    });
+  }
+
+  const beforeSlot = document.getElementById('baBeforeLayer');
+  const afterSlot = document.getElementById('baAfterLayer');
+  if (beforeSlot) beforeSlot.innerHTML = SVGS.beforeScene;
+  if (afterSlot) afterSlot.innerHTML = SVGS.afterScene;
+}
+
 export function renderMapAndGuide() {
   const s = store.get();
   const lang = getLang();
+
+  if (_mgLastLang !== lang) {
+    mountBilingualSvgs();
+    _mgLastLang = lang;
+  }
 
   const region = FOUNDATION.regions.find(r => r.id === s.selectedRegionId) || FOUNDATION.regions[2];
   const pillsEl = document.getElementById('regionPills');
@@ -77,20 +106,8 @@ function applyBeforeAfterPosition(pct) {
 }
 
 export function initMapAndGuide() {
-  const mapSlot = document.getElementById('chileMapSvgSlot');
-  if (mapSlot) {
-    mapSlot.innerHTML = SVGS.chileMap;
-    mapSlot.querySelectorAll('[data-region-poly]').forEach(poly => {
-      poly.addEventListener('click', () => {
-        store.update(st => { st.selectedRegionId = poly.dataset.regionPoly; });
-      });
-    });
-    mapSlot.querySelectorAll('[data-region-node]').forEach(node => {
-      node.addEventListener('click', () => {
-        store.update(st => { st.selectedRegionId = node.dataset.regionNode; });
-      });
-    });
-  }
+  mountBilingualSvgs();
+  _mgLastLang = getLang();
 
   const anatomySlot = document.getElementById('anatomySvgSlot');
   if (anatomySlot) {
@@ -101,11 +118,6 @@ export function initMapAndGuide() {
       });
     });
   }
-
-  const beforeSlot = document.getElementById('baBeforeLayer');
-  const afterSlot = document.getElementById('baAfterLayer');
-  if (beforeSlot) beforeSlot.innerHTML = SVGS.beforeScene;
-  if (afterSlot) afterSlot.innerHTML = SVGS.afterScene;
 
   const range = document.getElementById('baRangeInput');
   if (range) {

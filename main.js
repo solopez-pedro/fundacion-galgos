@@ -165,7 +165,8 @@ function initShellInteractions() {
   document.getElementById('fosterForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('fosterName').value.trim();
-    const track = document.getElementById('fosterTrack').value;
+    const trackSel = document.getElementById('fosterTrack');
+    const track = trackSel.options?.[trackSel.selectedIndex]?.textContent?.trim() || trackSel.value;
     const entry = { name, track, date: new Date().toISOString().slice(0, 10) };
     store.update(st => { st.submissions.fosters.unshift(entry); });
     e.target.reset();
@@ -198,9 +199,10 @@ function applyLaunchQueryParams() {
 
   const pitchParam = (params.get('pitch') || '').toLowerCase();
   if (pitchParam && pitchParam !== '0' && pitchParam !== 'false') {
-    const validTabs = ['thesis', 'simulator', 'smart', 'defense'];
-    if (validTabs.includes(pitchParam)) {
-      store.update(st => { st.pitchTab = pitchParam; });
+    const normalizedTab = pitchParam === 'defense' ? 'fair' : pitchParam;
+    const validTabs = ['thesis', 'simulator', 'smart', 'fair'];
+    if (validTabs.includes(normalizedTab)) {
+      store.update(st => { st.pitchTab = normalizedTab; });
     }
     renderPitchSheet();
     openOverlay('pitchModal');

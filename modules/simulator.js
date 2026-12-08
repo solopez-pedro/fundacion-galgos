@@ -50,10 +50,9 @@ function buildDonutInto(slicesId, legendId, pctId, lblId, totalRev, selectedIdx)
   if (lblEl) lblEl.textContent = pick(active.label);
 }
 
-// Public Donor View: Clean Open-Book Transparency (Zero technical sliders or retention jargon)
+// Public Donor View: Clean Open-Book Transparency
 export function renderSimulator() {
   const s = store.get();
-  const lang = getLang();
   const fullBudget = COMMERCE.benchmarks.fullCoverageBudgetCLP;
 
   buildDonutInto('pubDonutSlices', 'pubDonutLegend', 'pubDonutPct', 'pubDonutLbl', fullBudget, s.selectedDonutIdx);
@@ -75,8 +74,8 @@ export function renderSimulator() {
         es: 'Sostiene denuncias RUC en Fiscalía bajo Ley 21.020, traslados de rescate rural y talleres comunitarios.'
       },
       digital: {
-        en: 'Keeps recurring payment gateways, quarterly open-book donor reports, and member benefits running transparently.',
-        es: 'Mantiene pasarelas de aporte seguro, reportes trimestrales a libro abierto y gestión de beneficios para socios.'
+        en: 'Keeps recurring donation channels, quarterly open-book donor reports, and supporter benefits running transparently.',
+        es: 'Mantiene canales de aporte seguro, reportes trimestrales a libro abierto y gestión de beneficios para socios.'
       }
     };
     noteEl.innerHTML = `
@@ -86,7 +85,7 @@ export function renderSimulator() {
   }
 }
 
-// Executive Pitch Mode 2.0 (Tab 2): Full Interactive 85->500 Financial Simulator & 12-Month Curve
+// Executive Impact Deck (Tab 2): Interactive 50->500 Financial Simulator & 12-Month Curve
 export function renderExecutiveSimulator(container) {
   if (!container) return;
   const s = store.get();
@@ -106,25 +105,25 @@ export function renderExecutiveSimulator(container) {
   container.innerHTML = `
     <div class="sim-header-bar">
       <div>
-        <span class="micro-label">${lang === 'es' ? 'Guardianes Mensuales Simulados' : 'Simulated Monthly Guardians'}</span>
+        <span class="micro-label">${lang === 'es' ? 'Socios Mensuales Simulados' : 'Simulated Monthly Donors'}</span>
         <div style="display:flex; align-items:baseline; gap:10px; margin-top:2px;">
           <strong class="display-font" style="font-size:2rem; color:var(--teal);">${subs}</strong>
-          <span style="font-size:0.84rem; color:var(--text-muted);">${lang === 'es' ? 'socios recurrentes' : 'active recurring donors'}</span>
+          <span style="font-size:0.84rem; color:var(--text-muted);">${lang === 'es' ? 'donantes mensuales activos' : 'active monthly donors'}</span>
         </div>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-glass btn-sm" data-pm-preset="85">${lang === 'es' ? 'Base (85)' : 'Baseline (85)'}</button>
         <button type="button" class="btn btn-glass btn-sm" data-pm-preset="128">+50% (128)</button>
         <button type="button" class="btn btn-glass btn-sm" data-pm-preset="210">100% Vet (210)</button>
-        <button type="button" class="btn btn-acid btn-sm" data-pm-preset="380">12m Goal (380)</button>
+        <button type="button" class="btn btn-acid btn-sm" data-pm-preset="380">${lang === 'es' ? 'Meta 12m (380)' : '12m Goal (380)'}</button>
       </div>
     </div>
 
-    <input type="range" id="pmSimSlider" class="sim-slider" min="50" max="500" value="${subs}" aria-label="Simulated monthly guardians" />
+    <input type="range" id="pmSimSlider" class="sim-slider" min="50" max="500" value="${subs}" aria-label="${lang === 'es' ? 'Socios mensuales simulados' : 'Simulated monthly donors'}" />
 
     <div class="sim-kpis" style="margin-bottom:16px;">
-      <div class="sim-kpi"><strong>${formatCLP(monthlyRev)}</strong><span>${lang === 'es' ? 'MRR Predecible' : 'Predictable MRR'}</span></div>
-      <div class="sim-kpi"><strong>${vetPct}%</strong><span>${formatCompactCLP(vetAllocated)} / $1.10M vet</span></div>
+      <div class="sim-kpi"><strong>${formatCLP(monthlyRev)}</strong><span>${lang === 'es' ? 'Base Mensual Predecible' : 'Predictable Monthly Funding'}</span></div>
+      <div class="sim-kpi"><strong>${vetPct}%</strong><span>${formatCompactCLP(vetAllocated)} / $1.10M ${lang === 'es' ? 'base vet' : 'vet'}</span></div>
       <div class="sim-kpi"><strong>${dogsRehab} / ${lang === 'es' ? 'año' : 'yr'}</strong><span>${lang === 'es' ? 'Galgos Rehab.' : 'Galgos Funded'}</span></div>
       <div class="sim-kpi"><strong>${status}</strong><span>${lang === 'es' ? 'Estabilidad' : 'Stability'}</span></div>
     </div>
@@ -134,31 +133,31 @@ export function renderExecutiveSimulator(container) {
         <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Asignación Mensual CLP' : 'Monthly CLP Allocation'}</span>
         <div class="donut-wrap" style="margin-top:10px;">
           <svg width="160" height="160" viewBox="0 0 180 180">
-            <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(11,37,46,0.08)" stroke-width="22"/>
+            <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(9,33,41,0.08)" stroke-width="22"/>
             <g id="pmDonutSlices"></g>
-            <text x="90" y="86" text-anchor="middle" fill="#0B252E" font-size="16" font-weight="700" id="pmDonutPct">45%</text>
-            <text x="90" y="104" text-anchor="middle" fill="#0C5A5C" font-size="10" font-weight="600" id="pmDonutLbl">Vet &amp; Rehab</text>
+            <text x="90" y="86" text-anchor="middle" fill="#092129" font-size="16" font-weight="700" id="pmDonutPct">45%</text>
+            <text x="90" y="104" text-anchor="middle" fill="#0B585B" font-size="10" font-weight="600" id="pmDonutLbl">${lang === 'es' ? 'Vet y Rehab' : 'Vet &amp; Rehab'}</text>
           </svg>
           <div class="donut-legend" id="pmDonutLegend"></div>
         </div>
       </div>
 
       <div style="background:var(--bg-soft); border:1px solid var(--glass-border); border-radius:var(--radius-md); padding:16px;">
-        <span class="micro-label" style="color:var(--coral-deep);">${lang === 'es' ? 'Proyección 12m · 65% Suscripción vs 35% Único' : '12-Mo Cash Flow · 65% Sub vs 35% One-Time'}</span>
+        <span class="micro-label" style="color:var(--coral-deep);">${lang === 'es' ? 'Proyección 12m · 65% Socios vs 35% Único' : '12-Mo Cash Flow · 65% Monthly vs 35% One-Time'}</span>
         <div class="chart-readout-bar" id="pmChartReadout" style="margin-top:8px;"></div>
         <svg viewBox="0 0 468 192" style="width:100%; height:auto;">
           <defs>
             <linearGradient id="pmSubGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0EA5A4" stop-opacity="0.30"/>
-              <stop offset="100%" stop-color="#C7F25A" stop-opacity="0.03"/>
+              <stop offset="0%" stop-color="#0D9D9C" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#C4F052" stop-opacity="0.04"/>
             </linearGradient>
           </defs>
           <g id="pmYAxisLabels"></g>
           <path id="pmSubArea" fill="url(#pmSubGrad)"/>
-          <path id="pmSubLine" fill="none" stroke="#0C5A5C" stroke-width="3.2" stroke-linecap="round"/>
-          <path id="pmOneLine" fill="none" stroke="#EE6C35" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <path id="pmSubLine" fill="none" stroke="#0B585B" stroke-width="3.2" stroke-linecap="round"/>
+          <path id="pmOneLine" fill="none" stroke="#D9551E" stroke-width="2.4" stroke-dasharray="6 5"/>
           <g id="pmAreaPoints"></g>
-          <g fill="#67808A" font-size="10" font-weight="600" text-anchor="middle">
+          <g fill="#56707B" font-size="10" font-weight="600" text-anchor="middle">
             <text x="56" y="184">M1</text><text x="127" y="184">M3</text><text x="199" y="184">M5</text>
             <text x="270" y="184">M7</text><text x="341" y="184">M9</text><text x="413" y="184">M11</text><text x="448" y="184">M12</text>
           </g>
@@ -205,8 +204,8 @@ function renderPitchAreaChart(monthlyRev, activeMonthIdx) {
       const val = maxVal * t;
       const y = botY - t * (botY - topY);
       return `
-        <line x1="${leftX}" y1="${y.toFixed(1)}" x2="${rightX}" y2="${y.toFixed(1)}" stroke="rgba(11,37,46,0.09)" stroke-width="1"/>
-        <text x="${leftX - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#67808A" font-size="10" font-weight="600">${formatCompactCLP(val)}</text>
+        <line x1="${leftX}" y1="${y.toFixed(1)}" x2="${rightX}" y2="${y.toFixed(1)}" stroke="rgba(9,33,41,0.09)" stroke-width="1"/>
+        <text x="${leftX - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#56707B" font-size="10" font-weight="600">${formatCompactCLP(val)}</text>
       `;
     }).join('');
   }
@@ -223,10 +222,12 @@ function renderPitchAreaChart(monthlyRev, activeMonthIdx) {
   const mIdx = Math.max(0, Math.min(11, activeMonthIdx ?? 11));
   if (readoutBar) {
     const gap = subSeries[mIdx] - oneSeries[mIdx];
+    const monthlyLbl = lang === 'es' ? '65% Socios:' : '65% Monthly:';
+    const oneLbl = lang === 'es' ? '35% Único:' : '35% One-Time:';
     readoutBar.innerHTML = `
       <span><strong>M${mIdx + 1}</strong></span>
-      <span>65% Sub: <strong style="color:var(--teal);">${formatCompactCLP(subSeries[mIdx])}</strong></span>
-      <span>35% One: <strong style="color:var(--coral-deep);">${formatCompactCLP(oneSeries[mIdx])}</strong></span>
+      <span>${monthlyLbl} <strong style="color:var(--teal);">${formatCompactCLP(subSeries[mIdx])}</strong></span>
+      <span>${oneLbl} <strong style="color:var(--coral-deep);">${formatCompactCLP(oneSeries[mIdx])}</strong></span>
       <span>+${formatCompactCLP(gap)}</span>
     `;
   }
@@ -245,7 +246,7 @@ function renderPitchAreaChart(monthlyRev, activeMonthIdx) {
     const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     dot.setAttribute('cx', cx.toFixed(1)); dot.setAttribute('cy', cySub.toFixed(1));
     dot.setAttribute('r', isAct ? '5.5' : '3.2');
-    dot.setAttribute('fill', isAct ? '#0C5A5C' : '#0EA5A4');
+    dot.setAttribute('fill', isAct ? '#0B585B' : '#0D9D9C');
     dot.setAttribute('stroke', '#FFFFFF'); dot.setAttribute('stroke-width', '2');
     const pickM = () => { if (store.get().selectedChartMonth !== i) store.update(st => { st.selectedChartMonth = i; }); };
     g.addEventListener('click', pickM);
