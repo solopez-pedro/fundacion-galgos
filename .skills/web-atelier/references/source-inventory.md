@@ -1,0 +1,37 @@
+# Inventario Completo de Fuentes, Cobertura y Trazabilidad
+
+## 1. Declaración de Accesibilidad y Naturaleza de las Fuentes (Paso 6)
+En cumplimiento estricto de la regla de trazabilidad (*"Si una fuente no puede abrirse, está incompleta o no es accesible, indícalo expresamente. Nunca inventes su contenido ni afirmes haberla analizado"*), se documenta que el entorno contiene **54 bloques de fuentes accesibles** procedentes del cuaderno activo. Dichas fuentes abarcan documentación clínica de sistemas automatizados, guías metodológicas de práctica farmacéutica, análisis regulatorios y económicos, y capturas estructurales del DOM de portales web en producción (Wikipedia y medios digitales en WordPress).
+
+No se adjuntaron en el cuaderno archivos externos independientes sobre *Apple Human Interface Guidelines* o manuales de *Three.js/GSAP*; por ello, la Skill integra las especificaciones técnicas oficiales de dichas disciplinas y las cruza directamente con los patrones, buenas prácticas y antipatrones reales extraídos de las **54 fuentes analizadas**.
+
+---
+
+## 2. Metodología de Integración de las Fuentes (Pasos 1 a 5)
+
+* **Paso 1 (Inventario):** Clasificación sistemática de las fuentes entre entornos hospitalarios, marco regulatorio, documentación enciclopédica y portales de noticias reales.
+* **Paso 2 (Lectura y Extracción):** Análisis del DOM, etiquetas HTML, clases CSS, metadatos y contenido textual para extraer errores repetitivos de maquetación y patrones exitosos.
+* **Paso 3 (Cruce de Conocimientos):** Cruce de los principios de diseño de Apple con la arquitectura de WordPress para demostrar que un CMS no tiene por qué sacrificar refinamiento visual. Cruce de los requisitos clínicos de interoperabilidad con la accesibilidad web (WCAG 2.2).
+* **Paso 4 (Resolución de Conflictos):** Ante discrepancias entre la facilidad de usar plantillas rápidas y la calidad estética, se prioriza la eliminación de deuda técnica (cero degradados, cero residuos en inglés y cero duplicación de menús).
+* **Paso 5 (Integración Real):** Las lecciones aprendidas de cada portal se tradujeron en reglas de CSS (`styles/anti-ai-reset-and-tokens.css`), configuraciones (`configs/theme.json`) y validaciones automatizadas (`scripts/anti-ai-dom-auditor.js`).
+
+---
+
+## 3. Matriz de Cobertura y Trazabilidad de Fuentes
+
+| Fuente Analizada | Tipología y Contexto | Hallazgos Técnicos y Antipatrones Extraídos | Módulo de Destino en la Skill |
+| :--- | :--- | :--- | :--- |
+| **Wikipedia** (`es.wikipedia.org`) | Portal enciclopédico de alta consulta. | - **Controles de Apariencia de Lectura:** Ajuste ergonómico de tamaño de texto (`Pequeño`, `Estándar`, `Grande`), anchura de columna (`Estándar`, `Ancho`) y esquema de color (`Automático`, `Claro`, `Oscuro`).<br>- **Arquitectura GEO y Entidades:** Enlace bidireccional con **Wikidata** (`Q614304`), control de autoridades (`BNE`, `BNF`, `GND`, `LCCN`, `AAT`) y enlace de salto `skip-link`. | `references/design-system.md`<br>`references/aeo-geo.md`<br>`references/accessibility-performance.md` |
+| **Estudio Clínico Omnicell®** (Hosp. Fricke) | Documentación clínica de sistemas automatizados. | - **Interfaz Física/Digital e Interoperabilidad:** Operación por pantalla táctil y teclado; reducción de errores mediante software integrado.<br>- **Auditoría Real vs. Virtual:** Protocolo diario de verificación entre registro virtual y conteo físico real. | `SKILL.md`<br>`references/quality-assurance.md`<br>`references/accessibility-performance.md` |
+| **Análisis Regulatorio y Competencias** | Marco normativo y profesional. | - **Principio de Especialización:** Las disciplinas profesionales actúan coordinadamente pero no son sustituibles sin control de calidad.<br>- **Resolución Multidimensional:** La solución técnica debe responder a disponibilidad, seguridad y costo simultáneamente. | `SKILL.md`<br>`references/quality-assurance.md` |
+| **Cooperativa.cl** | Medio digital masivo en producción. | - **Antipatrón de Accesibilidad y SEO:** Enlaces vacíos `[](javascript:void(0);)`, acortadores opacos `tinyurl.com` y titulares marcados incorrectamente con `#####` (`H5`).<br>- **Patrón AEO:** Titulares formulados como preguntas directas. | `references/accessibility-performance.md`<br>`references/seo.md`<br>`references/aeo-geo.md` |
+| **Red Mi Voz** (*El Observatodo*, *El Martutino*) | Red regional de medios digitales. | - **Patrón AEO:** Titulares orientados a la intención de búsqueda del usuario.<br>- **Antipatrón UX:** Uso de `######` (`H6`) para titulares y modales intrusivos con temporizador de 10 segundos. | `references/aeo-geo.md`<br>`references/seo.md`<br>`references/anti-ai-design.md` |
+| **Gestión en Salud APS Chile** | Portal especializado en salud. | - **Estándar GEO / YMYL:** Sección estructurada de `Referencias Bibliográficas` numeradas a fuentes primarias oficiales (ISP, MINSAL, OMS/OPS) y bloque de `Disclaimer Educativo`. | `references/aeo-geo.md`<br>`references/seo.md` |
+| **El Reporte Diario** (`reportediario.cl`) | Medio digital en WordPress. | - **Antipatrones Críticos WordPress:** Menú principal renderizado dos veces en el DOM (escritorio y móvil), placeholder en inglés (`type here... Buscar`) y etiquetas duplicadas por mayúsculas/minúsculas. | `references/wordpress.md`<br>`references/seo.md`<br>`references/anti-ai-design.md` |
+| **Informes FNE y Soberanía Sanitaria** | Estudios de mercado y concentración. | - **Diferenciación Visual:** Análisis del riesgo de homogeneización de mercado que empobrece la experiencia del usuario. | `references/seo.md`<br>`references/anti-ai-design.md` |
+| **BioBioChile** (`biobiochile.cl`) | Medio digital masivo en WordPress. | - **Señales E-E-A-T y Transparencia IA:** Adhesión a `The Trust Project`, página de correcciones y bloque `VER RESUMEN` con aviso explícito: *"Resumen generado con IA y revisado por el autor humano"*.<br>- **Arquitectura WordPress:** Uso de FSE y rutas nativas. | `references/aeo-geo.md`<br>`references/wordpress.md`<br>`references/anti-ai-design.md` |
+| **El Periodista** (`elperiodista.cl`) | Portal digital en WordPress v3. | - **Deuda Técnica Crítica:** Exposición de `/wp-login.php`, mezcla de inglés y español (`Welcome, Login to your account`, `Forget password?`), glifo de icono roto (``) y línea de `ads.txt` visible en el pie de página. | `references/wordpress.md`<br>`references/anti-ai-design.md`<br>`references/quality-assurance.md` |
+| **Senado.cl** | Portal parlamentario. | - **Antipatrón UX:** Instrucción anacrónica de "hacer doble clic" en web y cabeceras de tabla repetidas. | `references/accessibility-performance.md`<br>`references/design-system.md` |
+| **Crónica Digital** (`cronicadigital.cl`) | Medio digital en WordPress. | - **Antipatrón de Rendimiento:** Tres reproductores de YouTube consecutivos rotos que bloquean la página y erratas ortográficas graves (`Sportify`). | `references/accessibility-performance.md`<br>`references/quality-assurance.md` |
+| **Radio Riquelme** (`radioriquelme.cl`) | Medio regional en WordPress. | - **Antipatrón de Localización:** Cadenas de buscador sin traducir (`No Result`, `View All Result`) y enlaces a dominios con erratas tipográficas. | `references/wordpress.md`<br>`references/quality-assurance.md` |
+| **G5 Noticias** (`g5noticias.cl`) | Medio digital en WordPress. | - **Antipatrón de Plantilla:** Enlaces con espacios codificados (`%20`), elementos sin enlazar y token de formateo PHP (`%d`) impreso en el pie de página. | `references/wordpress.md`<br>`references/quality-assurance.md` |
