@@ -125,55 +125,214 @@
   <style>
 /* --- styles/tokens.css --- */
 /* ==========================================================================
-   DESIGN TOKENS — OMEGA v4.0-atelier (WebAtelier v2.6.0 · Camino B)
-   Apple Minimalist Editorial · Strict 60-30-10 · Concentric Double-Bevel (n=4)
-   60% Alabaster Daylight Canvas · 30% Neutral Structure & AAA Ink · 10% Petrol Teal
+   DESIGN TOKENS — OMEGA v4.2-optical (WebAtelier v2.7.0 · Optical Craft & Luminous Glass)
+   Single Top-Left Light Physics (~145deg) · 4-Layer Liquid Glass · Strict 60-30-10
+   60% Alabaster Daylight Canvas (#FCFDFC) · 30% Petrol Ink & Glass · 10% Petrol Teal (#0B585B)
    ========================================================================== */
 :root {
-  /* 60% — Daylight Alabaster Surfaces */
+  /* ------------------------------------------------------------------------
+     1. 60% — Daylight Alabaster Surfaces & Atmospheric Veils
+     ------------------------------------------------------------------------ */
   --bg-canvas: #FCFDFC;
+  --bg-main: var(--bg-canvas);
   --bg-soft: #F3F7F6;
   --bg-elevated: #FFFFFF;
   --bg-deep: #092129;
 
-  /* 30% — Structural Glass & Neutral Elevation (Multi-Stop Calibrated Shadows) */
-  --glass-bg: rgba(255, 255, 255, 0.90);
-  --glass-bg-hover: rgba(255, 255, 255, 0.99);
-  --glass-bg-strong: rgba(255, 255, 255, 0.97);
+  /* Optical Surface Layers (WCAG 2.2 AA >= 4.73:1 even with --text-muted) */
+  --bg-surface: rgba(252, 253, 252, 0.84);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.92);
+  --bg-surface-recessed: #EFF4F3;
+  --bg-surface-warm: rgba(252, 250, 245, 0.90);
+  --bg-surface-petrol: rgba(9, 33, 41, 0.88);
+
+  /* Controlled Low-Saturation Ambient Veils (Max 2, Never Neon) */
+  --bg-ambient-cool: rgba(11, 88, 91, 0.062);
+  --bg-ambient-warm: rgba(217, 85, 30, 0.028);
+
+  /* ------------------------------------------------------------------------
+     2. Física de Luz Única Arriba-Izquierda (~135deg–145deg)
+        Highlights alabastro/blanco arriba-izquierda; sombras tintadas en
+        petrol/tinta profunda rgba(9, 33, 41, ...) — nunca negro puro ni glow neón.
+     ------------------------------------------------------------------------ */
+  --light-angle: 145deg;
+  --light-angle-bevel: 135deg;
+
+  /* Perimeters & Hairlines (Petrol-Ink Tinted) */
+  --border-hairline: rgba(9, 33, 41, 0.08);
+  --border-hairline-strong: rgba(9, 33, 41, 0.15);
+  --border-hairline-petrol: rgba(11, 88, 91, 0.22);
+
+  /* Specular Top-Left Catch-Light Rims */
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 1px 0 0 rgba(255, 255, 255, 0.68);
+  --specular-rim-soft: inset 0 1px 0 rgba(255, 255, 255, 0.86), inset 1px 0 0 rgba(255, 255, 255, 0.52);
+  --specular-rim-accent: inset 0 1px 0 rgba(252, 253, 252, 0.28), inset 1px 0 0 rgba(252, 253, 252, 0.14);
+  --specular-rim-dark: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.12);
+
+  /* ------------------------------------------------------------------------
+     3. Relieve Convexo Multi-Stop (Contacto + Caída Ambiental Abajo-Derecha)
+     ------------------------------------------------------------------------ */
+  --shadow-contact: 0.5px 1.5px 3px rgba(9, 33, 41, 0.055);
+  --shadow-convex-sm:
+    0.5px 1.5px 3px rgba(9, 33, 41, 0.045),
+    1.5px 6px 14px rgba(11, 88, 91, 0.055);
+  --shadow-convex:
+    1px 2px 5px rgba(9, 33, 41, 0.045),
+    2px 12px 28px rgba(11, 88, 91, 0.068),
+    4px 20px 44px rgba(9, 33, 41, 0.045);
+  --shadow-convex-hover:
+    1px 3px 7px rgba(9, 33, 41, 0.055),
+    3px 16px 34px rgba(11, 88, 91, 0.095),
+    5px 26px 52px rgba(9, 33, 41, 0.06);
+  --shadow-floating:
+    1px 4px 10px rgba(9, 33, 41, 0.06),
+    3px 16px 38px rgba(11, 88, 91, 0.10),
+    6px 26px 56px rgba(9, 33, 41, 0.075);
+
+  /* Button Physical Elevation & Tactile Micro-Depression */
+  --shadow-btn-primary:
+    1px 2px 4px rgba(7, 52, 56, 0.18),
+    2px 10px 22px rgba(11, 88, 91, 0.22);
+  --shadow-btn-primary-hover:
+    1px 3px 6px rgba(7, 52, 56, 0.22),
+    3px 14px 28px rgba(11, 88, 91, 0.26);
+  --shadow-btn-pressed:
+    0.5px 1px 2px rgba(9, 33, 41, 0.12),
+    inset 1px 1.5px 3px rgba(9, 33, 41, 0.10);
+  --shadow-btn-primary-pressed:
+    0.5px 1px 2px rgba(7, 52, 56, 0.22),
+    inset 1px 2px 4px rgba(7, 52, 56, 0.28);
+
+  /* Ready-to-Compose Convex Elevation Stacks (Rim + Contact + Ambient) */
+  --elevation-convex-sm: var(--specular-rim-soft), var(--shadow-convex-sm);
+  --elevation-convex: var(--specular-rim), var(--shadow-convex);
+  --elevation-floating: var(--specular-rim), var(--shadow-floating);
+  --elevation-bevel-card: var(--specular-rim), 0 0 0 4px var(--bevel-bg), var(--shadow-convex);
+  --elevation-bevel-card-hover: var(--specular-rim), 0 0 0 4px rgba(11, 88, 91, 0.055), var(--shadow-convex-hover);
+  --elevation-btn-primary: var(--specular-rim-accent), var(--shadow-btn-primary);
+  --elevation-btn-primary-hover: var(--specular-rim-accent), var(--shadow-btn-primary-hover);
+
+  /* ------------------------------------------------------------------------
+     4. Cavidades Cóncavas Inset (Sombra Arriba-Izquierda + Catch-Light Inferior)
+     ------------------------------------------------------------------------ */
+  --shadow-concave:
+    inset 1px 2px 4px rgba(9, 33, 41, 0.085),
+    inset 0.5px 0.5px 1.5px rgba(9, 33, 41, 0.055),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.90),
+    inset -1px 0 0 rgba(255, 255, 255, 0.58);
+  --shadow-concave-sm:
+    inset 1px 1.5px 3px rgba(9, 33, 41, 0.072),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.88);
+  --shadow-concave-input:
+    inset 1px 2px 4px rgba(9, 33, 41, 0.072),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-concave-input-focus:
+    inset 1px 2px 3px rgba(11, 88, 91, 0.08),
+    var(--focus-ring);
+  --shadow-concave-dark:
+    inset 1px 2px 5px rgba(4, 18, 22, 0.44),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+
+  /* ------------------------------------------------------------------------
+     5. Liquid Glass Físico de 4 Capas (Alabastro / Petrol)
+        Capa 1: Base translúcida + backdrop-filter blur/saturate
+        Capa 2: Hairline externo 1px + specular rim arriba-izquierda
+        Capa 3: Velo de refracción direccional 145deg
+        Capa 4: Elevación externa multi-stop (--shadow-convex / --shadow-floating)
+     ------------------------------------------------------------------------ */
+  --glass-layer-alabaster: rgba(252, 253, 252, 0.80);
+  --glass-layer-elevated: rgba(255, 255, 255, 0.88);
+  --glass-layer-petrol: rgba(9, 33, 41, 0.86);
+
+  --glass-blur: blur(22px) saturate(165%);
+  --glass-blur-card: blur(20px) saturate(160%);
+  --glass-blur-liquid: blur(24px) saturate(172%);
+
+  --glass-rim-border: var(--border-hairline);
+  --glass-rim-border-strong: var(--border-hairline-strong);
+  --glass-rim-specular: var(--specular-rim);
+  --glass-rim-gradient: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.34) 42%,
+    rgba(9, 33, 41, 0.08) 100%
+  );
+
+  --glass-refraction-light: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(252, 253, 252, 0.14) 46%,
+    rgba(11, 88, 91, 0.025) 100%
+  );
+  --glass-refraction-strong: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(252, 253, 252, 0.18) 44%,
+    rgba(11, 88, 91, 0.03) 100%
+  );
+  --glass-refraction-petrol: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(18, 123, 126, 0.06) 48%,
+    rgba(7, 34, 38, 0.02) 100%
+  );
+
+  /* Ready 4-Layer Liquid Glass Backgrounds (Layer 3 Refraction + Layer 1 Base) */
+  --glass-surface-card: var(--glass-refraction-light), var(--glass-layer-alabaster);
+  --glass-surface-floating: var(--glass-refraction-strong), var(--glass-layer-elevated);
+  --glass-surface-petrol: var(--glass-refraction-petrol), var(--glass-layer-petrol);
+
+  /* Legacy-Compatible Structural Glass Aliases (Used by components.css & sections.css) */
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg-hover: rgba(255, 255, 255, 0.98);
+  --glass-bg-strong: rgba(255, 255, 255, 0.96);
   --glass-bg-subtle: rgba(244, 248, 247, 0.84);
-  --glass-blur: blur(26px) saturate(185%);
-  --glass-blur-card: blur(12px) saturate(150%);
-  --glass-blur-liquid: blur(30px) saturate(195%);
-  --glass-border: rgba(9, 33, 41, 0.085);
-  --glass-border-strong: rgba(9, 33, 41, 0.16);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(9, 33, 41, 0.035);
-  --glass-shadow: 0 2px 4px rgba(9, 33, 41, 0.03), 0 12px 28px rgba(11, 88, 91, 0.07), 0 24px 52px rgba(9, 33, 41, 0.055);
-  --glass-shadow-soft: 0 1px 2px rgba(9, 33, 41, 0.03), 0 8px 20px rgba(11, 88, 91, 0.048);
+  --glass-border: var(--border-hairline);
+  --glass-border-strong: var(--border-hairline-strong);
+  --glass-highlight: var(--specular-rim);
+  --glass-shadow: var(--shadow-convex);
+  --glass-shadow-soft: var(--shadow-convex-sm);
 
   /* Concentric Double-Bevel System (n = 4px · R_outer = R_inner + pad) */
   --bevel-pad: 8px;
+  --bevel-pad-xl: 8px;
+  --bevel-pad-sm: 4px;
+  --track-pad: 4px;
   --bevel-bg: rgba(9, 33, 41, 0.032);
   --bevel-border: rgba(9, 33, 41, 0.075);
 
-  /* 10% — Single Primary Interactive Accent (Petrol Teal) */
+  /* ------------------------------------------------------------------------
+     6. 10% — Single Primary Interactive Accent (Petrol Teal) & Control Anchors
+     ------------------------------------------------------------------------ */
   --teal: #0B585B;
   --teal-bright: #127B7E;
   --teal-deep: #073438;
   --teal-soft: rgba(11, 88, 91, 0.085);
 
-  /* Semantic-Only Tokens (Never Decorative Competing Accents) */
+  /* Active Control Pairs (Petrol 8.20:1 AAA · Obsidian Petrol Ink 16.33:1 AAA) */
+  --control-active-bg: var(--teal);
+  --control-active-text: #FFFFFF;
+  --control-ink-bg: var(--bg-deep);
+  --control-ink-text: #FCFDFC;
+  --control-thumb-bg: #FFFFFF;
+  --control-thumb-shadow:
+    var(--specular-rim),
+    0.5px 2px 5px rgba(9, 33, 41, 0.11),
+    1px 4px 10px rgba(11, 88, 91, 0.08);
+
+  /* Semantic-Only Tokens (Never Decorative Competing Accents · Directional Shadows) */
   --acid: #C4F052;
   --acid-bright: #DAFF75;
   --acid-deep: #2E4700;
   --acid-ink: #092129;
   --acid-soft: rgba(196, 240, 82, 0.22);
-  --acid-glow: 0 8px 20px rgba(154, 212, 34, 0.22);
+  --acid-glow: 1px 2px 4px rgba(9, 33, 41, 0.08), 2px 10px 22px rgba(46, 71, 0, 0.14);
 
   --coral: #D9551E;
   --coral-bright: #EA662E;
   --coral-deep: #9A370F;
   --coral-soft: rgba(217, 85, 30, 0.10);
-  --coral-glow: 0 8px 20px rgba(217, 85, 30, 0.20);
+  --coral-glow: 1px 2px 4px rgba(9, 33, 41, 0.09), 2px 10px 22px rgba(154, 55, 15, 0.18);
 
   --aqua: #0D9D9C;
   --aqua-soft: rgba(13, 157, 156, 0.09);
@@ -184,40 +343,143 @@
   --danger: #DC2626;
   --danger-soft: rgba(220, 38, 38, 0.10);
 
-  /* High-Contrast Daylight Ink (WCAG AA/AAA) */
+  /* High-Contrast Daylight Ink (WCAG 2.2 AA/AAA on Alabaster & Recessed Wells) */
   --text-primary: #092129;
   --text-secondary: #314C57;
   --text-muted: #56707B;
+  --text-tertiary: var(--text-muted);
 
   /* Editorial & UI Typography */
   --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Concentric Geometric Radii (n = 4px grid) */
+  /* ------------------------------------------------------------------------
+     7. Radios Concéntricos Exactos (n = 4px · R_inner = max(4px, R_outer - pad))
+     ------------------------------------------------------------------------ */
+  --radius-grid: 4px;
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 12px;
   --radius-sm: 8px;
   --radius-pill: 999px;
 
-  /* Touch & Accessibility Invariants */
+  --radius-shell-xl: var(--radius-xl);
+  --radius-inner-xl: max(4px, calc(var(--radius-shell-xl) - var(--bevel-pad-xl))); /* 20px */
+
+  --radius-shell-lg: var(--radius-lg);
+  --radius-inner-lg: max(4px, calc(var(--radius-shell-lg) - var(--bevel-pad))); /* 12px */
+
+  --radius-shell-md: 16px;
+  --radius-inner-md: max(4px, calc(var(--radius-shell-md) - var(--bevel-pad-sm))); /* 12px */
+
+  --radius-shell-sm: var(--radius-md);
+  --radius-inner-sm: max(4px, calc(var(--radius-shell-sm) - var(--bevel-pad-sm))); /* 8px */
+
+  --radius-track: 16px;
+  --radius-track-inner: max(4px, calc(var(--radius-track) - var(--track-pad))); /* 12px */
+
+  /* WebAtelier v2.7.0 Canonical Concentric Aliases */
+  --radius-outer: var(--radius-shell-xl);
+  --radius-card-pad: var(--bevel-pad);
+  --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad))); /* 20px */
+
+  /* ------------------------------------------------------------------------
+     8. Touch, 10-Foot TV UI & WCAG 2.2 AA Accessibility Invariants
+     ------------------------------------------------------------------------ */
   --tap-min: 44px;
   --input-font-min: 1rem;
   --focus-ring: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--teal);
-  --focus-ring-tv: 0 0 0 4px #FFFFFF, 0 0 0 8px var(--teal), 0 12px 28px rgba(11, 88, 91, 0.28);
+  --focus-ring-tv: 0 0 0 4px #FFFFFF, 0 0 0 8px var(--teal), 2px 12px 28px rgba(11, 88, 91, 0.24);
 
-  /* Spacing Rhythm */
+  /* ------------------------------------------------------------------------
+     9. Espaciado Gestalt (gap_interno < gap_externo · >= 2:1) & Óptica
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  --gap-inner-tight: var(--space-2); /* 8px  — micro-cluster */
+  --gap-inner: var(--space-3);       /* 12px — sibling controls */
+  --gap-outer: var(--space-6);       /* 24px — distinct groups (2:1 Gestalt ratio) */
+  --gap-section: var(--space-7);     /* 28px — section header to content */
+  --bento-gap: 18px;
+  --bento-gap-mobile: 12px;
+
+  /* Legacy Spacing Rhythm Preserved */
   --space-xs: 0.375rem;
   --space-sm: 0.75rem;
   --space-md: 1.25rem;
   --space-lg: 2rem;
   --space-xl: clamp(2.5rem, 4.5vw, 3.75rem);
 
+  /* Optical Centering Offsets for Asymmetric Icons */
+  --optical-play-x: 1.5px;
+  --optical-chevron-x: 1px;
+  --optical-arrow-x: 0.5px;
+  --optical-arrow-y: -0.5px;
+
   /* Motion Curves */
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple-spring: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 160ms;
   --dur-med: 240ms;
+  --dur-slow: 360ms;
 }
+
+/* Progressive Perceptual Color Calibration (OKLCH with Mandatory sRGB Fallback Above) */
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --bg-canvas: oklch(0.9930 0.0017 145.56);
+    --bg-soft: oklch(0.9728 0.0044 179.74);
+    --bg-surface-recessed: oklch(0.9631 0.0055 183.03);
+    --bg-deep: oklch(0.2330 0.0333 222.97);
+    --teal: oklch(0.4198 0.0679 199.10);
+    --teal-bright: oklch(0.5308 0.0864 197.99);
+    --teal-deep: oklch(0.2982 0.0465 203.95);
+    --text-primary: oklch(0.2330 0.0333 222.97);
+    --text-secondary: oklch(0.3995 0.0375 225.49);
+    --text-muted: oklch(0.5287 0.0350 225.69);
+  }
+}
+
+/* Graceful Solid Surface Fallback for Reduced Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #FFFFFF;
+    --bg-surface-warm: #FCFAF5;
+    --bg-surface-petrol: #092129;
+    --glass-layer-alabaster: #FCFDFC;
+    --glass-layer-elevated: #FFFFFF;
+    --glass-layer-petrol: #092129;
+    --glass-surface-card: #FFFFFF;
+    --glass-surface-floating: #FFFFFF;
+    --glass-surface-petrol: #092129;
+    --glass-bg: #FFFFFF;
+    --glass-bg-hover: #FFFFFF;
+    --glass-bg-strong: #FFFFFF;
+    --glass-bg-subtle: #F3F7F6;
+    --glass-blur: none;
+    --glass-blur-card: none;
+    --glass-blur-liquid: none;
+  }
+}
+
+/* Motion Token Guard */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-med: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}
+
 
 
 /* --- styles/base.css --- */
@@ -2401,24 +2663,211 @@ main > section:nth-of-type(n+4) {
 
 /* --- styles/atelier-v4.css --- */
 /* ==========================================================================
-   OMEGA v4.1-polish ARCHITECTURAL LAYER (WebAtelier v2.6.0 · Camino B)
-   60-30-10 Apple Editorial · Filter-Safe Bento Grids · >=44px Touch · Motion
+   OMEGA v4.2-optical ARCHITECTURAL LAYER (WebAtelier v2.7.0 · Optical Craft & Luminous Glass)
+   Single Top-Left Light Physics (~145deg) · 4-Layer Liquid Glass · Concentric Radii
+   Strict 60-30-10 Brand Identity (Alabaster #FCFDFC · Petrol #0B585B · Semantic Coral/Acid)
+   WCAG 2.2 AA · Filter-Safe Bento Grids · >=44px Touch · >=16px Inputs · 10-Foot TV UI
    ========================================================================== */
 
-/* 0. Anchor Precision & Render Stability (Fixes content-visibility scroll jump) */
+/* 0. Anchor Precision, Hidden State Guard & Controlled Atmospheric Canvas */
 main > section:nth-of-type(n+4) {
   content-visibility: visible !important;
   contain-intrinsic-size: auto !important;
 }
+
 section[id] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 92px;
 }
 
-/* 1. Editorial Hero Framing (Visible on BOTH Mobile & Desktop) */
+/* Never allow additive layout rules to break JS filter/tab visibility toggles */
+.hidden,
+.is-hidden {
+  display: none !important;
+}
+
+/* Controlled 2-Veil Ambient Canvas behind Liquid Glass (Low-Saturation, Zero Neon) */
+.ambient-canvas {
+  background:
+    radial-gradient(48% 40% at 16% 10%, var(--bg-ambient-cool), transparent 72%),
+    radial-gradient(42% 36% at 86% 20%, var(--bg-ambient-warm), transparent 74%),
+    var(--bg-main);
+}
+
+/* Zero-Overflow Grid Child & Card Shrink Invariant */
+.hero-grid > *,
+.checkout-grid > *,
+.map-grid > *,
+.studio-body > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.section-head > *,
+.glass-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   1. FLOATING 4-LAYER LIQUID GLASS NAVBAR, DRAWER, MODALS & MOBILE DOCK
+   ========================================================================== */
+.navbar {
+  min-height: 64px;
+  height: auto;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  background: var(--glass-surface-floating);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-rim-border-strong);
+  box-shadow: var(--elevation-floating);
+  border-radius: var(--radius-pill);
+}
+
+.brand {
+  min-height: var(--tap-min);
+  gap: var(--gap-inner-tight);
+}
+
+.nav-links {
+  gap: var(--space-1);
+}
+
+.nav-link {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-tactile);
+}
+
+.nav-link.active {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: var(--elevation-btn-primary);
+}
+
+.nav-link:active {
+  transform: scale(0.97);
+}
+
+/* Concave Recessed Language Switcher inside Floating Navbar */
+.lang-toggle {
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave-sm);
+}
+
+.lang-btn {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-tactile);
+}
+
+.lang-btn.active {
+  background: var(--control-thumb-bg);
+  color: var(--teal);
+  box-shadow: var(--control-thumb-shadow);
+}
+
+.lang-btn:active {
+  transform: scale(0.96);
+}
+
+/* Navbar Action Pills — Strict >= 44px Height & Convex Tactile Relief */
+.pitch-pill,
+.member-pill,
+.bag-pill {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-tactile);
+}
+
+.pitch-pill {
+  background: var(--glass-surface-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--elevation-convex-sm);
+}
+
+.member-pill {
+  background: var(--teal-soft);
+  border: 1px solid var(--border-hairline-petrol);
+  color: var(--teal);
+  box-shadow: var(--specular-rim-soft), var(--shadow-contact);
+}
+
+.bag-pill {
+  background: var(--glass-surface-card);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--text-primary);
+  box-shadow: var(--elevation-convex-sm);
+}
+
+.menu-toggle {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  background: var(--glass-surface-card);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--text-primary);
+  box-shadow: var(--elevation-convex-sm);
+  line-height: 1;
+}
+
+.pitch-pill:active,
+.member-pill:active,
+.bag-pill:active,
+.menu-toggle:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+/* 4-Layer Liquid Glass Modals, Slide-Out Rescue Bag Drawer & Toast */
+.glass-modal,
+.glass-drawer {
+  background: var(--glass-surface-floating);
+  backdrop-filter: var(--glass-blur-liquid);
+  -webkit-backdrop-filter: var(--glass-blur-liquid);
+  border: 1px solid var(--glass-rim-border-strong);
+  border-radius: var(--radius-shell-xl);
+  box-shadow: var(--specular-rim), 0 0 0 var(--bevel-pad-sm) var(--bevel-bg), var(--shadow-floating);
+}
+
+.toast {
+  background: var(--glass-surface-petrol);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--control-ink-text);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--specular-rim-dark), var(--shadow-floating);
+}
+
+/* ==========================================================================
+   2. EDITORIAL HERO FRAMING & QUICK SHIELD LIQUID GLASS WIDGET
+   ========================================================================== */
 .hero {
   padding: clamp(24px, 4vw, 56px) 0 clamp(30px, 4.5vw, 56px);
   position: relative;
 }
+
 .hero::after {
   content: "";
   position: absolute;
@@ -2434,11 +2883,17 @@ section[id] {
   -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 18%, transparent 80%);
 }
 
+.hero-grid {
+  gap: var(--gap-section);
+}
+
 .hero h1 {
   font-size: clamp(2.25rem, 5.2vw, 3.85rem);
   letter-spacing: -0.032em;
   line-height: 1.07;
 }
+
+/* Anti-AI Guard: Zero gradient clipping on H1-H6 headings */
 .hero h1 .accent-text {
   background: none;
   -webkit-background-clip: border-box;
@@ -2447,12 +2902,15 @@ section[id] {
   position: relative;
   display: inline-block;
 }
+
 .hero h1 .accent-text::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 0.05em;
+  left: 0;
+  right: 0;
+  bottom: 0.05em;
   height: 0.13em;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--acid);
   z-index: -1;
   opacity: 0.78;
@@ -2464,277 +2922,669 @@ section[id] {
   color: var(--text-secondary);
 }
 
-/* 60-30-10 Above-the-Fold CTA Hierarchy (Petrol leads, Alert is crisp semantic outline) */
-#heroAlertBtn.btn-coral {
-  background: rgba(217, 85, 30, 0.075);
-  color: var(--coral-deep);
-  border: 1.5px solid rgba(217, 85, 30, 0.34);
-  box-shadow: none;
-}
-#heroAlertBtn.btn-coral:hover {
-  background: var(--coral);
-  color: #FFFFFF;
-  border-color: var(--coral);
-  box-shadow: var(--coral-glow);
+.hero-actions {
+  gap: var(--gap-inner);
+  margin-bottom: var(--gap-outer);
 }
 
-#quickShieldCta.btn-acid {
-  background: var(--teal);
-  color: #FFFFFF;
-  border: 1px solid var(--teal-deep);
-  box-shadow: 0 2px 4px rgba(11, 88, 91, 0.14), 0 10px 22px rgba(11, 88, 91, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-#quickShieldCta.btn-acid:hover {
-  background: var(--teal-bright);
-  filter: none;
-}
-
-/* Structured Architectural KPI Strip (Real selector: .kpi-row) */
+/* Structured Architectural KPI Strip (< 1s Entry Hierarchy + Tabular Numerals) */
 .kpi-row,
 .hero-kpis {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.kpi-chip {
-  background: #FFFFFF;
-  border: 1px solid var(--glass-border);
-  border-top: 2.5px solid var(--teal);
-  box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-}
-.kpi-chip strong {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+  gap: var(--gap-inner);
 }
 
-/* Editorial Quick Shield Card (Distinct Architectural Frame on Mobile & Desktop) */
+.kpi-chip {
+  background: var(--glass-surface-card);
+  backdrop-filter: var(--glass-blur-card);
+  -webkit-backdrop-filter: var(--glass-blur-card);
+  border: 1px solid var(--glass-rim-border);
+  border-top: 2.5px solid var(--teal);
+  box-shadow: var(--specular-rim), 0 0 0 var(--bevel-pad-sm) var(--bevel-bg), var(--shadow-convex-sm);
+  border-radius: var(--radius-inner-lg);
+  padding: var(--space-4);
+}
+
+.kpi-chip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-chip span {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+/* Editorial Quick Shield Widget — 4-Layer Liquid Glass & Concentric Concave Tray */
 .shield-widget {
-  background: #FFFFFF;
-  border: 1.5px solid rgba(11, 88, 91, 0.16);
+  background: var(--glass-surface-floating);
+  backdrop-filter: var(--glass-blur-liquid);
+  -webkit-backdrop-filter: var(--glass-blur-liquid);
+  border: 1px solid var(--border-hairline-petrol);
   border-top: 4px solid var(--teal);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-shell-xl);
   padding: clamp(20px, 2.5vw, 28px);
   box-shadow:
-    0 0 0 1px #FFFFFF inset,
+    var(--specular-rim),
     0 0 0 6px var(--bevel-bg),
-    var(--glass-shadow);
+    var(--shadow-floating);
 }
+
+/* Concave Recessed Amount Track (R_outer 16px - pad 4px = R_inner 12px) */
+.shield-amounts {
+  padding: var(--track-pad);
+  gap: var(--space-1);
+  border-radius: var(--radius-track);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+  margin: var(--space-4) 0 var(--space-3);
+}
+
 .amt-btn {
   min-height: 60px;
-  border-radius: var(--radius-md);
-  background: var(--bg-soft);
-  border: 1.5px solid transparent;
-  transition: transform var(--dur-fast) var(--ease-apple),
-              border-color var(--dur-fast) ease,
-              background var(--dur-fast) ease,
-              box-shadow var(--dur-fast) ease;
+  border-radius: var(--radius-track-inner);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: var(--space-2) var(--space-2);
+  transition:
+    transform var(--dur-fast) var(--ease-tactile),
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
-.amt-btn:active { transform: scale(0.97); }
+
+.amt-btn strong {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.amt-btn small {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.amt-btn:active {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-btn-pressed);
+}
+
 .amt-btn.active {
-  background: var(--teal);
-  color: #FFFFFF;
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
   border-color: var(--teal-deep);
-  box-shadow: 0 8px 20px rgba(11, 88, 91, 0.20);
+  box-shadow: var(--elevation-btn-primary);
 }
+
 .amt-btn.active strong,
 .amt-btn.active small {
-  color: #FFFFFF;
+  color: var(--control-active-text);
 }
 
-/* 2. Apple Wallet Monochrome Deep Petrol Card & Editorial Surfaces (60-30-10) */
-.wallet-card {
-  background:
-    radial-gradient(circle at 92% 10%, rgba(196, 240, 82, 0.20) 0%, transparent 44%),
-    radial-gradient(circle at 8% 96%, rgba(18, 123, 126, 0.32) 0%, transparent 48%),
-    linear-gradient(145deg, #072A2E 0%, #0B4D50 56%, #083338 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 22px 48px rgba(7, 42, 46, 0.26),
-    0 6px 16px rgba(9, 33, 41, 0.12);
-}
-.wallet-card.onetime-style {
-  background:
-    radial-gradient(circle at 90% 12%, rgba(255, 255, 255, 0.12) 0%, transparent 42%),
-    linear-gradient(145deg, #25363F 0%, #3A525E 58%, #2B3F49 100%) !important;
+/* Recessed Concave Readout Cavity inside Quick Shield */
+.impact-readout {
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-inner-lg);
+  box-shadow: var(--shadow-concave-sm);
+  color: var(--text-secondary);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
-/* Wallet Card Secondary Actions — Clean Hierarchy (1 primary + calm secondary) */
+/* ==========================================================================
+   3. BUTTONS — MULTI-STOP CONVEX RELIEF, TACTILE MICRO-DEPRESSION & WCAG AA
+   ========================================================================== */
+.btn,
+.btn-sm {
+  min-height: var(--tap-min);
+  border-radius: var(--radius-pill);
+  transition:
+    transform var(--dur-fast) var(--ease-tactile),
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.btn:active,
+.btn-sm:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Primary Petrol Button (8.20:1 AAA) */
+.btn-primary,
+#quickShieldCta.btn-acid {
+  background: var(--teal);
+  color: var(--control-active-text);
+  border: 1px solid var(--teal-deep);
+  box-shadow: var(--elevation-btn-primary);
+}
+
+.btn-primary:active,
+#quickShieldCta.btn-acid:active {
+  box-shadow: var(--shadow-btn-primary-pressed);
+}
+
+/* Secondary / Ghost Luminous Glass Button */
+.btn-glass {
+  background: var(--glass-surface-card);
+  backdrop-filter: var(--glass-blur-card);
+  -webkit-backdrop-filter: var(--glass-blur-card);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--text-primary);
+  box-shadow: var(--elevation-convex-sm);
+}
+
+.btn-glass:active {
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+/* Semantic Coral Urgency CTA — Strict WCAG 2.2 AA (>= 7.17:1 White on --coral-deep) */
+.btn-coral {
+  background: var(--coral-deep);
+  color: var(--control-active-text);
+  border: 1px solid var(--coral-deep);
+  box-shadow: var(--specular-rim-accent), var(--coral-glow);
+}
+
+.btn-coral:active {
+  box-shadow: var(--shadow-btn-primary-pressed);
+}
+
+/* Above-the-Fold 60-30-10 Restraint: Secondary Semantic Alert Outline */
+#heroAlertBtn.btn-coral {
+  background: var(--coral-soft);
+  color: var(--coral-deep);
+  border: 1.5px solid var(--coral-deep);
+  box-shadow: var(--elevation-convex-sm);
+}
+
+#heroAlertBtn.btn-coral:active {
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+/* Semantic Loyalty Confirmation Accent (12.8:1 Dark Ink on Acid) */
+.btn-acid {
+  background: var(--acid);
+  color: var(--acid-ink);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--specular-rim-soft), var(--acid-glow);
+}
+
+.btn-acid:active {
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+/* Wallet Card Secondary Actions — Calm Petrol Hierarchy */
 .wallet-actions .btn-acid,
 #walletOpenPanelBtn.btn-acid {
   background: var(--teal-soft);
   color: var(--teal);
-  border: 1px solid rgba(11, 88, 91, 0.24);
-  box-shadow: none;
-}
-.wallet-actions .btn-acid:hover,
-#walletOpenPanelBtn.btn-acid:hover {
-  background: var(--teal);
-  color: #FFFFFF;
+  border: 1px solid var(--border-hairline-petrol);
+  box-shadow: var(--elevation-convex-sm);
 }
 
-/* Progress Bars — Clean Petrol Monochrome (No 3-Color Rainbow) */
+/* ==========================================================================
+   4. BENTO CARDS, CONVEX SURFACES & CONCENTRIC DOUBLE-BEVEL GEOMETRY
+   ========================================================================== */
+.glass-card {
+  background: var(--glass-surface-card);
+  backdrop-filter: var(--glass-blur-card);
+  -webkit-backdrop-filter: var(--glass-blur-card);
+  border: 1px solid var(--glass-rim-border);
+  border-radius: var(--radius-shell-lg);
+  box-shadow: var(--elevation-bevel-card);
+  transition:
+    transform var(--dur-med) var(--ease-apple),
+    border-color var(--dur-med) ease,
+    background-color var(--dur-med) ease,
+    box-shadow var(--dur-med) ease;
+}
+
+.pillar-card:active,
+.doc-card:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: var(--elevation-convex-sm);
+}
+
+/* Featured Subscription Plan Card (Single Calm Anchor per Bento Row) */
+.plan-card.featured {
+  background: linear-gradient(var(--light-angle), var(--bg-elevated) 0%, var(--bg-soft) 100%);
+  border: 2px solid var(--teal);
+  box-shadow:
+    var(--specular-rim),
+    0 0 0 var(--bevel-pad-sm) var(--teal-soft),
+    var(--shadow-convex-hover);
+}
+
+.plan-card.selected-tier {
+  border-color: var(--teal-bright);
+  box-shadow:
+    var(--specular-rim),
+    0 0 0 var(--bevel-pad-sm) var(--border-hairline-petrol),
+    var(--shadow-convex-hover);
+}
+
+.plan-ribbon {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: var(--elevation-btn-primary);
+}
+
+/* Concentric Sub-Cards (R_inner = max(4px, 20px - 8px) = 12px) */
+.member-subcard,
+.pitch-box,
+.roadmap-step,
+.timeline-card,
+.clinic-card,
+.ruc-step,
+.coffee-card,
+.receipt-breakdown,
+.pub-pillar-box,
+.region-stat,
+.sim-kpi,
+.smart-kpi-card,
+.story-card,
+.journey-step,
+.member-stat-box,
+.member-reward-card,
+.poc-card,
+.poc-econ-strip,
+.asset-card,
+.ally-chip,
+.art-entry-card,
+.faq-item,
+.hotspot-readout,
+.anatomy-canvas,
+.ba-viewport {
+  border-radius: var(--radius-inner-lg);
+  border-color: var(--border-hairline);
+}
+
+/* Elevated Convex Sub-Cards (Standing on Alabaster) */
+.story-card,
+.clinic-card,
+.pitch-box,
+.faq-item,
+.ally-chip,
+.smart-kpi-card,
+.sim-kpi,
+.coffee-card,
+.member-stat-box,
+.member-reward-card,
+.pub-pillar-box,
+.region-stat {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--elevation-convex-sm);
+}
+
+/* Recessed Concave Informational Cavities (Sunk into Card Plane) */
+.hotspot-readout,
+.poc-econ-strip,
+.receipt-breakdown,
+.doc-pre,
+.anatomy-canvas,
+.pitch-timer-bar,
+.bag-coupon-box {
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave-sm);
+}
+
+.hotspot-readout {
+  border-left: 4px solid var(--teal);
+}
+
+/* Deeper Nested Cells (R_inner_sm = 8px) */
+.poc-econ-cell,
+.poc-mini-stats,
+.origin-stat,
+.wall-note,
+.ledger-row,
+.ledger-item-row,
+.member-event-row,
+.receipt-impact-note,
+.chart-readout-bar,
+.poll-option {
+  border-radius: var(--radius-inner-sm);
+}
+
+.poc-econ-cell,
+.poc-mini-stats,
+.chart-readout-bar,
+.poll-option {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim-soft), var(--shadow-contact);
+}
+
+.coffee-card {
+  min-height: 88px;
+  text-align: left;
+  transition:
+    transform var(--dur-fast) var(--ease-tactile),
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.coffee-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+.coffee-card.active {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  box-shadow: var(--specular-rim), var(--shadow-convex-sm);
+}
+
+/* Apple Wallet Monochrome Deep Petrol Card & Dark Optical Stages */
+.wallet-card {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.10) 0%, transparent 46%),
+    radial-gradient(circle at 88% 90%, rgba(18, 123, 126, 0.28) 0%, transparent 50%),
+    linear-gradient(var(--light-angle), #072A2E 0%, #0B4D50 56%, #083338 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-shell-xl);
+  box-shadow: var(--specular-rim-dark), var(--shadow-floating);
+}
+
+.wallet-card.onetime-style {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.10) 0%, transparent 44%),
+    linear-gradient(var(--light-angle), #25363F 0%, #3A525E 58%, #2B3F49 100%) !important;
+}
+
+.map-stage,
+.receipt-pts-hero {
+  border-radius: var(--radius-shell-xl);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--specular-rim-dark), var(--shadow-floating);
+}
+
+.receipt-pts-hero {
+  border-radius: var(--radius-shell-lg);
+}
+
+/* Remove centered neon-like glow on active map polygon; obey top-left light */
+.region-poly.active {
+  filter: drop-shadow(1px 3px 6px rgba(9, 33, 41, 0.32));
+}
+
+/* Concave Progress Track & Clean Petrol Fill (No 3-Color Rainbow) */
+.prog-track {
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave-sm);
+}
+
 .prog-fill {
   background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%) !important;
+  box-shadow: var(--specular-rim-accent);
 }
 
-/* CSR Banner — Calm Editorial Frame instead of Teal+Lime Gradient */
+/* CSR Banner — Calm Editorial Convex Frame */
 .csr-banner {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F3F8F6 100%) !important;
-  border: 1.5px solid rgba(11, 88, 91, 0.18) !important;
+  margin-top: var(--gap-outer);
+  background: var(--glass-surface-card) !important;
+  backdrop-filter: var(--glass-blur-card);
+  -webkit-backdrop-filter: var(--glass-blur-card);
+  border: 1px solid var(--border-hairline-petrol) !important;
   border-left: 5px solid var(--teal) !important;
-  box-shadow: 0 0 0 4px var(--bevel-bg), var(--glass-shadow-soft);
+  border-radius: var(--radius-shell-lg);
+  box-shadow: var(--elevation-bevel-card);
 }
 
-/* Heritage Timeline — Unified Petrol Accent (Removes retired 4th aqua accent) */
+/* Heritage Timeline — Unified Petrol Accent */
 .timeline-card {
   border-top: 3px solid var(--teal) !important;
 }
 
-/* 3. Anti-Cliché Filter-Safe Bento Asymmetric Grids (Desktop > 980px) */
-@media (min-width: 981px) {
-  #pillarsGrid.grid-4 {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 18px;
-  }
-  #pillarsGrid .pillar-card:nth-child(1) { grid-column: span 7; }
-  #pillarsGrid .pillar-card:nth-child(2) { grid-column: span 5; }
-  #pillarsGrid .pillar-card:nth-child(3) { grid-column: span 5; }
-  #pillarsGrid .pillar-card:nth-child(4) { grid-column: span 7; }
-
-  #plansGrid.grid-3 {
-    grid-template-columns: 1fr 1.18fr 1fr;
-    align-items: stretch;
-  }
-
-  /* Filter-Safe Events Grid: balanced auto-fit by default; 12-col Bento ONLY when all 6 items render */
-  #summerEventsGrid.grid-3 {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 18px;
-  }
-  #summerEventsGrid.grid-3 .event-card {
-    grid-column: auto;
-  }
-  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card { grid-column: span 4; }
-  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:first-child { grid-column: span 8; }
-  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:nth-child(2) { grid-column: span 4; }
-  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:nth-child(6) { grid-column: span 12; }
-
-  /* Filter-Safe Institutional Docs Grid: balanced by default; Bento ONLY when all 6 docs render */
-  #institutionalDocsGrid.grid-3 {
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 18px;
-  }
-  #institutionalDocsGrid.grid-3 .doc-card {
-    grid-column: auto;
-  }
-  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(1),
-  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(4) { grid-column: span 5; }
-  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(2),
-  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(5) { grid-column: span 3; }
-  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(3),
-  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(6) { grid-column: span 4; }
+/* Studio Stage Concentric Framing inside .studio-shell */
+.studio-stage {
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-inner-lg);
+  box-shadow: var(--shadow-concave-sm);
 }
 
-/* 4. Mobile Bento & Editorial Rhythm (<= 600px) */
-@media (max-width: 600px) {
-  .kpi-row,
-  .hero-kpis {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px;
-  }
-  .kpi-row .kpi-chip:nth-child(3):last-child,
-  .hero-kpis .kpi-chip:nth-child(3):last-child {
-    grid-column: span 2;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .kpi-chip {
-    padding: 13px 14px;
-  }
-
-  /* Align mobile nav drawer tightly under 60px navbar (8px + 60px + 6px = 74px) */
-  .nav-links {
-    top: 74px !important;
-  }
-
-  .section-head {
-    margin-bottom: 20px;
-    gap: 10px;
-  }
-  .section-head h2 {
-    font-size: 1.68rem;
-    letter-spacing: -0.028em;
-  }
-  #pillarsGrid.grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  #pillarsGrid .pillar-card {
-    padding: 16px;
-  }
-  #pillarsGrid .pillar-card:first-child,
-  #pillarsGrid .pillar-card:last-child {
-    grid-column: span 2;
-  }
-  .plan-card.featured {
-    order: -1;
-  }
-
-  /* Smooth Horizontally Scrollable Segmented Controls (No Awkward Line Wraps) */
-  .segmented {
-    display: flex;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    max-width: 100%;
-    padding: 4px;
-  }
-  .segmented::-webkit-scrollbar { display: none; }
-  .segmented .seg-btn {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    min-height: 44px;
-    padding: 8px 14px;
-  }
+/* ==========================================================================
+   5. SEGMENTED CONTROLS & PILL TABS (CONCAVE TRACK + CONVEX ELEVATED ACTIVE)
+   ========================================================================== */
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--track-pad);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-concave);
+  max-width: 100%;
 }
 
-/* 5. Subscription Plan Hierarchy (60-30-10 — Teal Primary) */
-.plan-card.featured {
-  background: linear-gradient(165deg, #FFFFFF 0%, #F1F8F7 100%);
-  border: 2px solid var(--teal);
-  box-shadow: 0 0 0 5px rgba(11, 88, 91, 0.06), var(--glass-shadow);
-}
-.plan-card.selected-tier {
-  border-color: var(--teal-bright);
-  box-shadow: 0 0 0 4px rgba(11, 88, 91, 0.14), var(--glass-shadow);
-}
-.plan-ribbon {
-  background: var(--teal);
-  color: #FFFFFF;
-  box-shadow: 0 6px 14px rgba(11, 88, 91, 0.20);
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 700;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-tactile);
 }
 
-/* 6. Pillar Icons & Anti-AI Badge Restraint */
-.pillar-icon {
-  background: var(--teal-soft);
+.seg-btn.active,
+.seg-btn[aria-selected="true"],
+.seg-btn[aria-pressed="true"] {
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  box-shadow: var(--elevation-btn-primary);
+}
+
+.seg-btn:active {
+  transform: scale(0.97);
+}
+
+/* Filter Pill Bars — Convex Chips with >= 44px Ergonomics */
+.pill-bar {
+  gap: var(--gap-inner-tight);
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min) !important;
+  padding: 0 var(--space-4);
+  background: var(--glass-surface-card);
+  border: 1px solid var(--border-hairline-strong);
+  color: var(--text-secondary);
+  box-shadow: var(--elevation-convex-sm);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-tactile);
+}
+
+.pill-btn.active,
+.pill-btn[aria-pressed="true"] {
+  background: var(--control-active-bg);
+  border-color: var(--teal-deep);
+  color: var(--control-active-text);
+  box-shadow: var(--elevation-btn-primary);
+}
+
+.pill-btn:active {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+/* ==========================================================================
+   6. FORM INPUTS & CAVITIES (CONCAVE INSET · >=16px · CRISP NON-NEON FOCUS)
+   ========================================================================== */
+.field {
+  margin-bottom: var(--space-4);
+}
+
+.field label {
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-height: var(--tap-min);
+  font-size: var(--input-font-min);
+  border-radius: var(--radius-inner-lg);
+  background: var(--bg-surface-recessed);
+  border: 1.5px solid var(--border-hairline-strong);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-concave-input);
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder,
+#wallAuthorInput::placeholder,
+#wallMsgInput::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  background: var(--bg-elevated);
+  border-color: var(--teal);
+  box-shadow: var(--shadow-concave-input-focus);
+}
+
+/* Community Wall Inputs (Overrides inline white background to match concave cavities) */
+#wallAuthorInput,
+#wallMsgInput {
+  min-height: var(--tap-min) !important;
+  font-size: var(--input-font-min) !important;
+  padding: 10px 14px !important;
+  border-radius: var(--radius-inner-lg) !important;
+  background: var(--bg-surface-recessed) !important;
+  border: 1.5px solid var(--border-hairline-strong) !important;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-concave-input);
+}
+
+#wallAuthorInput:focus,
+#wallMsgInput:focus,
+#wallAuthorInput:focus-visible,
+#wallMsgInput:focus-visible {
+  outline: none;
+  background: var(--bg-elevated) !important;
+  border-color: var(--teal) !important;
+  box-shadow: var(--shadow-concave-input-focus);
+}
+
+.discount-switch {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--shadow-concave-sm);
+  color: var(--text-primary);
+}
+
+/* Live Chilean Currency Input UX (.clp-input-wrap) */
+.clp-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.clp-prefix {
+  position: absolute;
+  left: 14px;
+  font-weight: 700;
+  font-size: 0.96rem;
   color: var(--teal);
-  border-radius: var(--radius-md);
+  pointer-events: none;
+  user-select: none;
 }
-.pillar-icon.coral { background: var(--coral-soft); color: var(--coral-deep); }
-.pillar-icon.aqua { background: var(--teal-soft); color: var(--teal); }
-.pillar-icon.danger { background: var(--danger-soft); color: var(--danger); }
+
+.clp-suffix {
+  position: absolute;
+  right: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  user-select: none;
+}
+
+.clp-input-wrap input[data-clp-input] {
+  padding-left: 34px;
+  padding-right: 52px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.clp-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gap-inner-tight);
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.clp-hint.invalid {
+  color: var(--coral-deep);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   7. VERTICAL COLUMN LANES, GESTALT PROXIMITY, KPI HIERARCHY & OPTICAL ICONS
+   ========================================================================== */
+.section-head {
+  gap: var(--gap-outer);
+  margin-bottom: var(--gap-section);
+}
 
 .section-head .badge-pill {
   background: transparent;
@@ -2746,46 +3596,215 @@ section[id] {
   letter-spacing: 0.1em;
 }
 
-/* 7. Concentric Sub-Cards (R_inner = 12px inside 20px parent) */
-.member-subcard,
-.pitch-box,
-.roadmap-step,
-.timeline-card,
-.clinic-card,
-.ruc-step,
-.coffee-card,
-.impact-readout,
-.receipt-breakdown {
-  border-radius: var(--radius-md);
-  border-color: var(--glass-border);
+.checkout-grid,
+.map-grid,
+.studio-body {
+  gap: var(--gap-outer);
 }
 
-.coffee-card {
-  min-height: 88px;
-  text-align: left;
-  transition: transform var(--dur-fast) var(--ease-apple), border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+.stories-shell {
+  margin-top: var(--gap-section);
 }
-.coffee-card:active { transform: scale(0.98); }
-.coffee-card.active {
-  border-color: var(--teal);
+
+.region-stats,
+.plan-perks,
+.faq-list,
+.poll-list,
+.member-kpi-grid {
+  gap: var(--gap-inner);
+}
+
+/* Tabular Figures & < 1s Typographic Hierarchy across All KPIs & Structured Lanes */
+.plan-price,
+.sim-kpi strong,
+.smart-kpi-card strong,
+.region-stat strong,
+.member-stat-box strong,
+.pub-pillar-box strong,
+.pitch-box strong,
+.origin-stat strong,
+.poc-econ-cell strong,
+.receipt-row strong,
+.legend-row strong,
+.pts-delta,
+.poll-pct,
+.bag-item-row strong,
+#bagSubtotalVal,
+#bagDiscountVal,
+#bagCouponVal,
+#cartDrawerTotal,
+#pitchTimerDisplay,
+.poc-pitch-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-price {
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.sim-kpi strong,
+.smart-kpi-card strong,
+.region-stat strong,
+.member-stat-box strong,
+.pitch-box strong {
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+/* Column-Lane Alignment for Structured Data Rows */
+.receipt-row,
+.legend-row,
+.poll-option,
+.bag-item-row {
+  column-gap: var(--gap-inner);
+}
+
+.receipt-row strong,
+.legend-row strong,
+.poll-pct,
+.pts-delta {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Pillar Icons & Asymmetric Icon Optical Centering (1px–2px Mass Compensation) */
+.pillar-icon {
   background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid var(--border-hairline-petrol);
+  border-radius: var(--radius-inner-lg);
+  box-shadow: var(--specular-rim-soft), var(--shadow-contact);
 }
 
-/* 8. Strict Apple HIG >= 44x44px Touch Target Enforcement (Overrides sections.css & inline) */
+.pillar-icon.coral {
+  background: var(--coral-soft);
+  color: var(--coral-deep);
+  border-color: rgba(154, 55, 15, 0.22);
+}
+
+.pillar-icon.aqua {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: var(--border-hairline-petrol);
+}
+
+.pillar-icon.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.22);
+}
+
+/* Warning triangle points upward: shift -1px vertically so visual mass centers optically */
+.pillar-icon.danger > svg {
+  transform: translateY(-1px);
+}
+
+/* Circular / Compact Directional Controls — Optical Centering & >= 44px Target */
+.icon-circle-btn,
+#storiesPrevBtn,
+#storiesNextBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-pill);
+  line-height: 1;
+}
+
+#storiesPrevBtn,
+#storiesNextBtn {
+  padding: 0;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  font-size: 1rem;
+}
+
+#storiesPrevBtn {
+  padding-right: var(--optical-chevron-x);
+}
+
+#storiesNextBtn {
+  padding-left: var(--optical-chevron-x);
+}
+
+#dockTopBtn {
+  line-height: 1;
+  padding-bottom: 1px;
+}
+
+.ba-knob {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  line-height: 1;
+  box-shadow: var(--elevation-convex);
+}
+
+.close-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  line-height: 1;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--elevation-convex-sm);
+}
+
+.close-btn:active {
+  transform: scale(0.95);
+  box-shadow: var(--shadow-btn-pressed);
+}
+
+.faq-chevron {
+  line-height: 1;
+  box-shadow: var(--specular-rim-soft), var(--shadow-contact);
+}
+
+/* WebAtelier v2.7.0 Reusable Optical Compensation Utilities */
+.icon-optical-play > svg {
+  transform: translateX(var(--optical-play-x));
+}
+
+.icon-optical-chevron-right > svg {
+  transform: translateX(var(--optical-chevron-x));
+}
+
+.icon-optical-chevron-left > svg {
+  transform: translateX(calc(var(--optical-chevron-x) * -1));
+}
+
+.icon-optical-arrow-up-right > svg {
+  transform: translate(var(--optical-arrow-x), var(--optical-arrow-y));
+}
+
+/* ==========================================================================
+   8. STRICT APPLE HIG >= 44x44px TOUCH TARGETS & SWATCH REFINEMENT
+   ========================================================================== */
 .qty-btn {
   width: var(--tap-min) !important;
   height: var(--tap-min) !important;
   min-width: var(--tap-min) !important;
   min-height: var(--tap-min) !important;
-  border-radius: var(--radius-md) !important;
+  border-radius: var(--radius-inner-lg) !important;
   font-size: 1.05rem !important;
+  line-height: 1;
+  background: var(--bg-surface-recessed);
+  border: 1px solid var(--border-hairline-strong);
+  box-shadow: var(--elevation-convex-sm);
+}
+
+.qty-btn:active {
+  transform: scale(0.96);
+  box-shadow: var(--shadow-btn-pressed);
 }
 
 .faq-q,
 .coupon-chip,
 .filter-btn,
-.pill-btn,
 .like-pill,
+.poll-option,
+.legend-row,
 #bagDemoFillBtn,
 #closeBagBtn,
 [data-ev-filter],
@@ -2804,14 +3823,16 @@ section[id] {
 #closeBagBtn {
   min-width: var(--tap-min) !important;
   padding: 0 14px !important;
+  line-height: 1;
 }
 
-/* Swatch Dots: Refined 36px jewel circle + invisible 44x44px Apple HIG tap target */
+/* Swatch Dots: 36px Jewel Circle + 44x44px Hit Area + Crisp Non-Neon Active Ring */
 .swatch-dot {
   width: 36px !important;
   height: 36px !important;
   position: relative;
 }
+
 .swatch-dot::after {
   content: "";
   position: absolute;
@@ -2819,67 +3840,502 @@ section[id] {
   border-radius: 50%;
 }
 
-/* Community Wall Inputs (>= 44px height & 16px font size) */
-#wallAuthorInput,
-#wallMsgInput {
-  min-height: var(--tap-min) !important;
-  font-size: 1rem !important;
-  padding: 10px 14px !important;
-  border-radius: var(--radius-md) !important;
+.swatch-dot.active {
+  border-color: var(--teal);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 4.5px var(--teal);
 }
 
-/* 9. Bloque 3 · Live Chilean Currency Input UX (.clp-input-wrap) */
-.clp-input-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-.clp-prefix {
-  position: absolute;
-  left: 14px;
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: var(--teal);
-  pointer-events: none;
-  user-select: none;
-}
-.clp-suffix {
-  position: absolute;
-  right: 12px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  pointer-events: none;
-  user-select: none;
-}
-.clp-input-wrap input[data-clp-input] {
-  padding-left: 34px;
-  padding-right: 52px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-.clp-hint {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: 5px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-.clp-hint.invalid {
-  color: var(--coral-deep);
-  font-weight: 600;
+/* ==========================================================================
+   9. FILTER-SAFE BENTO ASYMMETRIC GRIDS (DESKTOP > 980px)
+   ========================================================================== */
+@media (min-width: 981px) {
+  #pillarsGrid.grid-4 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--bento-gap);
+  }
+  #pillarsGrid .pillar-card:nth-child(1) { grid-column: span 7; }
+  #pillarsGrid .pillar-card:nth-child(2) { grid-column: span 5; }
+  #pillarsGrid .pillar-card:nth-child(3) { grid-column: span 5; }
+  #pillarsGrid .pillar-card:nth-child(4) { grid-column: span 7; }
+
+  #plansGrid.grid-3 {
+    grid-template-columns: 1fr 1.18fr 1fr;
+    align-items: stretch;
+  }
+
+  /* Filter-Safe Events Grid: auto-fit by default; 12-col Bento ONLY when all 6 render */
+  #summerEventsGrid.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--bento-gap);
+  }
+  #summerEventsGrid.grid-3 .event-card {
+    grid-column: auto;
+  }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card { grid-column: span 4; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:first-child { grid-column: span 8; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:nth-child(2) { grid-column: span 4; }
+  #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) .event-card:nth-child(6) { grid-column: span 12; }
+
+  /* Filter-Safe Institutional Docs Grid: balanced by default; Bento ONLY when all 6 render */
+  #institutionalDocsGrid.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: var(--bento-gap);
+  }
+  #institutionalDocsGrid.grid-3 .doc-card {
+    grid-column: auto;
+  }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(1),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(4) { grid-column: span 5; }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(2),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(5) { grid-column: span 3; }
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(3),
+  #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) .doc-card:nth-child(6) { grid-column: span 4; }
 }
 
-/* 10. Bloque 3 · Calibrated Micro-Motion & View Transitions API */
+/* ==========================================================================
+   10. POINTER-ONLY HOVER PHYSICS (PREVENT STICKY HOVER ON TOUCH DEVICES)
+   ========================================================================== */
+@media (hover: hover) {
+  .glass-card.interactive:hover,
+  .pillar-card:hover,
+  .plan-card:hover,
+  .event-card:hover,
+  .doc-card:hover,
+  .dog-card:hover,
+  .product-card:hover,
+  .squad-card:hover {
+    transform: translateY(-2px);
+    background: var(--glass-surface-floating);
+    border-color: var(--border-hairline-petrol);
+    box-shadow: var(--elevation-bevel-card-hover);
+  }
+
+  .btn-primary:hover,
+  #quickShieldCta.btn-acid:hover {
+    background: var(--teal-bright);
+    border-color: var(--teal);
+    color: var(--control-active-text);
+    transform: translateY(-1px);
+    box-shadow: var(--elevation-btn-primary-hover);
+    filter: none;
+  }
+
+  .btn-glass:hover {
+    background: var(--bg-elevated);
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-1px);
+    box-shadow: var(--elevation-convex);
+  }
+
+  .btn-coral:hover,
+  #heroAlertBtn.btn-coral:hover {
+    background: var(--coral-deep);
+    color: var(--control-active-text);
+    border-color: var(--coral-deep);
+    transform: translateY(-1px);
+    box-shadow: var(--specular-rim-accent), var(--coral-glow);
+  }
+
+  .btn-acid:hover {
+    background: var(--acid-bright);
+    color: var(--acid-ink);
+    transform: translateY(-1px);
+    filter: none;
+  }
+
+  .wallet-actions .btn-acid:hover,
+  #walletOpenPanelBtn.btn-acid:hover {
+    background: var(--teal);
+    color: var(--control-active-text);
+    border-color: var(--teal-deep);
+  }
+
+  .amt-btn:not(.active):hover {
+    background: var(--bg-elevated);
+    border-color: var(--border-hairline-petrol);
+    box-shadow: var(--elevation-convex-sm);
+  }
+
+  .seg-btn:not(.active):hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.52);
+  }
+
+  .pill-btn:not(.active):hover {
+    background: var(--bg-elevated);
+    border-color: var(--teal);
+    color: var(--teal);
+    box-shadow: var(--elevation-convex);
+  }
+
+  .nav-link:not(.active):hover {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .pitch-pill:hover {
+    background: var(--control-ink-bg);
+    color: var(--acid-bright);
+    border-color: var(--control-ink-bg);
+  }
+
+  .member-pill:hover {
+    background: var(--teal);
+    color: var(--control-active-text);
+    border-color: var(--teal-deep);
+  }
+
+  .bag-pill:hover {
+    background: var(--bg-elevated);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--border-hairline-petrol);
+  }
+}
+
+/* Compact Desktop Fit (1141px–1260px) to Prevent Navbar Crowding with 44px Pills */
+@media (min-width: 1141px) and (max-width: 1260px) {
+  .navbar {
+    gap: 6px;
+    padding: 8px 10px 8px 14px;
+  }
+  .nav-link {
+    padding: 0 9px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   11. LIQUID GLASS DRAWER (<= 1140px) & MOBILE NATIVE ERGONOMICS (<= 600px)
+   ========================================================================== */
+@media (max-width: 1140px) {
+  .nav-links {
+    top: 86px;
+    background: var(--glass-surface-floating);
+    backdrop-filter: var(--glass-blur-liquid);
+    -webkit-backdrop-filter: var(--glass-blur-liquid);
+    border: 1px solid var(--glass-rim-border-strong);
+    border-radius: var(--radius-shell-xl);
+    box-shadow: var(--elevation-floating);
+    gap: var(--space-1);
+  }
+}
+
+/* Prevent 1fr Grid Track Blowout on Tablet & Mobile (<= 980px) */
+@media (max-width: 980px) {
+  .hero-grid,
+  .checkout-grid,
+  .map-grid,
+  .studio-body,
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar-wrap {
+    top: 8px;
+    padding: 0 8px;
+  }
+
+  .navbar {
+    min-height: 60px;
+    padding: 6px 8px 6px 10px;
+    gap: 6px;
+  }
+
+  #brandLogoSlot {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .brand > span:last-child {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .brand-name {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .pitch-pill {
+    min-height: var(--tap-min);
+    padding: 0 10px;
+    font-size: 0.7rem;
+  }
+
+  /* Align mobile nav drawer cleanly beneath expanded 44px-target navbar */
+  .nav-links {
+    top: 80px !important;
+  }
+
+  /* Allow long bilingual CTA labels to wrap cleanly without forcing horizontal overflow */
+  .btn,
+  .btn-sm {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    min-height: var(--tap-min);
+    line-height: 1.25;
+  }
+
+  .shield-amounts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pill-bar {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .donut-wrap {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .donut-legend {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* 4-Layer Liquid Glass Bottom Floating Dock */
+  .mobile-dock {
+    background: var(--glass-surface-floating);
+    backdrop-filter: var(--glass-blur-liquid);
+    -webkit-backdrop-filter: var(--glass-blur-liquid);
+    border: 1px solid var(--glass-rim-border-strong);
+    box-shadow: var(--elevation-floating);
+  }
+
+  .dock-btn {
+    min-height: var(--tap-min);
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--specular-rim-soft);
+    transition: transform var(--dur-fast) var(--ease-tactile), background-color var(--dur-fast) ease;
+  }
+
+  .dock-btn:active {
+    transform: scale(0.96);
+  }
+
+  .dock-btn.primary {
+    background: var(--control-active-bg);
+    color: var(--control-active-text);
+    border-color: var(--teal-deep);
+    box-shadow: var(--elevation-btn-primary);
+  }
+
+  .dock-btn.coral {
+    background: var(--coral-soft);
+    color: var(--coral-deep);
+    border-color: rgba(154, 55, 15, 0.24);
+  }
+
+  .kpi-row,
+  .hero-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--bento-gap-mobile);
+  }
+
+  .kpi-row .kpi-chip:nth-child(3):last-child,
+  .hero-kpis .kpi-chip:nth-child(3):last-child {
+    grid-column: span 2;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--gap-inner);
+  }
+
+  .kpi-chip {
+    padding: 13px 14px;
+  }
+
+  .section-head {
+    margin-bottom: var(--space-5);
+    gap: var(--gap-inner);
+  }
+
+  .section-head h2 {
+    font-size: 1.68rem;
+    letter-spacing: -0.028em;
+  }
+
+  #pillarsGrid.grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bento-gap-mobile);
+  }
+
+  #pillarsGrid .pillar-card {
+    padding: var(--space-4);
+  }
+
+  #pillarsGrid .pillar-card:first-child,
+  #pillarsGrid .pillar-card:last-child {
+    grid-column: span 2;
+  }
+
+  .plan-card.featured {
+    order: -1;
+  }
+
+  /* Smooth Horizontally Scrollable Segmented Controls (Zero Overflow / Zero Wrap) */
+  .segmented {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding: var(--track-pad);
+  }
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+  .segmented .seg-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: var(--tap-min);
+    padding: 0 14px;
+  }
+}
+
+/* Narrow 360px–390px Phones: Zero Horizontal Overflow while Preserving >= 44px Targets */
+@media (max-width: 390px) {
+  .navbar {
+    padding: 6px 6px 6px 8px;
+    gap: 4px;
+  }
+  #brandLogoSlot svg {
+    width: 30px;
+    height: 30px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand-name {
+    max-width: 100%;
+    font-size: 0.82rem;
+  }
+  .pitch-pill {
+    padding: 0 8px;
+    font-size: 0.68rem;
+  }
+  .lang-btn {
+    padding: 0 6px;
+    font-size: 0.72rem;
+  }
+}
+
+/* ==========================================================================
+   12. PITCH MODE EXECUTIVE DECK, ACCESSIBILITY, 10-FOOT TV & MOTION GUARDS
+   ========================================================================== */
+.pitch-kpi-grid {
+  gap: var(--gap-inner);
+}
+
+.pitch-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-rim-soft), 0 0 0 3px var(--bevel-bg), var(--shadow-contact);
+}
+
+/* WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 1500;
+  padding: 12px 18px;
+  min-height: var(--tap-min);
+  border-radius: var(--radius-pill);
+  background: var(--control-active-bg);
+  color: var(--control-active-text);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--elevation-btn-primary), var(--focus-ring);
+  transition: top var(--dur-fast) ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* High-Contrast Non-Neon :focus-visible Ring (Preserves Convex Shadow on High-Specificity Buttons) */
+:where(button, a, input, select, textarea, [tabindex], [role="tab"]):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* 10-Foot Smart TV UI (>= 1920px or Coarse-Pointer Large Format) */
+@media (min-width: 1920px) {
+  .navbar {
+    max-width: 1480px;
+    min-height: 74px;
+    padding: 10px 16px 10px 20px;
+  }
+
+  .glass-card {
+    padding: var(--space-7);
+  }
+
+  .shield-widget {
+    padding: var(--space-8);
+  }
+
+  :where(button, a, input, select, textarea, [tabindex], [role="tab"]):focus-visible {
+    outline: 4px solid var(--teal);
+    outline-offset: 4px;
+    box-shadow: var(--focus-ring-tv);
+    transform: scale(1.02);
+  }
+}
+
+@media (min-width: 1920px) and (hover: none), (pointer: coarse) and (min-width: 1280px) {
+  :where(button, a, [role="tab"]):focus-visible {
+    outline: 4px solid var(--teal);
+    outline-offset: 4px;
+    box-shadow: var(--focus-ring-tv);
+    transform: scale(1.03);
+  }
+}
+
+/* Calibrated Micro-Motion & View Transitions API */
 .atelier-reveal {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.42s var(--ease-apple), transform 0.42s var(--ease-apple);
 }
+
 .atelier-reveal.atelier-revealed {
   opacity: 1;
   transform: translateY(0);
@@ -2888,47 +4344,75 @@ section[id] {
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 200ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--ease-apple);
 }
 
+/* Reduced Transparency Graceful Solid Fallback */
+@media (prefers-reduced-transparency: reduce) {
+  .navbar,
+  .nav-links,
+  .mobile-dock,
+  .shield-widget,
+  .glass-card,
+  .glass-modal,
+  .glass-drawer,
+  .btn-glass,
+  .kpi-chip,
+  .csr-banner,
+  .toast {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Strict Accessibility Motion Guard */
 @media (prefers-reduced-motion: reduce) {
   .atelier-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
+
+  .glass-card,
+  .btn,
+  .btn-sm,
+  .seg-btn,
+  .pill-btn,
+  .amt-btn,
+  .coffee-card,
+  .nav-link,
+  .lang-btn,
+  .dock-btn,
+  .close-btn,
+  .qty-btn,
+  .swatch-dot {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .glass-card:hover,
+  .btn:hover,
+  .btn:active,
+  .seg-btn:active,
+  .pill-btn:active,
+  .amt-btn:active,
+  .coffee-card:active,
+  .dock-btn:active,
+  .pillar-card:active,
+  .doc-card:active,
+  :focus-visible {
+    transform: none !important;
+  }
+
+  .pulse-ring,
+  .hotspot-node.active .hs-ring {
+    animation: none !important;
+  }
+
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 0.01ms !important;
   }
-}
-
-/* 11. Pitch Mode Executive Deck Clean Bento KPIs */
-.pitch-kpi-grid { gap: 14px; }
-.pitch-box {
-  background: #FFFFFF;
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 0 0 3px var(--bevel-bg);
-}
-
-/* 12. WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
-.skip-link {
-  position: fixed;
-  top: -120px;
-  left: 16px;
-  z-index: 1500;
-  padding: 12px 18px;
-  min-height: 44px;
-  border-radius: 999px;
-  background: var(--teal);
-  color: #FFFFFF;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: var(--focus-ring);
-  transition: top 160ms ease;
-}
-.skip-link:focus {
-  top: 16px;
 }
 
   </style>

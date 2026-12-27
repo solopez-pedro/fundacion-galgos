@@ -1,53 +1,212 @@
 /* ==========================================================================
-   DESIGN TOKENS — OMEGA v4.0-atelier (WebAtelier v2.6.0 · Camino B)
-   Apple Minimalist Editorial · Strict 60-30-10 · Concentric Double-Bevel (n=4)
-   60% Alabaster Daylight Canvas · 30% Neutral Structure & AAA Ink · 10% Petrol Teal
+   DESIGN TOKENS — OMEGA v4.2-optical (WebAtelier v2.7.0 · Optical Craft & Luminous Glass)
+   Single Top-Left Light Physics (~145deg) · 4-Layer Liquid Glass · Strict 60-30-10
+   60% Alabaster Daylight Canvas (#FCFDFC) · 30% Petrol Ink & Glass · 10% Petrol Teal (#0B585B)
    ========================================================================== */
 :root {
-  /* 60% — Daylight Alabaster Surfaces */
+  /* ------------------------------------------------------------------------
+     1. 60% — Daylight Alabaster Surfaces & Atmospheric Veils
+     ------------------------------------------------------------------------ */
   --bg-canvas: #FCFDFC;
+  --bg-main: var(--bg-canvas);
   --bg-soft: #F3F7F6;
   --bg-elevated: #FFFFFF;
   --bg-deep: #092129;
 
-  /* 30% — Structural Glass & Neutral Elevation (Multi-Stop Calibrated Shadows) */
-  --glass-bg: rgba(255, 255, 255, 0.90);
-  --glass-bg-hover: rgba(255, 255, 255, 0.99);
-  --glass-bg-strong: rgba(255, 255, 255, 0.97);
+  /* Optical Surface Layers (WCAG 2.2 AA >= 4.73:1 even with --text-muted) */
+  --bg-surface: rgba(252, 253, 252, 0.84);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.92);
+  --bg-surface-recessed: #EFF4F3;
+  --bg-surface-warm: rgba(252, 250, 245, 0.90);
+  --bg-surface-petrol: rgba(9, 33, 41, 0.88);
+
+  /* Controlled Low-Saturation Ambient Veils (Max 2, Never Neon) */
+  --bg-ambient-cool: rgba(11, 88, 91, 0.062);
+  --bg-ambient-warm: rgba(217, 85, 30, 0.028);
+
+  /* ------------------------------------------------------------------------
+     2. Física de Luz Única Arriba-Izquierda (~135deg–145deg)
+        Highlights alabastro/blanco arriba-izquierda; sombras tintadas en
+        petrol/tinta profunda rgba(9, 33, 41, ...) — nunca negro puro ni glow neón.
+     ------------------------------------------------------------------------ */
+  --light-angle: 145deg;
+  --light-angle-bevel: 135deg;
+
+  /* Perimeters & Hairlines (Petrol-Ink Tinted) */
+  --border-hairline: rgba(9, 33, 41, 0.08);
+  --border-hairline-strong: rgba(9, 33, 41, 0.15);
+  --border-hairline-petrol: rgba(11, 88, 91, 0.22);
+
+  /* Specular Top-Left Catch-Light Rims */
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 1px 0 0 rgba(255, 255, 255, 0.68);
+  --specular-rim-soft: inset 0 1px 0 rgba(255, 255, 255, 0.86), inset 1px 0 0 rgba(255, 255, 255, 0.52);
+  --specular-rim-accent: inset 0 1px 0 rgba(252, 253, 252, 0.28), inset 1px 0 0 rgba(252, 253, 252, 0.14);
+  --specular-rim-dark: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.12);
+
+  /* ------------------------------------------------------------------------
+     3. Relieve Convexo Multi-Stop (Contacto + Caída Ambiental Abajo-Derecha)
+     ------------------------------------------------------------------------ */
+  --shadow-contact: 0.5px 1.5px 3px rgba(9, 33, 41, 0.055);
+  --shadow-convex-sm:
+    0.5px 1.5px 3px rgba(9, 33, 41, 0.045),
+    1.5px 6px 14px rgba(11, 88, 91, 0.055);
+  --shadow-convex:
+    1px 2px 5px rgba(9, 33, 41, 0.045),
+    2px 12px 28px rgba(11, 88, 91, 0.068),
+    4px 20px 44px rgba(9, 33, 41, 0.045);
+  --shadow-convex-hover:
+    1px 3px 7px rgba(9, 33, 41, 0.055),
+    3px 16px 34px rgba(11, 88, 91, 0.095),
+    5px 26px 52px rgba(9, 33, 41, 0.06);
+  --shadow-floating:
+    1px 4px 10px rgba(9, 33, 41, 0.06),
+    3px 16px 38px rgba(11, 88, 91, 0.10),
+    6px 26px 56px rgba(9, 33, 41, 0.075);
+
+  /* Button Physical Elevation & Tactile Micro-Depression */
+  --shadow-btn-primary:
+    1px 2px 4px rgba(7, 52, 56, 0.18),
+    2px 10px 22px rgba(11, 88, 91, 0.22);
+  --shadow-btn-primary-hover:
+    1px 3px 6px rgba(7, 52, 56, 0.22),
+    3px 14px 28px rgba(11, 88, 91, 0.26);
+  --shadow-btn-pressed:
+    0.5px 1px 2px rgba(9, 33, 41, 0.12),
+    inset 1px 1.5px 3px rgba(9, 33, 41, 0.10);
+  --shadow-btn-primary-pressed:
+    0.5px 1px 2px rgba(7, 52, 56, 0.22),
+    inset 1px 2px 4px rgba(7, 52, 56, 0.28);
+
+  /* Ready-to-Compose Convex Elevation Stacks (Rim + Contact + Ambient) */
+  --elevation-convex-sm: var(--specular-rim-soft), var(--shadow-convex-sm);
+  --elevation-convex: var(--specular-rim), var(--shadow-convex);
+  --elevation-floating: var(--specular-rim), var(--shadow-floating);
+  --elevation-bevel-card: var(--specular-rim), 0 0 0 4px var(--bevel-bg), var(--shadow-convex);
+  --elevation-bevel-card-hover: var(--specular-rim), 0 0 0 4px rgba(11, 88, 91, 0.055), var(--shadow-convex-hover);
+  --elevation-btn-primary: var(--specular-rim-accent), var(--shadow-btn-primary);
+  --elevation-btn-primary-hover: var(--specular-rim-accent), var(--shadow-btn-primary-hover);
+
+  /* ------------------------------------------------------------------------
+     4. Cavidades Cóncavas Inset (Sombra Arriba-Izquierda + Catch-Light Inferior)
+     ------------------------------------------------------------------------ */
+  --shadow-concave:
+    inset 1px 2px 4px rgba(9, 33, 41, 0.085),
+    inset 0.5px 0.5px 1.5px rgba(9, 33, 41, 0.055),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.90),
+    inset -1px 0 0 rgba(255, 255, 255, 0.58);
+  --shadow-concave-sm:
+    inset 1px 1.5px 3px rgba(9, 33, 41, 0.072),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.88);
+  --shadow-concave-input:
+    inset 1px 2px 4px rgba(9, 33, 41, 0.072),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-concave-input-focus:
+    inset 1px 2px 3px rgba(11, 88, 91, 0.08),
+    var(--focus-ring);
+  --shadow-concave-dark:
+    inset 1px 2px 5px rgba(4, 18, 22, 0.44),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+
+  /* ------------------------------------------------------------------------
+     5. Liquid Glass Físico de 4 Capas (Alabastro / Petrol)
+        Capa 1: Base translúcida + backdrop-filter blur/saturate
+        Capa 2: Hairline externo 1px + specular rim arriba-izquierda
+        Capa 3: Velo de refracción direccional 145deg
+        Capa 4: Elevación externa multi-stop (--shadow-convex / --shadow-floating)
+     ------------------------------------------------------------------------ */
+  --glass-layer-alabaster: rgba(252, 253, 252, 0.80);
+  --glass-layer-elevated: rgba(255, 255, 255, 0.88);
+  --glass-layer-petrol: rgba(9, 33, 41, 0.86);
+
+  --glass-blur: blur(22px) saturate(165%);
+  --glass-blur-card: blur(20px) saturate(160%);
+  --glass-blur-liquid: blur(24px) saturate(172%);
+
+  --glass-rim-border: var(--border-hairline);
+  --glass-rim-border-strong: var(--border-hairline-strong);
+  --glass-rim-specular: var(--specular-rim);
+  --glass-rim-gradient: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.34) 42%,
+    rgba(9, 33, 41, 0.08) 100%
+  );
+
+  --glass-refraction-light: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(252, 253, 252, 0.14) 46%,
+    rgba(11, 88, 91, 0.025) 100%
+  );
+  --glass-refraction-strong: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(252, 253, 252, 0.18) 44%,
+    rgba(11, 88, 91, 0.03) 100%
+  );
+  --glass-refraction-petrol: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(18, 123, 126, 0.06) 48%,
+    rgba(7, 34, 38, 0.02) 100%
+  );
+
+  /* Ready 4-Layer Liquid Glass Backgrounds (Layer 3 Refraction + Layer 1 Base) */
+  --glass-surface-card: var(--glass-refraction-light), var(--glass-layer-alabaster);
+  --glass-surface-floating: var(--glass-refraction-strong), var(--glass-layer-elevated);
+  --glass-surface-petrol: var(--glass-refraction-petrol), var(--glass-layer-petrol);
+
+  /* Legacy-Compatible Structural Glass Aliases (Used by components.css & sections.css) */
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg-hover: rgba(255, 255, 255, 0.98);
+  --glass-bg-strong: rgba(255, 255, 255, 0.96);
   --glass-bg-subtle: rgba(244, 248, 247, 0.84);
-  --glass-blur: blur(26px) saturate(185%);
-  --glass-blur-card: blur(12px) saturate(150%);
-  --glass-blur-liquid: blur(30px) saturate(195%);
-  --glass-border: rgba(9, 33, 41, 0.085);
-  --glass-border-strong: rgba(9, 33, 41, 0.16);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(9, 33, 41, 0.035);
-  --glass-shadow: 0 2px 4px rgba(9, 33, 41, 0.03), 0 12px 28px rgba(11, 88, 91, 0.07), 0 24px 52px rgba(9, 33, 41, 0.055);
-  --glass-shadow-soft: 0 1px 2px rgba(9, 33, 41, 0.03), 0 8px 20px rgba(11, 88, 91, 0.048);
+  --glass-border: var(--border-hairline);
+  --glass-border-strong: var(--border-hairline-strong);
+  --glass-highlight: var(--specular-rim);
+  --glass-shadow: var(--shadow-convex);
+  --glass-shadow-soft: var(--shadow-convex-sm);
 
   /* Concentric Double-Bevel System (n = 4px · R_outer = R_inner + pad) */
   --bevel-pad: 8px;
+  --bevel-pad-xl: 8px;
+  --bevel-pad-sm: 4px;
+  --track-pad: 4px;
   --bevel-bg: rgba(9, 33, 41, 0.032);
   --bevel-border: rgba(9, 33, 41, 0.075);
 
-  /* 10% — Single Primary Interactive Accent (Petrol Teal) */
+  /* ------------------------------------------------------------------------
+     6. 10% — Single Primary Interactive Accent (Petrol Teal) & Control Anchors
+     ------------------------------------------------------------------------ */
   --teal: #0B585B;
   --teal-bright: #127B7E;
   --teal-deep: #073438;
   --teal-soft: rgba(11, 88, 91, 0.085);
 
-  /* Semantic-Only Tokens (Never Decorative Competing Accents) */
+  /* Active Control Pairs (Petrol 8.20:1 AAA · Obsidian Petrol Ink 16.33:1 AAA) */
+  --control-active-bg: var(--teal);
+  --control-active-text: #FFFFFF;
+  --control-ink-bg: var(--bg-deep);
+  --control-ink-text: #FCFDFC;
+  --control-thumb-bg: #FFFFFF;
+  --control-thumb-shadow:
+    var(--specular-rim),
+    0.5px 2px 5px rgba(9, 33, 41, 0.11),
+    1px 4px 10px rgba(11, 88, 91, 0.08);
+
+  /* Semantic-Only Tokens (Never Decorative Competing Accents · Directional Shadows) */
   --acid: #C4F052;
   --acid-bright: #DAFF75;
   --acid-deep: #2E4700;
   --acid-ink: #092129;
   --acid-soft: rgba(196, 240, 82, 0.22);
-  --acid-glow: 0 8px 20px rgba(154, 212, 34, 0.22);
+  --acid-glow: 1px 2px 4px rgba(9, 33, 41, 0.08), 2px 10px 22px rgba(46, 71, 0, 0.14);
 
   --coral: #D9551E;
   --coral-bright: #EA662E;
   --coral-deep: #9A370F;
   --coral-soft: rgba(217, 85, 30, 0.10);
-  --coral-glow: 0 8px 20px rgba(217, 85, 30, 0.20);
+  --coral-glow: 1px 2px 4px rgba(9, 33, 41, 0.09), 2px 10px 22px rgba(154, 55, 15, 0.18);
 
   --aqua: #0D9D9C;
   --aqua-soft: rgba(13, 157, 156, 0.09);
@@ -58,37 +217,140 @@
   --danger: #DC2626;
   --danger-soft: rgba(220, 38, 38, 0.10);
 
-  /* High-Contrast Daylight Ink (WCAG AA/AAA) */
+  /* High-Contrast Daylight Ink (WCAG 2.2 AA/AAA on Alabaster & Recessed Wells) */
   --text-primary: #092129;
   --text-secondary: #314C57;
   --text-muted: #56707B;
+  --text-tertiary: var(--text-muted);
 
   /* Editorial & UI Typography */
   --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Concentric Geometric Radii (n = 4px grid) */
+  /* ------------------------------------------------------------------------
+     7. Radios Concéntricos Exactos (n = 4px · R_inner = max(4px, R_outer - pad))
+     ------------------------------------------------------------------------ */
+  --radius-grid: 4px;
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 12px;
   --radius-sm: 8px;
   --radius-pill: 999px;
 
-  /* Touch & Accessibility Invariants */
+  --radius-shell-xl: var(--radius-xl);
+  --radius-inner-xl: max(4px, calc(var(--radius-shell-xl) - var(--bevel-pad-xl))); /* 20px */
+
+  --radius-shell-lg: var(--radius-lg);
+  --radius-inner-lg: max(4px, calc(var(--radius-shell-lg) - var(--bevel-pad))); /* 12px */
+
+  --radius-shell-md: 16px;
+  --radius-inner-md: max(4px, calc(var(--radius-shell-md) - var(--bevel-pad-sm))); /* 12px */
+
+  --radius-shell-sm: var(--radius-md);
+  --radius-inner-sm: max(4px, calc(var(--radius-shell-sm) - var(--bevel-pad-sm))); /* 8px */
+
+  --radius-track: 16px;
+  --radius-track-inner: max(4px, calc(var(--radius-track) - var(--track-pad))); /* 12px */
+
+  /* WebAtelier v2.7.0 Canonical Concentric Aliases */
+  --radius-outer: var(--radius-shell-xl);
+  --radius-card-pad: var(--bevel-pad);
+  --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad))); /* 20px */
+
+  /* ------------------------------------------------------------------------
+     8. Touch, 10-Foot TV UI & WCAG 2.2 AA Accessibility Invariants
+     ------------------------------------------------------------------------ */
   --tap-min: 44px;
   --input-font-min: 1rem;
   --focus-ring: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--teal);
-  --focus-ring-tv: 0 0 0 4px #FFFFFF, 0 0 0 8px var(--teal), 0 12px 28px rgba(11, 88, 91, 0.28);
+  --focus-ring-tv: 0 0 0 4px #FFFFFF, 0 0 0 8px var(--teal), 2px 12px 28px rgba(11, 88, 91, 0.24);
 
-  /* Spacing Rhythm */
+  /* ------------------------------------------------------------------------
+     9. Espaciado Gestalt (gap_interno < gap_externo · >= 2:1) & Óptica
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  --gap-inner-tight: var(--space-2); /* 8px  — micro-cluster */
+  --gap-inner: var(--space-3);       /* 12px — sibling controls */
+  --gap-outer: var(--space-6);       /* 24px — distinct groups (2:1 Gestalt ratio) */
+  --gap-section: var(--space-7);     /* 28px — section header to content */
+  --bento-gap: 18px;
+  --bento-gap-mobile: 12px;
+
+  /* Legacy Spacing Rhythm Preserved */
   --space-xs: 0.375rem;
   --space-sm: 0.75rem;
   --space-md: 1.25rem;
   --space-lg: 2rem;
   --space-xl: clamp(2.5rem, 4.5vw, 3.75rem);
 
+  /* Optical Centering Offsets for Asymmetric Icons */
+  --optical-play-x: 1.5px;
+  --optical-chevron-x: 1px;
+  --optical-arrow-x: 0.5px;
+  --optical-arrow-y: -0.5px;
+
   /* Motion Curves */
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple-spring: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --ease-tactile: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 160ms;
   --dur-med: 240ms;
+  --dur-slow: 360ms;
 }
+
+/* Progressive Perceptual Color Calibration (OKLCH with Mandatory sRGB Fallback Above) */
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --bg-canvas: oklch(0.9930 0.0017 145.56);
+    --bg-soft: oklch(0.9728 0.0044 179.74);
+    --bg-surface-recessed: oklch(0.9631 0.0055 183.03);
+    --bg-deep: oklch(0.2330 0.0333 222.97);
+    --teal: oklch(0.4198 0.0679 199.10);
+    --teal-bright: oklch(0.5308 0.0864 197.99);
+    --teal-deep: oklch(0.2982 0.0465 203.95);
+    --text-primary: oklch(0.2330 0.0333 222.97);
+    --text-secondary: oklch(0.3995 0.0375 225.49);
+    --text-muted: oklch(0.5287 0.0350 225.69);
+  }
+}
+
+/* Graceful Solid Surface Fallback for Reduced Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --bg-surface: #FFFFFF;
+    --bg-surface-elevated: #FFFFFF;
+    --bg-surface-warm: #FCFAF5;
+    --bg-surface-petrol: #092129;
+    --glass-layer-alabaster: #FCFDFC;
+    --glass-layer-elevated: #FFFFFF;
+    --glass-layer-petrol: #092129;
+    --glass-surface-card: #FFFFFF;
+    --glass-surface-floating: #FFFFFF;
+    --glass-surface-petrol: #092129;
+    --glass-bg: #FFFFFF;
+    --glass-bg-hover: #FFFFFF;
+    --glass-bg-strong: #FFFFFF;
+    --glass-bg-subtle: #F3F7F6;
+    --glass-blur: none;
+    --glass-blur-card: none;
+    --glass-blur-liquid: none;
+  }
+}
+
+/* Motion Token Guard */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-med: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}
+
