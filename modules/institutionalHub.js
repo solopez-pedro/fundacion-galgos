@@ -4,7 +4,28 @@ import { SVGS } from '../assets/svgs.js';
 import { store } from '../core/store.js';
 import { submitToFormBridge } from '../core/formBridge.js';
 import { getLang, pick } from '../core/i18n.js';
-import { openOverlay, closeOverlay, showToast } from '../core/ui.js';
+import { openOverlay, closeOverlay, showToast, bindClickableRowKeyboard } from '../core/ui.js';
+
+const CLINIC_REGION_IDS = ['valpo', 'rm', 'ohiggins', 'maule'];
+
+function localizeDocCat(cat, lang) {
+  const map = {
+    care: { en: 'Care', es: 'Cuidado' },
+    legal: { en: 'Legal', es: 'Legal' },
+    transparency: { en: 'Transparency', es: 'Transparencia' }
+  };
+  return map[cat]?.[lang] || cat;
+}
+
+function localizeClinicBadge(badge, lang) {
+  const map = {
+    '24/7': { en: '24/7', es: '24/7' },
+    Partner: { en: 'Partner', es: 'Aliado' },
+    Hub: { en: 'Hub', es: 'Hub' },
+    Urgent: { en: 'Urgent', es: 'Urgencia' }
+  };
+  return map[badge]?.[lang] || badge;
+}
 
 function openDocReader(docId) {
   const doc = INSTITUTIONAL.documents.find(d => d.id === docId);
@@ -15,12 +36,16 @@ function openDocReader(docId) {
 
   const title = pick(doc.title);
   const content = pick(doc.content);
+  const catLabel = localizeDocCat(doc.cat, lang);
+  const headerTag = doc.cat === 'legal'
+    ? `<span class="status-chip">${catLabel} · Ley 21.020</span>`
+    : `<span class="section-kicker">${catLabel} · Fundación Galgos Chile</span>`;
 
   body.innerHTML = `
-    <span class="badge-pill teal">${doc.cat.toUpperCase()} · Fundación Galgos Chile</span>
-    <h2 style="font-size:1.5rem; margin:10px 0 12px;">${title}</h2>
+    ${headerTag}
+    <h2 style="font-size:1.5rem; margin:8px 0 12px;">${title}</h2>
     <pre class="doc-pre">${content}</pre>
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;">
+    <div class="flex-between flex-wrap gap-sm mt-md">
       <span class="micro-label">galgos.cl · Ley 21.020</span>
       <button type="button" class="btn btn-primary btn-sm" id="dlDocTxtBtn">
         ${lang === 'es' ? 'Descargar Documento (.txt) ↓' : 'Download Document (.txt) ↓'}
@@ -54,13 +79,13 @@ export function renderInstitutionalHub() {
       <div class="origin-layout">
         <div style="display:flex; justify-content:center;">${SVGS.merlinEmblem}</div>
         <div>
-          <span class="micro-label" style="color:var(--teal);">${pick(o.eyebrow)}</span>
+          <span class="micro-label text-teal">${pick(o.eyebrow)}</span>
           <h3 style="font-size:1.5rem; margin:6px 0 8px;">${pick(o.title)}</h3>
-          <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:16px;">${pick(o.body)}</p>
+          <p class="text-sm text-secondary mb-md">${pick(o.body)}</p>
           <div class="origin-stats">
             ${o.highlights.map(h => `
               <div class="origin-stat">
-                <strong>${h.stat}</strong>
+                <strong class="tabular-nums">${h.stat}</strong>
                 <span>${pick(h.label)}</span>
               </div>
             `).join('')}
@@ -75,26 +100,53 @@ export function renderInstitutionalHub() {
   if (tlEl) {
     tlEl.innerHTML = INSTITUTIONAL.timeline.map(item => `
       <div class="timeline-card">
-        <span class="badge-pill teal">${item.year}</span>
-        <h4 style="font-size:0.98rem; margin:8px 0 4px;">${pick(item.title)}</h4>
-        <p style="font-size:0.82rem; color:var(--text-secondary);">${pick(item.desc)}</p>
+        <span class="micro-label text-teal tabular-nums">${item.year}</span>
+        <h4 style="font-size:0.98rem; margin:6px 0 4px;">${pick(item.title)}</h4>
+        <p class="text-xs text-secondary">${pick(item.desc)}</p>
       </div>
     `).join('');
   }
 
-  // 1C. Sighthound-Safe Partner Vet Clinics
+  // 1C. Sighthound-Safe Partner Vet Clinics (Clickable Full Rows)
   const clinicsEl = document.getElementById('partnerClinicsGrid');
   if (clinicsEl) {
-    clinicsEl.innerHTML = INSTITUTIONAL.vetClinics.map(cl => `
-      <div class="clinic-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
-          <span class="micro-label" style="color:var(--teal);">${cl.city}</span>
-          <span class="badge-pill ${cl.badge === 'Urgent' ? 'coral' : 'aqua'}">${cl.badge}</span>
+    clinicsEl.innerHTML = INSTITUTIONAL.vetClinics.map((cl, idx) => {
+      const regionId = CLINIC_REGION_IDS[idx] || 'ohiggins';
+      const isSelected = s.selectedRegionId === regionId;
+      const isUrgent = cl.badge === 'Urgent';
+      const badgeText = localizeClinicBadge(cl.badge, lang);
+      return `
+        <div class="clinic-card clickable-row ${isSelected ? 'active' : ''}" role="button" tabindex="0"
+             data-clinic-region="${regionId}" data-clinic-idx="${idx}"
+             aria-label="${cl.name} — ${cl.city}">
+          <div class="flex-1" style="min-width:0;">
+            <div class="flex-between gap-xs mb-xs">
+              <span class="micro-label text-teal">${cl.city}</span>
+              ${isUrgent
+                ? `<span class="status-chip">${badgeText}</span>`
+                : `<span class="micro-label">${badgeText}</span>`}
+            </div>
+            <strong style="font-size:0.96rem; display:block; margin-bottom:3px;">${cl.name}</strong>
+            <small class="text-xs text-secondary">${pick(cl.specialty)}</small>
+          </div>
+          <span class="row-chevron" aria-hidden="true">›</span>
         </div>
-        <strong style="font-size:0.96rem; display:block; margin-bottom:4px;">${cl.name}</strong>
-        <small style="color:var(--text-secondary); font-size:0.8rem;">${pick(cl.specialty)}</small>
-      </div>
-    `).join('');
+      `;
+    }).join('');
+
+    clinicsEl.querySelectorAll('[data-clinic-region]').forEach(row => {
+      const activateClinic = () => {
+        const regionId = row.dataset.clinicRegion;
+        const cl = INSTITUTIONAL.vetClinics[Number(row.dataset.clinicIdx)];
+        store.update(st => { st.selectedRegionId = regionId; });
+        document.getElementById('map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (cl) {
+          showToast(`${cl.name} (${cl.city}) · ${pick(cl.specialty)}`);
+        }
+      };
+      row.addEventListener('click', activateClinic);
+      bindClickableRowKeyboard(row, activateClinic);
+    });
   }
 
   // 2. 4-Step Fiscalía RUC Stepper
@@ -104,14 +156,16 @@ export function renderInstitutionalHub() {
       <div class="ruc-step">
         <span class="ruc-num">${st.step}</span>
         <h4 style="font-size:0.98rem; margin:8px 0 4px;">${pick(st.title)}</h4>
-        <p style="font-size:0.82rem; color:var(--text-secondary);">${pick(st.desc)}</p>
+        <p class="text-xs text-secondary">${pick(st.desc)}</p>
       </div>
     `).join('');
   }
 
-  // 3. 6 Official Documents Filter & Cards
+  // 3. 6 Official Documents Filter & Full Clickable Rows
   document.querySelectorAll('[data-doc-filter]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.docFilter === s.docFilter);
+    const active = btn.dataset.docFilter === s.docFilter;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 
   const docsGrid = document.getElementById('institutionalDocsGrid');
@@ -120,21 +174,28 @@ export function renderInstitutionalHub() {
       ? INSTITUTIONAL.documents
       : INSTITUTIONAL.documents.filter(d => d.cat === s.docFilter);
 
-    docsGrid.innerHTML = list.map(d => `
-      <article class="glass-card interactive doc-card" data-open-doc="${d.id}">
-        <div>
-          <span class="badge-pill ${d.cat === 'legal' ? 'coral' : d.cat === 'transparency' ? 'acid' : 'teal'}">${d.cat}</span>
-          <h4 style="font-size:1.02rem; margin:10px 0 6px;">${pick(d.title)}</h4>
-          <p style="font-size:0.82rem; color:var(--text-secondary);">${pick(d.summary)}</p>
-        </div>
-        <div style="font-size:0.8rem; font-weight:700; color:var(--teal); margin-top:12px;">
-          ${lang === 'es' ? 'Leer y Descargar →' : 'Read & Download →'}
-        </div>
-      </article>
-    `).join('');
+    docsGrid.innerHTML = list.map(d => {
+      const isLegalException = d.cat === 'legal';
+      const catLabel = localizeDocCat(d.cat, lang);
+      return `
+        <article class="glass-card interactive doc-card clickable-row" role="button" tabindex="0"
+                 data-open-doc="${d.id}" aria-label="${pick(d.title)}">
+          <div class="flex-1" style="min-width:0;">
+            ${isLegalException
+              ? `<span class="status-chip">Ley 21.020 · ${catLabel}</span>`
+              : `<span class="micro-label text-teal">${catLabel}</span>`}
+            <h4 style="font-size:1.02rem; margin:8px 0 6px;">${pick(d.title)}</h4>
+            <p class="text-xs text-secondary">${pick(d.summary)}</p>
+          </div>
+          <span class="row-chevron" aria-hidden="true">›</span>
+        </article>
+      `;
+    }).join('');
 
     docsGrid.querySelectorAll('[data-open-doc]').forEach(card => {
-      card.addEventListener('click', () => openDocReader(card.dataset.openDoc));
+      const openDoc = () => openDocReader(card.dataset.openDoc);
+      card.addEventListener('click', openDoc);
+      bindClickableRowKeyboard(card, openDoc);
     });
   }
 
@@ -143,23 +204,23 @@ export function renderInstitutionalHub() {
   if (logEl) {
     const entries = [
       ...s.submissions.alerts.map(a => ({
-        badge: 'RUC Alert', tone: 'danger',
+        badge: lang === 'es' ? 'Alerta RUC' : 'RUC Alert', isException: true, tone: 'danger',
         title: `${a.loc}${a.ruc ? ' · RUC ' + a.ruc : ''}`,
         detail: a.details, meta: a.id
       })),
       ...s.submissions.fosters.map(f => ({
-        badge: lang === 'es' ? 'Temporal $0' : '$0 Foster', tone: 'coral',
+        badge: lang === 'es' ? 'Temporal $0' : '$0 Foster', isException: false, tone: 'coral',
         title: f.name, detail: f.track, meta: f.date
       })),
       ...s.submissions.adoptions.map(ad => ({
-        badge: lang === 'es' ? 'Adopción' : 'Adoption', tone: 'aqua',
+        badge: lang === 'es' ? 'Adopción' : 'Adoption', isException: false, tone: 'aqua',
         title: `${ad.name} → ${ad.dog}`, detail: `${ad.home} · Ley 21.020 ✓`, meta: ad.date
       }))
     ];
 
     if (!entries.length) {
       logEl.innerHTML = `
-        <div style="font-size:0.84rem; color:var(--text-muted); padding:10px 4px;">
+        <div class="text-sm text-muted" style="padding:10px 4px;">
           ${lang === 'es'
             ? 'Aún no hay envíos en esta sesión. Prueba reportar una Alerta RUC, postular a Temporal $0 o Adopción para ver el registro aparecer aquí en vivo.'
             : 'No submissions yet this session. Try submitting a RUC Alert, $0 Foster, or Adoption application to inspect live transparent logging here.'}
@@ -168,11 +229,13 @@ export function renderInstitutionalHub() {
     } else {
       logEl.innerHTML = entries.map(en => `
         <div class="ledger-row">
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <span class="badge-pill ${en.tone}">${en.badge}</span>
-            <strong style="font-size:0.88rem;">${en.title}</strong>
+          <div class="flex-row flex-wrap gap-xs">
+            ${en.isException
+              ? `<span class="status-chip">${en.badge}</span>`
+              : `<span class="micro-label text-teal">${en.badge}</span>`}
+            <strong class="text-sm">${en.title}</strong>
           </div>
-          <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">${en.detail} · <span class="micro-label">${en.meta}</span></div>
+          <div class="text-xs text-secondary mt-xs">${en.detail} · <span class="micro-label">${en.meta}</span></div>
         </div>
       `).join('');
     }

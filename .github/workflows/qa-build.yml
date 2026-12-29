@@ -1,8 +1,8 @@
-name: OMEGA QA & WebAtelier Anti-AI Gate
+name: OMEGA v5.0 QA & WebAtelier v3.1.0 Gate
 
 on:
   push:
-    branches: [ main, v4-atelier ]
+    branches: [ main, v4-atelier, 'feat/**' ]
   pull_request:
     branches: [ main, v4-atelier ]
 
@@ -18,16 +18,26 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Setup Node.js (JS syntax, Anti-AI & 18D QA audit)
+      - name: Setup Node.js (JS syntax, Anti-AI v3.1 & 18D QA audit)
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Run build_portable.py & Bundle QA Gate
-        run: python build_portable.py
+        run: python3 build_portable.py
 
-      - name: Run WebAtelier Anti-AI & Screen Hygiene Audit (W8-W9)
+      - name: Verify JS syntax across all modules and scripts
+        run: |
+          set -euo pipefail
+          for f in main.js core/*.js data/*.js assets/*.js modules/*.js scripts/*.js; do
+            if [ -f "$f" ]; then
+              node --check "$f"
+            fi
+          done
+          echo "All JS modules and audit scripts passed node --check."
+
+      - name: Run WebAtelier v3.1.0 Anti-AI & Optical Craft Audit (W8-W9)
         run: node scripts/anti-ai-dom-auditor.js
 
-      - name: Run WebAtelier 18-Dimension Final Validation Gate (W10)
+      - name: Run WebAtelier v3.1.0 18-Dimension Final Validation Gate (W10)
         run: node scripts/validate-18d.js

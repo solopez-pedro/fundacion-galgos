@@ -146,6 +146,14 @@ def build():
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
 
+    # Inline favicon SVG so dist/index.html is 100% self-contained with zero 404s
+    favicon_path = ROOT / "assets" / "favicon.svg"
+    if favicon_path.exists():
+        from urllib.parse import quote
+        svg_raw = " ".join(favicon_path.read_text(encoding="utf-8").split())
+        data_uri = f"data:image/svg+xml,{quote(svg_raw, safe='')}"
+        html = html.replace('href="./assets/favicon.svg"', f'href="{data_uri}"')
+
     css_bundle = "\n\n".join(
         f"/* --- {p} --- */\n" + (ROOT / p).read_text(encoding="utf-8")
         for p in CSS_ORDER
@@ -179,7 +187,7 @@ def build():
     out.write_text(html, encoding="utf-8")
 
     print("=" * 56)
-    print(f"OMEGA v4.0-atelier Build Complete -> {out} ({out.stat().st_size:,} bytes)")
+    print(f"OMEGA v5.0-atelier-3.1 Build Complete -> {out} ({out.stat().st_size:,} bytes)")
     print(f"  [QA] Modules bundled : {len(JS_ORDER)} JS + {len(CSS_ORDER)} CSS")
     print(f"  [QA] JS syntax check : {syntax_msg}")
     print(f"  [QA] Symbol clashes  : {len(collisions)}")

@@ -1,7 +1,7 @@
 import { COMMERCE } from '../data/commerce.js';
 import { store } from '../core/store.js';
 import { getLang, pick } from '../core/i18n.js';
-import { formatCLP, formatCompactCLP } from '../core/ui.js';
+import { formatCLP, formatCompactCLP, bindClickableRowKeyboard } from '../core/ui.js';
 import { computeMonthlyRevenue } from '../core/pitchMode.js';
 
 function buildDonutInto(slicesId, legendId, pctId, lblId, totalRev, selectedIdx) {
@@ -30,16 +30,22 @@ function buildDonutInto(slicesId, legendId, pctId, lblId, totalRev, selectedIdx)
     slicesEl.appendChild(circle);
     offset += dash;
 
+    const isSelected = idx === selectedIdx;
     const row = document.createElement('div');
-    row.className = 'legend-row' + (idx === selectedIdx ? ' active' : '');
+    row.className = 'legend-row' + (isSelected ? ' active' : '');
+    row.setAttribute('role', 'button');
+    row.setAttribute('tabindex', '0');
+    row.setAttribute('aria-pressed', String(isSelected));
     row.innerHTML = `
-      <span style="display:flex; align-items:center; gap:9px;">
-        <span class="dot" style="background:${item.color}"></span>
+      <span class="flex-row gap-xs">
+        <span class="dot" data-dot-tone="${item.id}"></span>
         <span>${pick(item.label)} (${item.pct}%)</span>
       </span>
-      <strong style="color:var(--text-primary);">${formatCLP(totalRev * item.pct / 100)}</strong>
+      <strong class="tabular-nums" style="color:var(--text-primary);">${formatCLP(totalRev * item.pct / 100)}</strong>
     `;
-    row.addEventListener('click', () => { store.update(st => { st.selectedDonutIdx = idx; }); });
+    const selectSlice = () => { store.update(st => { st.selectedDonutIdx = idx; }); };
+    row.addEventListener('click', selectSlice);
+    bindClickableRowKeyboard(row, selectSlice);
     legendEl.appendChild(row);
   });
 
@@ -112,10 +118,10 @@ export function renderExecutiveSimulator(container) {
         </div>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-glass btn-sm" data-pm-preset="85">${lang === 'es' ? 'Base (85)' : 'Baseline (85)'}</button>
-        <button type="button" class="btn btn-glass btn-sm" data-pm-preset="128">+50% (128)</button>
-        <button type="button" class="btn btn-glass btn-sm" data-pm-preset="210">100% Vet (210)</button>
-        <button type="button" class="btn btn-acid btn-sm" data-pm-preset="380">${lang === 'es' ? 'Meta 12m (380)' : '12m Goal (380)'}</button>
+        <button type="button" class="btn btn-glass btn-sm" data-pm-preset="85" aria-pressed="${subs === 85}">${lang === 'es' ? 'Base (85)' : 'Baseline (85)'}</button>
+        <button type="button" class="btn btn-glass btn-sm" data-pm-preset="128" aria-pressed="${subs === 128}">+50% (128)</button>
+        <button type="button" class="btn btn-glass btn-sm" data-pm-preset="210" aria-pressed="${subs === 210}">100% Vet (210)</button>
+        <button type="button" class="btn btn-acid btn-sm" data-pm-preset="380" aria-pressed="${subs === 380}">${lang === 'es' ? 'Meta 12m (380)' : '12m Goal (380)'}</button>
       </div>
     </div>
 

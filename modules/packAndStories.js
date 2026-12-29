@@ -20,7 +20,9 @@ export function renderPackAndStories() {
   const lang = getLang();
 
   document.querySelectorAll('[data-pack-filter]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.packFilter === s.packFilter);
+    const active = btn.dataset.packFilter === s.packFilter;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 
   const packGrid = document.getElementById('packCardsGrid');
@@ -30,26 +32,28 @@ export function renderPackAndStories() {
 
     packGrid.innerHTML = list.map(d => {
       const isSelected = s.selectedDogName === d.name;
+      const isUrgentException = d.category === 'rehab' || d.category === 'foster';
       return `
         <article class="glass-card interactive dog-card">
           <div class="dog-visual">
-            <span class="badge-pill ${d.badgeTone} dog-status-badge">${pick(d.status)}</span>
+            ${isUrgentException ? `<span class="status-chip dog-status-badge">${pick(d.status)}</span>` : ''}
             ${SVGS.packDogPortrait(d.id)}
           </div>
           <div class="dog-content">
             <div>
+              ${!isUrgentException ? `<span class="micro-label text-teal" style="display:block; margin-bottom:2px;">${pick(d.status)}</span>` : ''}
               <h3 style="font-size:1.12rem;">${d.name}</h3>
-              <div class="micro-label" style="color:var(--teal); margin:4px 0 8px;">${pick(d.age)}</div>
-              <p style="font-size:0.84rem; color:var(--text-secondary);">${pick(d.story)}</p>
+              <div class="micro-label text-teal" style="margin:4px 0 8px;">${pick(d.age)}</div>
+              <p class="text-sm text-secondary">${pick(d.story)}</p>
             </div>
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700;">
-                <span style="color:var(--text-muted);">${lang === 'es' ? 'Meta Vet' : 'Vet Goal'}: ${formatCLP(d.goal)}</span>
-                <span style="color:var(--teal);">${d.pct}%</span>
+              <div class="flex-between text-xs tabular-nums" style="font-weight:700;">
+                <span class="text-muted">${lang === 'es' ? 'Meta Vet' : 'Vet Goal'}: ${formatCLP(d.goal)}</span>
+                <span class="text-teal">${d.pct}%</span>
               </div>
               <div class="prog-track"><div class="prog-fill" style="width:${d.pct}%;"></div></div>
-              <div style="display:flex; gap:6px; margin-top:8px;">
-                <button type="button" class="btn ${isSelected ? 'btn-acid' : 'btn-primary'} btn-sm" style="flex:1;" data-sponsor-idx="${d.idx}">
+              <div class="flex-row gap-xs mt-xs">
+                <button type="button" class="btn ${isSelected ? 'btn-acid' : 'btn-primary'} btn-sm flex-1" data-sponsor-idx="${d.idx}">
                   ${isSelected ? (lang === 'es' ? 'En Tarjeta ✓' : 'On Card ✓') : `${lang === 'es' ? 'Apadrinar' : 'Sponsor'}`}
                 </button>
                 ${d.category === 'adoption' ? `<button type="button" class="btn btn-glass btn-sm" data-adopt-dog="${d.name}">${lang === 'es' ? 'Adoptar' : 'Adopt'}</button>` : ''}
@@ -80,7 +84,7 @@ export function renderPackAndStories() {
       <div class="journey-step">
         <span class="ruc-num">${st.step}</span>
         <h4 style="font-size:0.98rem; margin:8px 0 4px;">${pick(st.title)}</h4>
-        <p style="font-size:0.82rem; color:var(--text-secondary);">${pick(st.desc)}</p>
+        <p class="text-xs text-secondary">${pick(st.desc)}</p>
       </div>
     `).join('');
   }
@@ -103,14 +107,14 @@ export function renderPackAndStories() {
     storiesGrid.innerHTML = visible.map(t => `
       <article class="story-card">
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-            <span class="badge-pill teal">${pick(t.tag)}</span>
-            <span class="micro-label">${t.year}</span>
+          <div class="flex-between gap-xs mb-xs">
+            <span class="micro-label text-teal">${pick(t.tag)}</span>
+            <span class="micro-label tabular-nums">${t.year}</span>
           </div>
           <h4 style="font-size:1.08rem; color:var(--text-primary); margin-bottom:6px;">${t.dog}</h4>
           <p class="story-quote">"${pick(t.note)}"</p>
         </div>
-        <div class="micro-label" style="color:var(--teal); padding-top:8px; border-top:1px solid var(--glass-border);">
+        <div class="micro-label text-teal divider-top">
           ${lang === 'es' ? 'Adoptado por' : 'Adopted by'} ${t.adopter} · galgos.cl
         </div>
       </article>

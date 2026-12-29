@@ -2,7 +2,7 @@ import { FOUNDATION } from '../data/foundation.js';
 import { SVGS } from '../assets/svgs.js';
 import { store } from '../core/store.js';
 import { getLang, pick } from '../core/i18n.js';
-import { openOverlay, showToast } from '../core/ui.js';
+import { openOverlay, showToast, bindClickableRowKeyboard } from '../core/ui.js';
 
 let _mgLastLang = null;
 
@@ -40,11 +40,14 @@ export function renderMapAndGuide() {
   const region = FOUNDATION.regions.find(r => r.id === s.selectedRegionId) || FOUNDATION.regions[2];
   const pillsEl = document.getElementById('regionPills');
   if (pillsEl) {
-    pillsEl.innerHTML = FOUNDATION.regions.map(r => `
-      <button type="button" class="pill-btn ${r.id === region.id ? 'active' : ''}" data-region-pill="${r.id}">
+    pillsEl.innerHTML = FOUNDATION.regions.map(r => {
+      const active = r.id === region.id;
+      return `
+      <button type="button" class="pill-btn ${active ? 'active' : ''}" data-region-pill="${r.id}" aria-pressed="${active}">
         ${r.short}
       </button>
-    `).join('');
+    `;
+    }).join('');
 
     pillsEl.querySelectorAll('[data-region-pill]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -56,7 +59,7 @@ export function renderMapAndGuide() {
   const badgeEl = document.getElementById('regionBadge');
   if (badgeEl) {
     badgeEl.textContent = pick(region.badge);
-    badgeEl.className = `badge-pill ${region.urgent ? 'coral' : 'teal'}`;
+    badgeEl.className = region.urgent ? 'status-chip' : 'section-kicker';
   }
   document.getElementById('regionTitle').textContent = pick(region.name);
   document.getElementById('regionDesc').textContent = pick(region.desc);
@@ -78,7 +81,9 @@ export function renderMapAndGuide() {
   const hIdx = s.selectedHotspotIdx;
   const h = FOUNDATION.anatomyHotspots[hIdx] || FOUNDATION.anatomyHotspots[0];
   document.querySelectorAll('[data-hotspot]').forEach(node => {
-    node.classList.toggle('active', Number(node.dataset.hotspot) === hIdx);
+    const active = Number(node.dataset.hotspot) === hIdx;
+    node.classList.toggle('active', active);
+    node.setAttribute('aria-pressed', String(active));
   });
 
   const infoEl = document.getElementById('anatomyReadout');
@@ -113,9 +118,11 @@ export function initMapAndGuide() {
   if (anatomySlot) {
     anatomySlot.innerHTML = SVGS.anatomy;
     anatomySlot.querySelectorAll('[data-hotspot]').forEach(node => {
-      node.addEventListener('click', () => {
+      const selectHotspot = () => {
         store.update(st => { st.selectedHotspotIdx = Number(node.dataset.hotspot); });
-      });
+      };
+      node.addEventListener('click', selectHotspot);
+      bindClickableRowKeyboard(node, selectHotspot);
     });
   }
 

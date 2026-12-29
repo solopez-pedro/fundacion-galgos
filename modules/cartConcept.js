@@ -10,7 +10,19 @@ import {
 import { store } from '../core/store.js';
 import { submitToFormBridge } from '../core/formBridge.js';
 import { getLang, pick } from '../core/i18n.js';
-import { formatCLP, openOverlay, closeOverlay, showToast } from '../core/ui.js';
+import { formatCLP, openOverlay, closeOverlay, onOverlayClose, showToast } from '../core/ui.js';
+
+let bagShowingReceipt = false;
+
+function showBagCartView() {
+  bagShowingReceipt = false;
+  document.getElementById('bagCartView')?.classList.remove('hidden');
+  const receiptEl = document.getElementById('bagReceiptView');
+  if (receiptEl) {
+    receiptEl.classList.add('hidden');
+    receiptEl.innerHTML = '';
+  }
+}
 
 export function addToCart(item) {
   store.update(st => {
@@ -133,12 +145,13 @@ function applyCouponCode(rawCode) {
   );
 }
 
-export function renderOrderReceiptModal() {
+export function renderInlineBagReceipt() {
   const s = store.get();
   const lang = getLang();
-  const body = document.getElementById('orderReceiptBody');
+  const cartView = document.getElementById('bagCartView');
+  const receiptView = document.getElementById('bagReceiptView');
   const r = s.lastOrderReceipt;
-  if (!body || !r) return;
+  if (!receiptView || !r) return;
 
   const nextRankMsg = r.nextRank
     ? (lang === 'es'
@@ -148,79 +161,92 @@ export function renderOrderReceiptModal() {
 
   const foodDays = Math.max(2, Math.round((r.netTotal * 0.45) / 1400));
 
-  body.innerHTML = `
-    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-      <span class="badge-pill acid">✓ ${r.synced ? (lang === 'es' ? 'Pedido Registrado en Planilla' : 'Order Synced Live') : (lang === 'es' ? 'Pedido Confirmado' : 'Order Confirmed')}</span>
-      <span class="badge-pill teal">#${r.orderId}</span>
-      ${r.leveledUp ? `<span class="badge-pill coral">★ ${lang === 'es' ? '¡Subiste de Rango!' : 'Rank Up!'}</span>` : ''}
+  cartView?.classList.add('hidden');
+  receiptView.classList.remove('hidden');
+
+  receiptView.innerHTML = `
+    <div class="flex-row flex-wrap gap-xs mb-sm">
+      <span class="status-chip">✓ ${r.synced ? (lang === 'es' ? 'Pedido Sincronizado en Google Sheets' : 'Order Synced to Google Sheets') : (lang === 'es' ? 'Pedido Confirmado (Cola Local)' : 'Order Confirmed (Local Queue)')}</span>
+      <span class="micro-label tabular-nums">#${r.orderId}</span>
+      ${r.leveledUp ? `<span class="status-chip">★ ${lang === 'es' ? '¡Subiste de Rango!' : 'Rank Up!'}</span>` : ''}
     </div>
 
-    <h2 style="font-size:1.55rem; margin-bottom:4px;">
+    <h3 class="heading-md mb-xs" tabindex="-1" id="bagReceiptHeading">
       ${lang === 'es' ? '¡Gracias por Apoyar a la Manada!' : 'Thank You for Supporting the Pack!'}
-    </h2>
-    <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:16px;">
+    </h3>
+    <p class="text-sm text-secondary mb-md">
       ${r.itemsSummary}
     </p>
 
     <div class="receipt-pts-hero">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="flex-between flex-wrap gap-sm">
         <div>
-          <span class="micro-label" style="color:var(--acid-bright);">${lang === 'es' ? 'Puntos Acreditados en tu Cuenta' : 'Points Credited to Your Account'}</span>
-          <strong class="display-font" style="display:block; font-size:2rem; color:#FFFFFF; margin-top:2px;">+${r.ptsEarned} ${pick(LOYALTY.currencyName)}</strong>
-          <small style="color:rgba(255,255,255,0.82); font-size:0.78rem;">
-            ${lang === 'es' ? `Multiplicador aplicado: ${r.mult}× · Nuevo saldo: ${r.newBalance} pts` : `Multiplier applied: ${r.mult}× · New balance: ${r.newBalance} pts`}
+          <span class="micro-label text-acid-bright">${lang === 'es' ? 'Puntos Acreditados en tu Cuenta' : 'Points Credited to Your Account'}</span>
+          <strong class="display-font tabular-nums" style="display:block; font-size:1.8rem; color:var(--text-inverse); margin-top:2px;">+${r.ptsEarned} ${pick(LOYALTY.currencyName)}</strong>
+          <small class="text-xs" style="color:var(--text-inverse);">
+            ${lang === 'es' ? `Multiplicador: ${r.mult}× · Nuevo saldo: ${r.newBalance} pts` : `Multiplier: ${r.mult}× · New balance: ${r.newBalance} pts`}
           </small>
         </div>
-        <div style="text-align:right;">
+        <div>
           <span class="wc-chip">${pick(r.rankName)}</span>
         </div>
       </div>
-      <div style="margin-top:12px;">
-        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:rgba(255,255,255,0.85); margin-bottom:5px;">
+      <div class="mt-sm">
+        <div class="flex-between text-xs mb-xs" style="color:var(--text-inverse);">
           <span>${lang === 'es' ? 'Progreso de Rango' : 'Rank Progress'}</span>
           <span>${nextRankMsg}</span>
         </div>
-        <div class="prog-track" style="background:rgba(255,255,255,0.20);">
+        <div class="prog-track prog-track--inverse">
           <div class="prog-fill" style="width:${r.rankPct}%; background:var(--acid);"></div>
         </div>
       </div>
     </div>
 
     <div class="receipt-breakdown">
-      <div class="receipt-row"><span>${lang === 'es' ? 'Subtotal' : 'Subtotal'}</span><strong>${formatCLP(r.subtotal)}</strong></div>
-      ${r.memberDiscount > 0 ? `<div class="receipt-row" style="color:var(--success);"><span>${lang === 'es' ? 'Descuento Socio (15% OFF)' : 'Guardian Member (15% OFF)'}</span><strong>-${formatCLP(r.memberDiscount)}</strong></div>` : ''}
-      ${r.couponDiscount > 0 ? `<div class="receipt-row" style="color:var(--teal);"><span>${lang === 'es' ? 'Cupón Puntos' : 'Points Coupon'} (${r.couponCode})</span><strong>-${formatCLP(r.couponDiscount)}</strong></div>` : ''}
+      <div class="receipt-row"><span>${lang === 'es' ? 'Subtotal' : 'Subtotal'}</span><strong class="tabular-nums">${formatCLP(r.subtotal)}</strong></div>
+      ${r.memberDiscount > 0 ? `<div class="receipt-row" style="color:var(--success-deep);"><span>${lang === 'es' ? 'Descuento Socio (15% OFF)' : 'Guardian Member (15% OFF)'}</span><strong class="tabular-nums">-${formatCLP(r.memberDiscount)}</strong></div>` : ''}
+      ${r.couponDiscount > 0 ? `<div class="receipt-row text-teal"><span>${lang === 'es' ? 'Cupón Puntos' : 'Points Coupon'} (${r.couponCode})</span><strong class="tabular-nums">-${formatCLP(r.couponDiscount)}</strong></div>` : ''}
       <div class="receipt-row receipt-total">
         <span>${lang === 'es' ? 'Total Neto Registrado' : 'Net Order Total'}</span>
-        <strong>${formatCLP(r.netTotal)}</strong>
+        <strong class="tabular-nums">${formatCLP(r.netTotal)}</strong>
       </div>
     </div>
 
     <div class="receipt-impact-note">
-      <strong style="color:var(--teal);">${lang === 'es' ? 'Impacto Directo Registrado:' : 'Direct Rescue Impact Logged:'}</strong>
+      <strong class="text-teal">${lang === 'es' ? 'Impacto Directo Registrado:' : 'Direct Rescue Impact Logged:'}</strong>
       ${lang === 'es'
         ? `Esta compra aporta aprox. <strong>${foodDays} días de alimento</strong> y suma <strong>+${r.units} unidad(es)</strong> a la campaña de verano.`
         : `This order funds approx. <strong>${foodDays} days of food</strong> and adds <strong>+${r.units} unit(s)</strong> to our summer campaign.`}
     </div>
 
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
-      <button type="button" class="btn btn-primary" style="flex:1;" id="rcOpenMemberLedgerBtn">
-        ${lang === 'es' ? 'Abrir mi Centro de Miembro →' : 'Open My Member Panel →'}
+    <div class="stack-grid-sm mt-md">
+      <button type="button" class="btn btn-primary w-full" id="rcOpenMemberLedgerBtn">
+        ${lang === 'es' ? 'Abrir Panel de Socio →' : 'Open Member Panel →'}
       </button>
-      <button type="button" class="btn btn-glass" id="rcContinueBtn">
-        ${lang === 'es' ? 'Seguir Explorando' : 'Keep Exploring'}
-      </button>
+      <div class="flex-row flex-wrap gap-xs">
+        <button type="button" class="btn btn-glass btn-sm flex-1" id="rcBackToBagBtn">
+          ${lang === 'es' ? '← Volver a la Bolsa' : '← Back to Bag'}
+        </button>
+        <button type="button" class="btn btn-glass btn-sm flex-1" id="rcContinueBtn">
+          ${lang === 'es' ? 'Seguir Explorando' : 'Keep Exploring'}
+        </button>
+      </div>
     </div>
   `;
 
+  document.getElementById('rcBackToBagBtn')?.addEventListener('click', () => {
+    showBagCartView();
+    renderCartConcept();
+  });
+
   document.getElementById('rcOpenMemberLedgerBtn')?.addEventListener('click', () => {
-    closeOverlay('orderReceiptModal');
+    showBagCartView();
     store.update(st => { st.loyalty.memberTab = 'ledger'; });
     openOverlay('memberModal');
   });
 
   document.getElementById('rcContinueBtn')?.addEventListener('click', () => {
-    closeOverlay('orderReceiptModal');
+    closeOverlay('bagDrawer');
   });
 }
 
@@ -246,17 +272,17 @@ export function renderCartConcept() {
 
   if (!s.cart.length) {
     itemsEl.innerHTML = `
-      <div style="text-align:center; padding:24px 14px; background:var(--bg-soft); border-radius:var(--radius-md); border:1px solid var(--glass-border);">
-        <p style="color:var(--text-secondary); font-size:0.9rem; font-weight:700;">
+      <div class="text-center" style="padding:24px 14px; background:var(--bg-soft); border-radius:var(--radius-md); border:1px solid var(--border-hairline);">
+        <p class="text-secondary text-sm" style="font-weight:700;">
           ${lang === 'es' ? 'Tu Bolsa de Rescate está vacía.' : 'Your Rescue Bag is empty.'}
         </p>
-        <p style="color:var(--text-muted); font-size:0.8rem; margin:6px 0 14px;">
+        <p class="text-muted text-xs mt-xs mb-sm">
           ${lang === 'es'
             ? 'Agrega equipamiento de la tienda o carga un pedido de ejemplo para probar la acumulación de puntos.'
             : 'Add boutique gear or load a sample order to demo live points accumulation.'}
         </p>
         <button type="button" class="btn btn-acid btn-sm" id="bagEmptyDemoBtn">
-          ${lang === 'es' ? '⚡ Llenar Carrito Demo ($31.800)' : '⚡ Load Demo Cart ($31.800)'}
+          ${lang === 'es' ? 'Llenar Carrito Demo ($31.800)' : 'Load Demo Cart ($31.800)'}
         </button>
       </div>
     `;
@@ -267,16 +293,16 @@ export function renderCartConcept() {
       const linePts = computeOrderPoints(s.memberDiscountActive ? Math.round(lineTotal * 0.85) : lineTotal, s).earned;
       return `
         <div class="bag-item-row">
-          <div style="flex:1; min-width:0;">
-            <strong style="font-size:0.86rem; display:block; color:var(--text-primary);">${item.name}</strong>
-            <small style="color:var(--text-muted);">
-              ${formatCLP(item.price)} ${lang === 'es' ? 'c/u' : 'each'} · <span style="color:var(--teal); font-weight:700;">+${linePts} pts</span>
+          <div class="flex-1" style="min-width:0;">
+            <strong class="text-sm" style="display:block; color:var(--text-primary);">${item.name}</strong>
+            <small class="text-muted tabular-nums">
+              ${formatCLP(item.price)} ${lang === 'es' ? 'c/u' : 'each'} · <span class="text-teal" style="font-weight:700;">+${linePts} pts</span>
             </small>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="qty-btn" data-qty-idx="${idx}" data-qty-delta="-1" aria-label="Decrease quantity">−</button>
-            <strong style="min-width:18px; text-align:center; font-size:0.88rem;">${item.qty}</strong>
-            <button type="button" class="qty-btn" data-qty-idx="${idx}" data-qty-delta="1" aria-label="Increase quantity">+</button>
+          <div class="flex-row gap-xs">
+            <button type="button" class="qty-btn" data-qty-idx="${idx}" data-qty-delta="-1" aria-label="${lang === 'es' ? 'Disminuir cantidad' : 'Decrease quantity'}">−</button>
+            <strong class="tabular-nums text-center text-sm" style="min-width:18px;">${item.qty}</strong>
+            <button type="button" class="qty-btn" data-qty-idx="${idx}" data-qty-delta="1" aria-label="${lang === 'es' ? 'Aumentar cantidad' : 'Increase quantity'}">+</button>
           </div>
         </div>
       `;
@@ -300,12 +326,12 @@ export function renderCartConcept() {
       ptsEl.style.display = 'flex';
       ptsEl.innerHTML = `
         <div>
-          <span class="micro-label" style="color:var(--teal); display:block;">${lang === 'es' ? 'Recompensa de esta Compra' : 'Points From This Order'}</span>
-          <strong style="font-size:0.96rem; color:var(--text-primary);">
+          <span class="micro-label text-teal" style="display:block;">${lang === 'es' ? 'Recompensa de esta Compra' : 'Points From This Order'}</span>
+          <strong class="tabular-nums" style="font-size:0.96rem; color:var(--text-primary);">
             ${lang === 'es' ? `Ganarás +${summary.ptsInfo.earned} Puntos Galgo` : `You will earn +${summary.ptsInfo.earned} Galgo Points`}
           </strong>
         </div>
-        <span class="badge-pill acid">${summary.ptsInfo.mult}× · ${tierLabel.split(' ')[0]}</span>
+        <span class="micro-label text-teal tabular-nums">${summary.ptsInfo.mult}× · ${tierLabel.split(' ')[0]}</span>
       `;
     } else {
       ptsEl.style.display = 'none';
@@ -319,42 +345,42 @@ export function renderCartConcept() {
       const chipsHtml = unused.length
         ? `<div class="coupon-chips-row">
             ${unused.map(c => {
-              const active = summary.couponObj && summary.couponObj.code === c.code;
+              const active = Boolean(summary.couponObj && summary.couponObj.code === c.code);
               return `
-                <button type="button" class="coupon-chip ${active ? 'active' : ''}" data-toggle-coupon="${c.code}">
+                <button type="button" class="coupon-chip ${active ? 'active' : ''}" data-toggle-coupon="${c.code}" aria-pressed="${active}">
                   ${active ? '✓ ' : ''}${c.code} (-${formatCLP(c.amountCLP)})
                 </button>
               `;
             }).join('')}
           </div>`
-        : `<div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px;">
+        : `<div class="text-xs text-muted mb-xs">
             ${lang === 'es'
               ? `Sin cupones activos. Canjea ${couponCostPts} pts en tu Panel o carga Socio Demo.`
               : `No active coupons yet. Redeem ${couponCostPts} pts in Member Panel or load Demo Member.`}
           </div>`;
 
       const guardrailNotice = (summary.couponObj && !summary.couponEligible)
-        ? `<div style="font-size:0.74rem; color:var(--coral-deep); font-weight:600; margin-top:6px;">
+        ? `<div class="text-xs text-coral mt-xs" style="font-weight:600;">
             ${lang === 'es'
               ? `⚠ Cupón ${summary.couponObj.code} requiere compra mínima de ${formatCLP(summary.minOrderCLP)} (faltan ${formatCLP(summary.couponMissingCLP)}).`
               : `⚠ Coupon ${summary.couponObj.code} requires a ${formatCLP(summary.minOrderCLP)} min. order (${formatCLP(summary.couponMissingCLP)} more needed).`}
           </div>`
-        : `<div style="font-size:0.71rem; color:var(--text-muted); margin-top:6px;">
+        : `<div class="text-xs text-muted mt-xs">
             ${lang === 'es'
               ? `Resguardo de margen: máx. 1 cupón por pedido · mínimo ${formatCLP(summary.minOrderCLP)}.`
               : `Margin guardrail: max 1 coupon per order · ${formatCLP(summary.minOrderCLP)} min. subtotal.`}
           </div>`;
 
       couponZone.innerHTML = `
-        <span class="micro-label" style="color:var(--teal); display:block; margin-bottom:6px;">
+        <label for="bagCouponInput" class="micro-label text-teal mb-xs" style="display:block;">
           ${lang === 'es' ? 'Cupones de Puntos Galgo' : 'Galgo Points Coupons'}
-        </span>
+        </label>
         ${chipsHtml}
-        <form id="bagCouponForm" style="display:flex; gap:6px; margin-top:6px;">
+        <form id="bagCouponForm" class="flex-row gap-xs mt-xs">
           <input id="bagCouponInput" type="text" value="${summary.couponObj ? summary.couponObj.code : ''}"
                  placeholder="${lang === 'es' ? 'Código (ej. GALGO3K-DEMO)' : 'Code (e.g. GALGO3K-DEMO)'}"
-                 style="flex:1; padding:8px 10px; font-size:16px; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF;" />
-          <button type="submit" class="btn btn-glass btn-sm" style="min-height:44px; padding:4px 12px; font-size:0.78rem;">
+                 class="bag-coupon-input flex-1" />
+          <button type="submit" class="btn btn-glass btn-sm">
             ${lang === 'es' ? 'Aplicar' : 'Apply'}
           </button>
         </form>
@@ -384,14 +410,14 @@ export function renderCartConcept() {
       nudgeEl.style.display = 'block';
       nudgeEl.innerHTML = lang === 'es'
         ? `<div>Con <strong>Guardián ($12k/mes)</strong> ahorras <strong>${formatCLP(summary.guardDisc)}</strong> hoy y ganas <strong>+${summary.guardPts} pts (1.5×)</strong> <small>(+${summary.extraPtsWithGuardian} pts extra)</small>.</div>
-           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+           <div class="flex-row flex-wrap gap-sm mt-xs">
              <button type="button" class="link-btn" style="margin-left:0;" id="bagUnlockBtn">Activar Guardián →</button>
-             <button type="button" class="link-btn" id="bagLoadDemoMemberBtn">⚡ Simular Socio Guardián</button>
+             <button type="button" class="link-btn" id="bagLoadDemoMemberBtn">Simular Socio Guardián</button>
            </div>`
         : `<div>With <strong>Guardian ($12k/mo)</strong> you save <strong>${formatCLP(summary.guardDisc)}</strong> today &amp; earn <strong>+${summary.guardPts} pts (1.5×)</strong> <small>(+${summary.extraPtsWithGuardian} extra pts)</small>.</div>
-           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+           <div class="flex-row flex-wrap gap-sm mt-xs">
              <button type="button" class="link-btn" style="margin-left:0;" id="bagUnlockBtn">Unlock Guardian →</button>
-             <button type="button" class="link-btn" id="bagLoadDemoMemberBtn">⚡ Simulate Guardian</button>
+             <button type="button" class="link-btn" id="bagLoadDemoMemberBtn">Simulate Guardian</button>
            </div>`;
 
       document.getElementById('bagUnlockBtn')?.addEventListener('click', () => {
@@ -404,8 +430,8 @@ export function renderCartConcept() {
         store.update(st => applyDemoMemberPreset(st));
         showToast(
           lang === 'es'
-            ? '⚡ Socio Guardián Demo activado: 15% OFF, 1.5× puntos y cupón GALGO3K-DEMO disponibles.'
-            : '⚡ Demo Guardian active: 15% OFF, 1.5× points & GALGO3K-DEMO coupon ready.'
+            ? 'Socio Guardián Demo activado: 15% OFF, 1.5× puntos y cupón GALGO3K-DEMO disponibles.'
+            : 'Demo Guardian active: 15% OFF, 1.5× points & GALGO3K-DEMO coupon ready.'
         );
       });
     } else {
@@ -415,7 +441,7 @@ export function renderCartConcept() {
 
   if (subEl) subEl.textContent = formatCLP(summary.subtotal);
   if (discEl) discEl.textContent = '-' + formatCLP(summary.memberDiscount);
-  if (discRow) discRow.style.opacity = s.memberDiscountActive ? '1' : '0.45';
+  if (discRow) discRow.classList.toggle('is-dimmed', !s.memberDiscountActive);
 
   if (couponRow && couponValEl) {
     couponRow.style.display = summary.couponDiscount > 0 ? 'flex' : 'none';
@@ -423,13 +449,25 @@ export function renderCartConcept() {
   }
   if (totalEl) totalEl.textContent = formatCLP(summary.netTotal);
 
-  if (document.getElementById('orderReceiptModal')?.classList.contains('open')) {
-    renderOrderReceiptModal();
+  if (bagShowingReceipt && s.lastOrderReceipt && document.getElementById('bagDrawer')?.classList.contains('open')) {
+    renderInlineBagReceipt();
+  } else if (!bagShowingReceipt) {
+    document.getElementById('bagCartView')?.classList.remove('hidden');
+    document.getElementById('bagReceiptView')?.classList.add('hidden');
   }
 }
 
 export function initCartConcept() {
-  document.getElementById('bagDemoFillBtn')?.addEventListener('click', fillDemoCart);
+  onOverlayClose((closedId) => {
+    if (closedId === 'bagDrawer') {
+      showBagCartView();
+    }
+  });
+
+  document.getElementById('bagDemoFillBtn')?.addEventListener('click', () => {
+    if (bagShowingReceipt) showBagCartView();
+    fillDemoCart();
+  });
 
   document.getElementById('bagCheckoutBtn')?.addEventListener('click', async () => {
     const s = store.get();
@@ -460,6 +498,8 @@ export function initCartConcept() {
       pointsEarned: summary.ptsInfo.earned,
       date: new Date().toISOString().slice(0, 10)
     });
+
+    bagShowingReceipt = true;
 
     store.update(st => {
       st.merchSold += summary.units;
@@ -511,8 +551,11 @@ export function initCartConcept() {
       st.cart = [];
     });
 
-    closeOverlay('bagDrawer');
-    renderOrderReceiptModal();
-    openOverlay('orderReceiptModal');
+    renderInlineBagReceipt();
+    const drawerPanel = document.querySelector('#bagDrawer .glass-drawer');
+    if (drawerPanel) drawerPanel.scrollTop = 0;
+    requestAnimationFrame(() => {
+      document.getElementById('bagReceiptHeading')?.focus({ preventScroll: true });
+    });
   });
 }

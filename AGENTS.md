@@ -1,14 +1,17 @@
-# AGENTS.md — Fundación Galgos Chile (`OMEGA v4.0-atelier`)
+# AGENTS.md — Fundación Galgos Chile (`OMEGA v5.0-atelier-3.1`)
 
 ## Stack & Arquitectura
-- **Frontend:** HTML5 semántico + CSS modular (`styles/tokens.css`, `base.css`, `components.css`, `sections.css`) + ES Modules vanilla cero dependencias (`core/`, `data/`, `modules/`, `assets/`).
-- **Compilador & QA Gate:** `python build_portable.py` empaqueta los 23 módulos JS + 4 hojas CSS en `dist/index.html` y valida colisiones de símbolos, claves `i18n` (`209+`) y sintaxis JS con `node --check` (automático en GitHub Actions).
+- **Frontend:** HTML5 semántico + CSS modular (`styles/tokens.css`, `base.css`, `components.css`, `sections.css`, `atelier-v4.css`) + ES Modules vanilla cero dependencias (`core/`, `data/`, `modules/`, `assets/`).
+- **Compilador & QA Gate:** `python3 build_portable.py` empaqueta los **24 módulos JS + 5 hojas CSS** en `dist/index.html` y valida colisiones de símbolos, paridad `100%` de claves `i18n` (`EN === ES`) y sintaxis JS con `node --check`. El CI (`.github/workflows/qa-build.yml`) ejecuta además `scripts/anti-ai-dom-auditor.js` y `scripts/validate-18d.js` (estándar **WebAtelier v3.1.0**).
 - **Backend Ligero (Zero Dead UI):** `core/formBridge.js` conecta los **7 flujos reales** del sitio (`Alerta Ley 21.020`, `Hogar Temporal`, `Adopción`, `Auspicio RSE`, `Suscripción / Aporte`, `Pedido Tienda`, `Concurso #RunFreeArt`) a Google Sheets (`Fundacion_Galgos_Formularios_Live`) vía Apps Script, con cola de respaldo offline en `localStorage`.
-- **Despliegue:** Termux (`deploy.sh`) respeta la rama activa (`git rev-parse --abbrev-ref HEAD`). `main` es producción congelada (`v3.7`); `v4-atelier` aloja el rediseño Architectural (`Camino B`).
+- **Despliegue:** Termux (`deploy.sh`) respeta la rama activa (`git rev-parse --abbrev-ref HEAD`). `main` es producción; `feat/v5-atelier-3.1-rebuild` aloja la reconstrucción **WebAtelier v3.1.0**.
 
-## Reglas Inquebrantables (WebAtelier v2.6.0)
-1. **Regla 60-30-10:** 60% alabastro diurno (`#FCFDFC`), 30% superficies neutras con doble bisel concéntrico (`n = 4px`), 10% un único acento interactivo principal (`--teal: #0B585B`). Lima (`--acid`) y coral (`--coral`) quedan estrictamente para estados semánticos y alertas.
-2. **Zero Dead UI:** Ningún botón o formulario simula envíos sin destino real. Todo envío pasa por `submitToFormBridge` o declara explícitamente su naturaleza de simulador de cálculo (ej. Simulador 12m en Pitch Mode).
-3. **Móvil Nativo & 10-Foot UI:** Zonas táctiles mínimas `44×44px`, inputs `>= 16px` (sin zoom forzado iOS/Android), `-webkit-tap-highlight-color: transparent`, `dvh` y `:focus-visible` de alto contraste para teclado/D-Pad.
-4. **Input UX Chileno:** Campos monetarios usan `type="text"` + `inputmode="numeric"` + separador de miles en vivo (`20.000`) + filtro `beforeinput`; ejemplos solo en `placeholder`, nunca en `value`.
-5. **Idioma:** Bilingüe `EN | ES` en 100% de textos, SVGs y documentos descargables.
+## Reglas Inquebrantables (WebAtelier v3.1.0)
+1. **Optical Craft, Luz Única (`145deg`) & Regla 60-30-10:** 60% alabastro diurno (`#FCFDFC`), 30% tinta petrol (`#092129`) y superficies neutras con doble bisel concéntrico (`n = 4px`), 10% único acento interactivo principal (`--teal: #0B585B`). Lima (`--acid`) y coral (`--coral`) quedan estrictamente para estados semánticos y alertas.
+2. **Fuente Única de Color & Cero Estilos Inline:** `styles/tokens.css` es la única hoja donde pueden existir valores hex/rgba literales (`0` colores hardcodeados en `base.css`, `components.css`, `sections.css`, `atelier-v4.css`) y `index.html` mantiene `0` atributos `style="..."` inline.
+3. **Presupuesto Estricto `backdrop-filter` (`<= 10`):** Prohibido el desenfoque indiscriminado en tarjetas de contenido. Solo se permite `backdrop-filter` en superficies verdaderamente flotantes (`.navbar`, `.nav-links.open` móvil, `.mobile-dock`, `.backdrop`, `.glass-modal`, `.glass-drawer`, `.toast`, `.ba-pill`).
+4. **Single `<nav>` & Zero Nested Modals (#3):** Existe exactamente **1 `<nav>`** en el DOM (`.mobile-dock` usa `<div role="toolbar">`). `core/ui.js` garantiza `<= 1` `.backdrop.open` simultáneo y el recibo de compra se renderiza inline dentro de `#bagDrawer` (jamás `#orderReceiptModal` apilado sobre `#bagDrawer`).
+5. **Anti-Slop v3.0 (#1, #6, #7, #8):** `0` bordes laterales gruesos (`border-left`/`border-right >= 3px`), máximo `3` `.badge-pill` reservados a excepciones reales (alerta Ley 21.020), **CLS = 0** con dimensiones/`aspect-ratio` explícitos en medios y slots visuales, y filas/tarjetas interactivas completas sin micro-enlaces `"Ver"` aislados.
+6. **WCAG 2.2 AA Matemático, Móvil Nativo & Smart TV:** Contraste `>= 4.5:1` verificado en los 19 pares de tokens (normal, `:hover`, píldoras y fondos suaves), zonas táctiles `>= 44×44px` (`--tap-min: 44px`), inputs `>= 16px`, `100dvh`, sin hacks `top: 65px`/`80px` en el drawer móvil, y `transform: scale()` en `:focus-visible` restringido exclusivamente a `@media (min-width: 1920px)`.
+7. **Zero Dead UI & Input UX Chileno:** Todo formulario pasa por `submitToFormBridge` (7/7 reales). Campos monetarios usan `type="text"` + `inputmode="numeric"` + separador de miles en vivo (`15.000`) + bloqueo `beforeinput` (`0` `<input type="number">`).
+8. **Idioma:** Bilingüe `EN | ES` con paridad estricta `100%` en textos, SVGs y documentos descargables.

@@ -5,7 +5,7 @@ import { store } from '../core/store.js';
 import { submitToFormBridge } from '../core/formBridge.js';
 import { bindChileanNumericInput, formatChileanInt, parseChileanInt } from '../core/inputUX.js';
 import { getLang, pick } from '../core/i18n.js';
-import { formatCLP, showToast } from '../core/ui.js';
+import { formatCLP, showToast, syncTablistAria, bindTablistKeyboard } from '../core/ui.js';
 
 const MIN_CUSTOM_CLP = 1000;
 
@@ -83,12 +83,45 @@ function updateCustomAmountReadouts() {
     }
   }
 
+  const anchorEl = document.getElementById('checkoutAnchorSummary');
+  if (anchorEl) {
+    const isCustom = custom >= MIN_CUSTOM_CLP;
+    const unlocksDiscount = Boolean(plan.hasStoreDiscount || currentAmt >= 12000);
+    const freqLabel = isMonthly
+      ? (lang === 'es' ? 'Escudo Mensual' : 'Monthly Shield')
+      : (lang === 'es' ? 'Aporte Único' : 'One-Time Gift');
+    const planLabel = isCustom
+      ? `${pick(plan.name)} · ${lang === 'es' ? 'Personalizado' : 'Custom'}`
+      : pick(plan.name);
+    const amountSuffix = isMonthly ? (lang === 'es' ? '/mes' : '/mo') : (lang === 'es' ? ' único' : ' once');
+    const perkLine = !isMonthly
+      ? (lang === 'es' ? 'Comprobante único · Sin compromiso recurrente' : 'Single gift receipt · No recurring lock-in')
+      : unlocksDiscount
+        ? (lang === 'es'
+            ? `Incluye 15% OFF Tienda + +${LOYALTY.rules.welcomeBonusPts} Puntos Galgo`
+            : `Includes 15% Boutique OFF + +${LOYALTY.rules.welcomeBonusPts} Galgo Points`)
+        : (lang === 'es'
+            ? `Cuidado preventivo + +${LOYALTY.rules.welcomeBonusPts} Puntos Galgo`
+            : `Preventive care + +${LOYALTY.rules.welcomeBonusPts} Galgo Points`);
+
+    anchorEl.innerHTML = `
+      <div class="flex-between flex-wrap gap-xs">
+        <div>
+          <span class="micro-label text-teal" style="display:block;">${freqLabel} · ${planLabel}</span>
+          <small class="text-xs text-secondary">${perkLine}</small>
+        </div>
+        <strong class="tabular-nums text-teal" style="font-size:1.15rem;">${formatCLP(currentAmt)}${amountSuffix}</strong>
+      </div>
+    `;
+  }
+
   const submitBtn = document.getElementById('checkoutSubmitBtn');
   if (submitBtn) {
     submitBtn.textContent = isMonthly
       ? `${lang === 'es' ? 'Registrar Donación' : 'Pledge'} ${pick(plan.name)} (${formatCLP(currentAmt)}/${lang === 'es' ? 'mes' : 'mo'})`
       : `${lang === 'es' ? 'Registrar Aporte Único' : 'Log One-Time Gift'} (${formatCLP(currentAmt)})`;
-    submitBtn.className = `btn ${isMonthly ? 'btn-primary' : 'btn-coral'}`;
+    submitBtn.classList.toggle('btn-primary', isMonthly);
+    submitBtn.classList.toggle('btn-coral', !isMonthly);
   }
 
   updateWalletCardPreviewOnly();
@@ -143,12 +176,14 @@ export function renderSubscriptions() {
   const plan = getPlan(s.selectedPlanId);
   const isMonthly = s.billingMode === 'monthly';
 
-  document.getElementById('btnModeMonthly')?.classList.toggle('active', isMonthly);
-  document.getElementById('btnModeOnetime')?.classList.toggle('active', !isMonthly);
+  const btnMonthly = document.getElementById('btnModeMonthly');
+  const btnOnetime = document.getElementById('btnModeOnetime');
+  syncTablistAria([btnMonthly, btnOnetime], btn => (btn.id === 'btnModeMonthly') === isMonthly);
   document.getElementById('retentionNudge')?.classList.toggle('show', !isMonthly);
 
   const grid = document.getElementById('plansGrid');
   if (grid) {
+    grid.setAttribute('aria-labelledby', isMonthly ? 'btnModeMonthly' : 'btnModeOnetime');
     grid.innerHTML = COMMERCE.plans.map(p => {
       const price = getSelectedAmount(p, s.billingMode, 0);
       const isSelected = p.id === s.selectedPlanId;
@@ -165,7 +200,7 @@ export function renderSubscriptions() {
               ${p.perks.map(pk => {
                 const txt = pick(pk);
                 const ok = isMonthly ? pk.included : (pk.included && !pk.en.includes('15% OFF') && !pk.en.includes('Monthly'));
-                return `<li><span class="${ok ? 'perk-check' : 'perk-lock'}">${ok ? '✓' : '·'}</span><span style="opacity:${ok ? '1' : '0.6'};">${txt}</span></li>`;
+                return `<li><span class="${ok ? 'perk-check' : 'perk-lock'}">${ok ? '✓' : '·'}</span><span class="${ok ? '' : 'text-muted'}">${txt}</span></li>`;
               }).join('')}
             </ul>
           </div>
@@ -271,13 +306,16 @@ export function renderSubscriptions() {
         desc: lang === 'es' ? 'Anestesia segura (propofol) y cirugías clínicas.' : 'Sighthound-safe anesthesia & clinical surgeries.'
       }
     ];
-    coffeeEl.innerHTML = items.map(it => `
-      <button type="button" class="coffee-card ${s.selectedPlanId === it.planId ? 'active' : ''}" data-coffee-plan="${it.planId}">
+    coffeeEl.innerHTML = items.map(it => {
+      const isAct = s.selectedPlanId === it.planId;
+      return `
+      <button type="button" class="coffee-card ${isAct ? 'active' : ''}" data-coffee-plan="${it.planId}" aria-pressed="${isAct}">
         <span class="micro-label" style="color:var(--coral-deep);">${it.cost}</span>
-        <strong style="display:block; color:var(--teal); font-size:1.05rem; margin:3px 0;">${it.title}</strong>
+        <strong class="tabular-nums" style="display:block; color:var(--teal); font-size:1.05rem; margin:3px 0;">${it.title}</strong>
         <small style="color:var(--text-secondary); font-size:0.8rem;">${it.desc}</small>
       </button>
-    `).join('');
+    `;
+    }).join('');
     coffeeEl.querySelectorAll('[data-coffee-plan]').forEach(btn => {
       btn.addEventListener('click', () => {
         store.update(st => {
@@ -398,11 +436,16 @@ export function downloadWalletCardPNG() {
 }
 
 export function initSubscriptions() {
-  document.getElementById('btnModeMonthly')?.addEventListener('click', () => {
+  const btnMonthly = document.getElementById('btnModeMonthly');
+  const btnOnetime = document.getElementById('btnModeOnetime');
+  btnMonthly?.addEventListener('click', () => {
     store.update(st => { st.billingMode = 'monthly'; });
   });
-  document.getElementById('btnModeOnetime')?.addEventListener('click', () => {
+  btnOnetime?.addEventListener('click', () => {
     store.update(st => { st.billingMode = 'onetime'; });
+  });
+  bindTablistKeyboard([btnMonthly, btnOnetime], (tab) => {
+    store.update(st => { st.billingMode = tab.id === 'btnModeMonthly' ? 'monthly' : 'onetime'; });
   });
   document.getElementById('nudgeSwitchBtn')?.addEventListener('click', () => {
     store.update(st => { st.billingMode = 'monthly'; });
