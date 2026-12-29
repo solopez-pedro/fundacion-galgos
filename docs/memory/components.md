@@ -1,12 +1,16 @@
-# Component Inventory (`OMEGA v4.0-atelier`)
+# Component Inventory (`OMEGA v5.0-atelier-3.1` · WebAtelier v3.1.0)
 
-- `core/formBridge.js`: Cliente HTTP `fetch` con soporte Apps Script (`no-cors`) y Formspree (`cors`) + cola offline `localStorage`.
-- `core/inputUX.js`: Motor de formateo numérico chileno en vivo (`15.000`), bloqueo estricto `beforeinput`, `inputmode="numeric"`, sanitizador RUC y `MutationObserver` automático.
-- `core/ui.js`: Focus Trap AA, ARIA modales, scroll-spy, `withViewTransition` (View Transitions API) y scroll-reveal con guardia `prefers-reduced-motion`.
-- `styles/atelier-v4.css`: Capa arquitectónica 60-30-10, Bento Grids (desktop y móvil), doble bisel concéntrico, estilos `.clp-input-wrap` y transiciones calibradas.
-- `scripts/anti-ai-dom-auditor.js`: Auditor WebAtelier Anti-AI DOM + CLI Node.js (headings, gradientes, emojis, `<input type="number">`, JSON-LD, `llms.txt`, `robots.txt` e invariantes móvil/TV).
-- `llms.txt`, `robots.txt`, `sitemap.xml`: Artefactos canónicos de descubrimiento para motores de búsqueda y modelos generativos (SEO / AEO / GEO / LLMO).
-- `modules/subscriptions.js`: Selector mensual/único, monto personalizado CLP en vivo, equivalencia café diario, Tarjeta Wallet PNG y envío real (`subscription_intent` / `onetime_gift_intent`).
-- `modules/cartConcept.js`: Bolsa de Rescate con Margin Guardrails (`500 pts = $3k`, mín. `$20k`, 1 cupón), recibo de impacto y envío real (`boutique_order`).
+- `styles/tokens.css`: Fuente única de verdad de color (sRGB + OKLCH progresivo), física de luz única arriba-izquierda (`145deg`), sombras tintadas petrol, cavidades `inset`, tokens Liquid Glass (4 capas), micro-telemetría, radios concéntricos (`n = 4px`), guardias `prefers-reduced-transparency` y `prefers-reduced-motion`, y 19 pares verificados WCAG 2.2 AA (`>= 4.5:1`).
+- `styles/base.css`, `styles/components.css`, `styles/sections.css`, `styles/atelier-v4.css`: Hojas estructurales sin colores literales hardcodeados, `0` bordes laterales gruesos, presupuesto `<= 10` `backdrop-filter` solo en superficies flotantes, drawer móvil dinámico sin `top: 65px/80px`, Bento Grids, CLS = 0 en slots visuales y `:focus-visible` con `scale()` restringido a Smart TV (`>= 1920px`).
+- `core/formBridge.js`: Cliente HTTP `fetch` con soporte Apps Script (`no-cors`) y Formspree (`cors`) + cola offline `localStorage` para los 7 formularios reales.
+- `core/inputUX.js`: Motor de formateo numérico chileno en vivo (`15.000`), bloqueo estricto `beforeinput`, `inputmode="numeric"`, sanitizador RUC y `MutationObserver` automático (`0` `<input type="number">`).
+- `core/ui.js`: Invariante **Zero Nested Modals** (cierre mutuo de `.backdrop.open` en `openOverlay`), gestión de `inert` + *Focus Trap* + `Escape` en `#navLinks` móvil, ARIA modales (`aria-modal`, `aria-expanded`, `aria-pressed`), scroll-spy, `withViewTransition` (View Transitions API) y scroll-reveal con guardia `prefers-reduced-motion`.
+- `core/pitchMode.js`: Deck ejecutivo de 4 pestañas con atajos de teclado (`P`, `1–4`, `Space`, `R`, `D`, `Esc`), confirmaciones inline y transiciones de nivel 1 a nivel 1 sin apilar modales.
+- `modules/subscriptions.js`: Selector mensual/único, monto personalizado CLP en vivo, equivalencia café diario, Tarjeta Wallet PNG, micro-telemetría meta 210 socios y envío real (`subscription_intent` / `onetime_gift_intent`).
+- `modules/cartConcept.js`: Bolsa de Rescate (`#bagDrawer`) con *Margin Guardrails* (`500 pts = $3k`, mín. `$20k`, 1 cupón), **recibo de compra renderizado inline dentro del drawer** (cero modales anidados) y envío real (`boutique_order`).
 - `modules/campaignHub.js`: Calendario de verano, RSVP con Puntos Galgo, Auspicio RSE (`csr_pledge`) y Concurso `#RunFreeArt2026` (`art_contest_entry`).
-- `modules/institutionalHub.js`: Origen Merlín, clínicas veterinarias, stepper Fiscalía RUC, lector/descarga de documentos y Adopción (`adoption_application`).
+- `modules/institutionalHub.js`: Origen Merlín, clínicas veterinarias y documentos oficiales como filas/tarjetas clickeables completas, stepper Fiscalía RUC y Adopción (`adoption_application`).
+- `modules/memberPanel.js`: Centro de control del socio con confirmaciones inline (sin `alert()`/`confirm()` ni modales apilados), historial interactivo y canjes solidarios.
+- `scripts/anti-ai-dom-auditor.js`: Auditor WebAtelier v3.1.0 (browser + CLI Node.js) para `index.html`, `dist/index.html`, `styles/*.css` y JS: single `<nav>`, zero nested modals, `<= 10` `backdrop-filter`, `0` bordes laterales gruesos, `0` estilos inline, `0` colores fuera de `tokens.css`, TV-only `:focus-visible` `scale()`, `<= 3` `.badge-pill`, CLS = 0, cálculo matemático WCAG 2.2 AA (`>= 4.5:1`) y SEO/LLMO.
+- `scripts/validate-18d.js`: Gate determinista de 18 dimensiones WebAtelier v3.1.0 con separación estricta entre checks estáticos y mediciones en vivo pendientes.
+- `llms.txt`, `robots.txt`, `sitemap.xml`: Artefactos canónicos SEO / AEO / GEO / LLMO sincronizados a `OMEGA v5.0-atelier-3.1`.

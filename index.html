@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fundación Galgos Chile — Monthly Rescue Shield &amp; Boutique</title>
-  <meta name="description" content="Monthly Rescue Shield, Open-Book Financial Simulator, National Rescue Network, Sighthound Boutique &amp; Summer Fundraising Campaign for Fundación Galgos Chile." />
+  <title>Fundación Galgos Chile — Monthly Rescue Shield &amp; Boutique</title>
+  <meta name="description" content="Monthly Rescue Shield, Open-Book Financial Transparency, National Rescue Network, Sighthound Boutique &amp; Summer Fundraising Campaign for Fundación Galgos Chile." />
   <meta name="theme-color" content="#0B585B" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%230B585B'/%3E%3Cpath d='M9 31.5C13.5 27.2 19.2 24.4 25.4 24.2C29.4 24.1 32.2 19.6 35.2 15.2L40.2 16.4L37.4 19.5C35.4 22.4 34.4 26.8 36.2 33H32.8L30.8 27.7C27 27.7 22.2 28.8 19.2 33H15.4L18.2 28.6C15.2 28.8 11.8 30 9 31.5Z' fill='%23C4F052'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/base.css" />
   <link rel="stylesheet" href="./styles/components.css" />
@@ -18,8 +17,8 @@
   <link rel="stylesheet" href="./styles/atelier-v4.css" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Fundación Galgos Chile — Monthly Shield & Loyalty Hub" />
-  <meta property="og:description" content="Bilingual fundraising & loyalty platform raising donor retention from 35% to 65% with Pitch Mode 2.0 and Merch Lab." />
+  <meta property="og:title" content="Fundación Galgos Chile — Monthly Shield &amp; Loyalty Hub" />
+  <meta property="og:description" content="Bilingual fundraising &amp; loyalty platform raising donor retention from 35% to 65% with Pitch Mode 2.0 and Merch Lab." />
   <meta property="og:url" content="https://solopez-pedro.github.io/fundacion-galgos/" />
   <meta property="og:image" content="https://solopez-pedro.github.io/fundacion-galgos/assets/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -125,16 +124,16 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="ambient-canvas" aria-hidden="true"></div>
 
-  <!-- FLOATING LIGHT GLASS NAVBAR WITH EN|ES TOGGLE -->
+  <!-- CANONICAL FLOATING GLASS NAVBAR (SINGLE NAV IN ENTIRE DOM) -->
   <div class="navbar-wrap">
     <header class="navbar">
       <a href="#top" class="brand">
-        <span id="brandLogoSlot"></span>
-        <span>
+        <span id="brandLogoSlot" class="brand-logo-slot" aria-hidden="true"></span>
+        <span class="brand-copy">
           <span class="brand-name">Fundación Galgos Chile</span>
           <span class="brand-sub" data-i18n="brandSub">Rescue · Care · Adopt</span>
         </span>
@@ -152,17 +151,17 @@
 
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">ES</button>
         </div>
-        <button type="button" class="pitch-pill" id="pitchModeBtn" data-i18n="pitchBtn" title="Open Executive Pitch Deck (Press P)">Pitch</button>
-        <button type="button" class="member-pill" id="openMemberBtn" aria-label="Open Member Control Center">
-          <span data-i18n="memberBtn">Member</span> <span class="member-pts-chip" id="navMemberPts">0</span>
+        <button type="button" class="pitch-pill" id="pitchModeBtn" data-i18n="pitchBtn" title="Open Executive Pitch Deck (Press P)">Impact</button>
+        <button type="button" class="member-pill" id="openMemberBtn" aria-label="Open Member Control Center" aria-controls="memberModal" aria-expanded="false">
+          <span data-i18n="memberBtn">Member</span> <span class="member-pts-chip tabular-nums" id="navMemberPts">0</span>
         </button>
-        <button type="button" class="bag-pill" id="openBagBtn" aria-label="Open Rescue Bag">
-          <span data-i18n="bagLabel">Bag</span> <span class="bag-count" id="bagCount">0</span>
+        <button type="button" class="bag-pill" id="openBagBtn" aria-label="Open Rescue Bag" aria-controls="bagDrawer" aria-expanded="false">
+          <span data-i18n="bagLabel">Bag</span> <span class="bag-count tabular-nums" id="bagCount">0</span>
         </button>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-controls="navLinks" aria-expanded="false">☰</button>
       </div>
     </header>
   </div>
@@ -173,10 +172,10 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <span class="badge-pill"><span class="status-dot"></span> <span data-i18n="heroBadge">Since 2018 · Quilicura to Nationwide</span></span>
+            <span class="section-kicker"><span class="status-dot" aria-hidden="true"></span> <span data-i18n="heroBadge">Since 2018 · Quilicura to Nationwide</span></span>
             <h1><span data-i18n="heroTitlePre">Give Every Rescued Galgo a </span><span class="accent-text" data-i18n="heroTitleAccent">Predictable Future.</span></h1>
             <p class="hero-lead" data-i18n="heroLead">
-              Over 500 greyhounds are abandoned every year in Chile after illegal racing. A small monthly shield—the cost of a daily coffee—funds 100% of their veterinary recovery and $0 foster care.
+              Over 500 greyhounds are abandoned every year in Chile after illegal racing. A small monthly donation—the cost of a daily coffee—funds 100% of their veterinary recovery and $0 foster care.
             </p>
             <div class="hero-actions">
               <a href="#plans" class="btn btn-primary" data-i18n="heroCtaPrimary">Become a Monthly Guardian</a>
@@ -186,83 +185,93 @@
 
             <div class="kpi-row">
               <div class="kpi-chip">
-                <strong>+40%</strong>
+                <strong class="tabular-nums">+40<span class="kpi-unit">%</span></strong>
                 <span data-i18n="kpiMalnourished">Arrive malnourished</span>
               </div>
               <div class="kpi-chip">
-                <strong>60%</strong>
+                <strong class="tabular-nums">60<span class="kpi-unit">%</span></strong>
                 <span data-i18n="kpiRecovery">Full recovery today</span>
               </div>
               <div class="kpi-chip">
-                <strong id="heroSubCount">85</strong>
+                <strong id="heroSubCount" class="tabular-nums">85</strong>
                 <span data-i18n="kpiGuardians">Active monthly guardians</span>
               </div>
             </div>
           </div>
 
           <div class="shield-widget">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-              <span class="micro-label" style="color:var(--teal);" data-i18n="shieldEyebrow">Quick Monthly Shield</span>
+            <div class="flex-between gap-xs mb-xs">
+              <span class="micro-label text-teal" data-i18n="shieldEyebrow">Quick Monthly Shield</span>
               <span class="micro-label" data-i18n="shieldCancel">Cancel anytime</span>
             </div>
-            <h2 style="font-size:1.55rem;" data-i18n="shieldTitle">Pick Your Monthly Impact</h2>
-            <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;" data-i18n="shieldSub">100% open-book CLP allocation.</p>
+            <h2 class="heading-md" data-i18n="shieldTitle">Pick Your Monthly Impact</h2>
 
             <div class="shield-amounts" id="quickShieldAmounts"></div>
             <div class="impact-readout" id="quickShieldReadout"></div>
 
-            <button type="button" class="btn btn-acid" id="quickShieldCta" style="width:100%;" data-i18n="shieldCta">Continue to Checkout →</button>
+            <div class="hero-goal-meter" id="guardianGoalMeter">
+              <div class="flex-between text-xs">
+                <span data-i18n="goalMeterLabel">210-Guardian Vet Baseline</span>
+                <strong id="guardianGoalLabel" class="tabular-nums">85 / 210 (40%)</strong>
+              </div>
+              <div class="progress-track" role="progressbar" id="guardianGoalTrack" aria-valuemin="0" aria-valuemax="210" aria-valuenow="85" aria-label="Monthly guardian goal progress">
+                <div class="progress-fill" id="guardianGoalBar"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-acid w-full" id="quickShieldCta" data-i18n="shieldCta">Continue to Monthly Gift →</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4 CITIZEN ACTION PILLARS -->
-    <section aria-label="How you can help" style="padding-top:10px;">
+    <section aria-label="How you can help" class="section-tight-top">
       <div class="container">
         <div class="grid-4" id="pillarsGrid"></div>
       </div>
     </section>
 
-    <!-- PHASE 2A: SUBSCRIPTION PLANS & WALLET CARD -->
+    <!-- SUBSCRIPTION PLANS & WALLET CARD -->
     <section id="plans">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill teal" data-i18n="plansBadge">Monthly Rescue Shield</span>
+            <span class="section-kicker" data-i18n="plansBadge">Monthly Rescue Shield</span>
             <h2 data-i18n="plansTitle">Choose How You Stand With Them</h2>
           </div>
           <div class="segmented" role="tablist" aria-label="Billing frequency">
-            <button type="button" class="seg-btn active" id="btnModeMonthly" data-i18n="modeMonthly">Monthly Guardian</button>
-            <button type="button" class="seg-btn" id="btnModeOnetime" data-i18n="modeOnetime">One-Time Gift</button>
+            <button type="button" class="seg-btn active" id="btnModeMonthly" role="tab" aria-selected="true" aria-controls="plansGrid" data-i18n="modeMonthly">Monthly Guardian</button>
+            <button type="button" class="seg-btn" id="btnModeOnetime" role="tab" aria-selected="false" aria-controls="plansGrid" data-i18n="modeOnetime">One-Time Gift</button>
           </div>
         </div>
 
         <div class="nudge-banner" id="retentionNudge">
           <div>
-            <strong style="color:var(--coral-deep);" data-i18n="nudgeStrong">Did you know 65% of one-time donors never return?</strong>
-            <div style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="nudgeSub">Switching to even $5.000 CLP/month gives clinics predictable funding all year—and Guardian ($12k) unlocks 15% OFF Galgo Gear.</div>
+            <strong class="text-coral" data-i18n="nudgeStrong">Did you know 65% of one-time donors never return?</strong>
+            <div class="text-sm text-secondary" data-i18n="nudgeSub">Switching to even $5.000 CLP/month gives clinics predictable funding all year—and Guardian ($12k) unlocks 15% OFF Galgo Gear.</div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="nudgeSwitchBtn" data-i18n="nudgeBtn">Switch to Monthly</button>
         </div>
 
-        <div class="grid-3" id="plansGrid"></div>
-        <!-- Phase 7: Interactive Daily Coffee Equivalence -->
+        <div class="grid-3" id="plansGrid" role="tabpanel" aria-labelledby="btnModeMonthly"></div>
+
+        <!-- Interactive Daily Coffee Equivalence -->
         <div class="glass-card coffee-strip">
-          <div style="margin-bottom:12px;">
-            <strong style="font-size:1rem; color:var(--teal);" data-i18n="coffeeTitle">The Daily Coffee Equivalence</strong>
-            <div style="font-size:0.84rem; color:var(--text-secondary);" data-i18n="coffeeSub">Small predictable monthly gifts eliminate emergency funding gaps:</div>
+          <div class="mb-sm">
+            <strong class="text-teal" data-i18n="coffeeTitle">The Daily Coffee Equivalence</strong>
+            <div class="text-sm text-secondary" data-i18n="coffeeSub">Small predictable monthly gifts eliminate emergency funding gaps:</div>
           </div>
           <div class="grid-3" id="coffeeEquivGrid"></div>
         </div>
 
         <div class="checkout-grid" id="checkoutCard">
           <div class="glass-card">
-            <h3 id="checkoutTitle" style="font-size:1.45rem; margin-bottom:6px;">Activate Monthly Shield</h3>
-            <p id="checkoutSub" style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:18px;"></p>
+            <h3 id="checkoutTitle" class="heading-md mb-xs">Activate Monthly Shield</h3>
+            <p id="checkoutSub" class="text-sm text-secondary mb-md"></p>
 
             <form id="membershipForm">
-              <div class="grid-2" style="gap:12px;">
+              <div class="grid-2 gap-sm">
                 <div class="field">
                   <label for="donorNameInput" data-i18n="lblName">Your Name</label>
                   <input id="donorNameInput" type="text" required placeholder="Full name" data-i18n-placeholder="phFullName" />
@@ -272,9 +281,9 @@
                   <input id="donorEmailInput" type="email" required placeholder="you@example.com" data-i18n-placeholder="phEmail" />
                 </div>
               </div>
-              <div class="grid-2" style="gap:12px;">
+              <div class="grid-2 gap-sm">
                 <div class="field">
-                  <label for="donorPlanSelect" data-i18n="lblPlan">Selected Plan</label>
+                  <label for="donorPlanSelect" data-i18n="lblPlan">Selected Donor Tier</label>
                   <select id="donorPlanSelect"></select>
                 </div>
                 <div class="field">
@@ -282,32 +291,33 @@
                   <select id="donorDogSelect"></select>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" id="checkoutSubmitBtn" style="width:100%; margin-top:4px;"></button>
+              <div class="checkout-anchor-summary" id="checkoutAnchorSummary" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary w-full mt-xs" id="checkoutSubmitBtn"></button>
             </form>
 
             <div class="onetime-receipt" id="onetimeReceiptBox">
               <div id="onetimeReceiptText"></div>
-              <button type="button" class="btn btn-primary btn-sm" id="upgradeFromReceiptBtn" style="margin-top:10px;" data-i18n="upgradeReceiptBtn">Upgrade to Monthly Guardian ($12k) →</button>
+              <button type="button" class="btn btn-primary btn-sm mt-sm" id="upgradeFromReceiptBtn" data-i18n="upgradeReceiptBtn">Upgrade to Monthly Guardian ($12k) →</button>
             </div>
           </div>
 
           <div>
             <div class="wallet-card" id="walletCard">
               <div class="wc-top">
-                <strong style="font-size:0.88rem; letter-spacing:0.06em;">FUNDACIÓN GALGOS CHILE</strong>
+                <strong class="text-sm">FUNDACIÓN GALGOS CHILE</strong>
                 <span class="wc-chip" id="wcTier">Galgo Guardian</span>
               </div>
               <div>
                 <div class="wc-name" id="wcName">Pedro</div>
-                <div style="font-size:0.86rem; color:#DAFF75; margin-top:4px;"><span id="wcSupportLbl">Supporting:</span> <strong id="wcDog">Coco (Lampa, RM)</strong></div>
+                <div class="text-sm text-acid-bright mt-xs"><span id="wcSupportLbl">Supporting:</span> <strong id="wcDog">Coco (Lampa, RM)</strong></div>
               </div>
               <div class="wc-meta">
-                <div><small>ID</small><strong id="wcId">FGC-2026-0086</strong></div>
-                <div><small data-i18n="wcMetaShield">Shield</small><strong id="wcAmount">$12.000/mo</strong></div>
+                <div><small>ID</small><strong id="wcId" class="tabular-nums">FGC-2026-0086</strong></div>
+                <div><small data-i18n="wcMetaShield">Shield</small><strong id="wcAmount" class="tabular-nums">$12.000/mo</strong></div>
                 <div><small data-i18n="wcMetaPerk">Perk</small><strong id="wcPerk">15% Boutique OFF</strong></div>
               </div>
             </div>
-            <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+            <div class="flex-row flex-wrap gap-sm mt-sm">
               <button type="button" class="btn btn-glass btn-sm" id="downloadWalletBtn" data-i18n="walletDownload">Download Wallet Card PNG</button>
               <button type="button" class="btn btn-primary btn-sm" id="openMemberFromWalletBtn" data-i18n="walletOpenPanel">Open Member Control Center →</button>
               <a href="#impact" class="btn btn-acid btn-sm" data-i18n="walletInspect">See How Funds Help →</a>
@@ -322,19 +332,19 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill" data-i18n="simBadge">Open-Book Transparency</span>
+            <span class="section-kicker" data-i18n="simBadge">Open-Book Transparency</span>
             <h2 data-i18n="simTitle">Where Every Monthly Peso Goes</h2>
           </div>
-          <p data-i18n="simDesc">We publish our monthly care budget openly so every guardian knows exactly how their support heals rescued greyhounds.</p>
+          <p data-i18n="simDesc">Inspect our monthly care ledger to see how every peso funds sighthound recovery.</p>
         </div>
 
         <div class="glass-card">
-          <div class="grid-2" style="align-items:center;">
-            <div style="background:var(--bg-soft); border:1px solid var(--glass-border); border-radius:var(--radius-md); padding:20px;">
-              <span class="micro-label" style="color:var(--teal);" data-i18n="donutEyebrow">Transparent Allocation (Tap Any Pillar)</span>
-              <h3 style="font-size:1.2rem; margin:4px 0 14px;" data-i18n="donutTitle">Where Every Monthly Peso Goes</h3>
+          <div class="grid-2 gap-md">
+            <div class="donut-panel">
+              <span class="micro-label text-teal" data-i18n="donutEyebrow">Transparent Allocation (Tap Any Pillar)</span>
+              <h3 class="heading-sm mt-xs mb-sm" data-i18n="donutTitle">Where Every Monthly Peso Goes</h3>
               <div class="donut-wrap">
-                <svg width="176" height="176" viewBox="0 0 180 180" aria-label="Budget allocation chart">
+                <svg width="176" height="176" viewBox="0 0 180 180" role="img" aria-label="Budget allocation chart">
                   <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(11,37,46,0.08)" stroke-width="22"/>
                   <g id="pubDonutSlices"></g>
                   <text x="90" y="86" text-anchor="middle" fill="#092129" font-size="16" font-weight="700" id="pubDonutPct">45%</text>
@@ -344,19 +354,19 @@
               </div>
             </div>
 
-            <div style="display:grid; gap:12px;">
-              <div class="hotspot-readout" id="pubTransparencyHighlight" style="margin-top:0;"></div>
+            <div class="stack-grid">
+              <div class="hotspot-readout" id="pubTransparencyHighlight"></div>
               <div class="pub-pillar-box">
-                <strong data-i18n="pubTransCard1Title">$1.102.500 CLP / mo</strong>
-                <span style="font-size:0.84rem; color:var(--text-secondary);" data-i18n="pubTransCard1Sub">Veterinary Baseline · Surgeries, vaccines &amp; sighthound anesthesia</span>
+                <strong class="tabular-nums" data-i18n="pubTransCard1Title">$1.102.500 CLP / mo</strong>
+                <span class="text-sm text-secondary" data-i18n="pubTransCard1Sub">Veterinary Baseline · Surgeries, vaccines &amp; sighthound anesthesia</span>
               </div>
               <div class="pub-pillar-box">
                 <strong data-i18n="pubTransCard2Title">$0 Cost to Fosters</strong>
-                <span style="font-size:0.84rem; color:var(--text-secondary);" data-i18n="pubTransCard2Sub">100% of food, Martingale collars &amp; coats covered by monthly shields</span>
+                <span class="text-sm text-secondary" data-i18n="pubTransCard2Sub">100% of food, Martingale collars &amp; coats covered by monthly shields</span>
               </div>
               <div class="pub-pillar-box">
                 <strong data-i18n="pubTransCard3Title">Quarterly Open Reports</strong>
-                <span style="font-size:0.84rem; color:var(--text-secondary);" data-i18n="pubTransCard3Sub">Every donor receives itemized clinic &amp; rescue transparency summaries</span>
+                <span class="text-sm text-secondary" data-i18n="pubTransCard3Sub">Every donor receives itemized clinic &amp; rescue transparency summaries</span>
               </div>
             </div>
           </div>
@@ -364,36 +374,36 @@
       </div>
     </section>
 
-    <!-- PHASE 3A: CHILE RESCUE MAP -->
+    <!-- CHILE RESCUE MAP -->
     <section id="map">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill aqua" data-i18n="mapBadge">National Rescue Network</span>
+            <span class="section-kicker" data-i18n="mapBadge">National Rescue Network</span>
             <h2 data-i18n="mapTitle">Where Your Monthly Shield Acts Across Chile</h2>
           </div>
-          <p data-i18n="mapDesc">Tap any regional polygon or hub to inspect rescues, $0 foster homes, sighthound clinics, and Fiscalía RUC cases—highlighting urgent demand in Lampa and Rancagua.</p>
+          <p data-i18n="mapDesc">Select a region to inspect rescues, $0 foster homes, partner clinics, and Fiscalía RUC filings.</p>
         </div>
 
         <div class="map-grid">
           <div class="map-stage" id="chileMapSvgSlot"></div>
 
-          <div class="glass-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="glass-card card-col-between">
             <div>
-              <div class="pill-bar" id="regionPills" style="margin-bottom:18px;"></div>
-              <span class="badge-pill teal" id="regionBadge">National Hub</span>
-              <h3 id="regionTitle" style="font-size:1.55rem; margin:10px 0 8px;">O'Higgins — Rancagua Summer Hub</h3>
-              <p id="regionDesc" style="font-size:0.92rem; color:var(--text-secondary);"></p>
+              <div class="pill-bar mb-md" id="regionPills"></div>
+              <span class="section-kicker" id="regionBadge">National Hub</span>
+              <h3 id="regionTitle" class="heading-md mt-sm mb-xs">O'Higgins — Rancagua Summer Hub</h3>
+              <p id="regionDesc" class="text-secondary"></p>
 
               <div class="region-stats">
-                <div class="region-stat"><strong id="regionRescues">88+</strong><span data-i18n="statRescues">Greyhounds Rescued</span></div>
-                <div class="region-stat"><strong id="regionFosters">14</strong><span data-i18n="statFosters">Active $0 Foster Homes</span></div>
-                <div class="region-stat"><strong id="regionVets">4</strong><span data-i18n="statVets">Sighthound Vet Partners</span></div>
-                <div class="region-stat"><strong id="regionRuc">11</strong><span data-i18n="statRuc">Fiscalía RUC Filings</span></div>
+                <div class="region-stat"><strong id="regionRescues" class="tabular-nums">88+</strong><span data-i18n="statRescues">Greyhounds Rescued</span></div>
+                <div class="region-stat"><strong id="regionFosters" class="tabular-nums">14</strong><span data-i18n="statFosters">Active $0 Foster Homes</span></div>
+                <div class="region-stat"><strong id="regionVets" class="tabular-nums">4</strong><span data-i18n="statVets">Sighthound Vet Partners</span></div>
+                <div class="region-stat"><strong id="regionRuc" class="tabular-nums">11</strong><span data-i18n="statRuc">Fiscalía RUC Filings</span></div>
               </div>
             </div>
 
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div class="flex-row flex-wrap gap-sm">
               <button type="button" class="btn btn-primary btn-sm" id="regionFosterBtn" data-i18n="btnRegionalFoster">Apply as Regional $0 Foster</button>
               <button type="button" class="btn btn-glass btn-sm" id="regionAlertBtn" data-i18n="btnRegionalAlert">Log Alert in This Region</button>
             </div>
@@ -402,34 +412,34 @@
       </div>
     </section>
 
-    <!-- PHASE 3B: SIGHTHOUND ANATOMY & DAY 1->60 SLIDER -->
+    <!-- SIGHTHOUND ANATOMY & DAY 1->60 SLIDER -->
     <section id="guide">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill coral" data-i18n="guideBadge">Sighthound Care &amp; Rehabilitation</span>
+            <span class="section-kicker" data-i18n="guideBadge">Sighthound Care &amp; Rehabilitation</span>
             <h2 data-i18n="guideTitle">Why Greyhounds Need Specialized Care</h2>
           </div>
-          <p data-i18n="guideDesc">Tap the 5 anatomical points to learn why sighthound gear &amp; vet care matter, and drag Luna’s slider from Day 1 rescue to Day 60 adoption.</p>
+          <p data-i18n="guideDesc">Inspect 5 sighthound anatomy points and compare Luna’s 60-day recovery from track intake to adoption.</p>
         </div>
 
         <div class="grid-2">
           <div class="glass-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <h3 style="font-size:1.25rem;" data-i18n="anatomyTitle">Sighthound Anatomy Explorer</h3>
+            <div class="flex-between mb-sm">
+              <h3 class="heading-sm" data-i18n="anatomyTitle">Sighthound Anatomy Explorer</h3>
               <span class="micro-label" data-i18n="anatomyHint">Tap 1–5</span>
             </div>
             <div class="anatomy-canvas" id="anatomySvgSlot"></div>
             <div class="hotspot-readout" id="anatomyReadout"></div>
           </div>
 
-          <div class="glass-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="glass-card card-col-between">
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <h3 style="font-size:1.25rem;" data-i18n="baTitle">Luna’s 60-Day Transformation</h3>
+              <div class="flex-between mb-xs">
+                <h3 class="heading-sm" data-i18n="baTitle">Luna’s 60-Day Transformation</h3>
                 <span class="micro-label" data-i18n="baHint">Drag ↔</span>
               </div>
-              <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px;" data-i18n="baDesc">Slide across to compare rural track intake (Day 1) with predictable foster &amp; veterinary recovery (Day 60).</p>
+              <p class="text-sm text-secondary mb-sm" data-i18n="baDesc">Slide across to compare rural track intake (Day 1) with predictable foster &amp; veterinary recovery (Day 60).</p>
 
               <div class="ba-viewport">
                 <span class="ba-pill left" data-i18n="baLeft">Day 1 · Maule Track</span>
@@ -442,39 +452,40 @@
               </div>
             </div>
 
-            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px; font-size:0.82rem; color:var(--text-secondary);">
-              <span><strong>+40%</strong> <span data-i18n="kpiMalnourished">Arrive malnourished</span></span>
-              <span data-i18n="baFosterChip" style="font-weight:700;">$0 Foster Care</span>
-              <span><strong>60%</strong> <span data-i18n="kpiRecovery">Full recovery today</span></span>
+            <div class="flex-between flex-wrap gap-xs mt-md text-xs text-secondary">
+              <span><strong class="tabular-nums">+40%</strong> <span data-i18n="kpiMalnourished">Arrive malnourished</span></span>
+              <strong data-i18n="baFosterChip">$0 Foster Care</strong>
+              <span><strong class="tabular-nums">60%</strong> <span data-i18n="kpiRecovery">Full recovery today</span></span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PHASE 3C: MEET THE PACK & REAL ADOPTION STORIES -->
+    <!-- MEET THE PACK & REAL ADOPTION STORIES -->
     <section id="pack">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill" data-i18n="packBadge">Meet the Pack &amp; Real Stories</span>
+            <span class="section-kicker" data-i18n="packBadge">Meet the Pack &amp; Real Stories</span>
             <h2 data-i18n="packTitle">Sponsor a Galgo Waiting for Home</h2>
           </div>
-          <div class="pill-bar">
-            <button type="button" class="pill-btn active" data-pack-filter="all" data-i18n="filterAll">All (6)</button>
-            <button type="button" class="pill-btn" data-pack-filter="adoption" data-i18n="filterAdoption">For Adoption</button>
-            <button type="button" class="pill-btn" data-pack-filter="rehab" data-i18n="filterRehab">Vet Rehab</button>
-            <button type="button" class="pill-btn" data-pack-filter="foster" data-i18n="filterFoster">Foster Needed</button>
+          <div class="pill-bar" role="group" aria-label="Filter pack members">
+            <button type="button" class="pill-btn active" data-pack-filter="all" aria-pressed="true" data-i18n="filterAll">All (6)</button>
+            <button type="button" class="pill-btn" data-pack-filter="adoption" aria-pressed="false" data-i18n="filterAdoption">For Adoption</button>
+            <button type="button" class="pill-btn" data-pack-filter="rehab" aria-pressed="false" data-i18n="filterRehab">Vet Rehab</button>
+            <button type="button" class="pill-btn" data-pack-filter="foster" aria-pressed="false" data-i18n="filterFoster">Foster Needed</button>
           </div>
         </div>
 
         <div class="grid-4" id="packCardsGrid"></div>
-        <!-- Phase 7: 4-Step Visual Adoption Journey -->
-        <div class="glass-card" style="margin-top:24px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+
+        <!-- 4-Step Visual Adoption Journey -->
+        <div class="glass-card mt-lg">
+          <div class="flex-between flex-wrap gap-sm mb-md">
             <div>
-              <span class="micro-label" style="color:var(--teal);" data-i18n="journeyEyebrow">Responsible Adoption · 4 Simple Steps</span>
-              <h3 style="font-size:1.3rem; margin-top:4px;" data-i18n="journeyTitle">How Adopting a Greyhound Works</h3>
+              <span class="micro-label text-teal" data-i18n="journeyEyebrow">Responsible Adoption · 4 Simple Steps</span>
+              <h3 class="heading-sm mt-xs" data-i18n="journeyTitle">How Adopting a Greyhound Works</h3>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="openAdoptFromJourneyBtn" data-i18n="journeyBtn">Start Adoption Application →</button>
           </div>
@@ -482,12 +493,12 @@
         </div>
 
         <div class="glass-card stories-shell">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+          <div class="flex-between flex-wrap gap-sm mb-md">
             <div>
-              <span class="micro-label" style="color:var(--teal);" data-i18n="storiesEyebrow">Verified Adoption Stories · galgos.cl (2019–2023)</span>
-              <h3 style="font-size:1.35rem; margin-top:4px;" data-i18n="storiesTitle">Happy Endings Funded by Our Community</h3>
+              <span class="micro-label text-teal" data-i18n="storiesEyebrow">Verified Adoption Stories · galgos.cl (2019–2023)</span>
+              <h3 class="heading-sm mt-xs" data-i18n="storiesTitle">Happy Endings Funded by Our Community</h3>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div class="flex-row gap-xs">
               <span class="micro-label" id="storiesPageLabel">Showing 1–3 of 6</span>
               <button type="button" class="btn btn-glass btn-sm" id="storiesPrevBtn" aria-label="Previous stories">←</button>
               <button type="button" class="btn btn-glass btn-sm" id="storiesNextBtn" aria-label="Next stories">→</button>
@@ -498,110 +509,110 @@
       </div>
     </section>
 
-    <!-- PHASE 4: VECTOR BOUTIQUE & TABBED CREATIVE STUDIOS -->
+    <!-- VECTOR BOUTIQUE & TABBED CREATIVE STUDIOS -->
     <section id="shop">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill coral" data-i18n="shopBadge">Galgo Gear &amp; Organic Apparel</span>
+            <span class="section-kicker" data-i18n="shopBadge">Galgo Gear &amp; Organic Apparel</span>
             <h2 data-i18n="shopTitle">Sighthound Boutique &amp; Design Studios</h2>
           </div>
-          <p data-i18n="shopDesc">100% of net proceeds fund sighthound rehabilitation &amp; zero-cost fosters. Guardian and Protector members save 15% and earn up to 2× Galgo Points.</p>
+          <p data-i18n="shopDesc">100% of net proceeds fund vet care and $0 fosters; Guardian donors save 15% and earn up to 2× Points.</p>
         </div>
 
-        <!-- PHASE 10: MERCH DESIGNER 2.0, DRESS STUDIO & PoC PROJECT LAB -->
+        <!-- MERCH DESIGNER 2.0, DRESS STUDIO & PoC PROJECT LAB -->
         <div class="glass-card studio-shell">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <div class="segmented" role="tablist">
-              <button type="button" class="seg-btn active" id="tabStudioLab" data-i18n="studioTabLab">Merch Designer 2.0 &amp; PoC</button>
-              <button type="button" class="seg-btn" id="tabStudioDress" data-i18n="studioTabDress">Dress Your Galgo Studio</button>
-              <button type="button" class="seg-btn" id="tabStudioPocs">PoC Projects (2)</button>
+          <div class="flex-between flex-wrap gap-sm">
+            <div class="segmented" role="tablist" aria-label="Boutique design studios">
+              <button type="button" class="seg-btn active" id="tabStudioLab" role="tab" aria-selected="true" aria-controls="panelStudioLab" data-i18n="studioTabLab">Merch Designer 2.0 &amp; PoC</button>
+              <button type="button" class="seg-btn" id="tabStudioDress" role="tab" aria-selected="false" aria-controls="panelStudioDress" data-i18n="studioTabDress">Dress Your Galgo Studio</button>
+              <button type="button" class="seg-btn" id="tabStudioPocs" role="tab" aria-selected="false" aria-controls="panelStudioPocs">PoC Projects (2)</button>
             </div>
-            <span class="micro-label" id="shopDiscountNote" style="color:var(--teal);"></span>
+            <span class="micro-label text-teal" id="shopDiscountNote"></span>
           </div>
 
           <!-- Panel A: Merch Designer 2.0 & PoC Generator -->
-          <div class="studio-body" id="panelStudioLab">
+          <div class="studio-body" id="panelStudioLab" role="tabpanel" aria-labelledby="tabStudioLab">
             <div class="studio-stage">
-              <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:8px; flex-wrap:wrap;">
-                <div class="pill-bar" id="labSupportPills" style="gap:5px;"></div>
-                <div style="display:flex; gap:4px;">
-                  <button type="button" class="pill-btn active" id="labSideFront" style="padding:5px 11px; font-size:0.72rem;" data-i18n="teeFront">Front</button>
-                  <button type="button" class="pill-btn" id="labSideBack" style="padding:5px 11px; font-size:0.72rem;" data-i18n="teeBack">Back</button>
+              <div class="flex-between flex-wrap gap-xs w-full">
+                <div class="pill-bar gap-xs" id="labSupportPills"></div>
+                <div class="flex-row gap-xs">
+                  <button type="button" class="pill-btn active" id="labSideFront" aria-pressed="true" data-i18n="teeFront">Front</button>
+                  <button type="button" class="pill-btn" id="labSideBack" aria-pressed="false" data-i18n="teeBack">Back</button>
                 </div>
               </div>
-              <div id="merchLabSvgSlot"></div>
-              <div class="micro-label" id="merchLabMeta" style="text-align:center;">FGC-TEE-RUN-TEA-26 · Organic Tee · Petrol Teal</div>
+              <div id="merchLabSvgSlot" class="merch-svg-slot stage-slot"></div>
+              <div class="micro-label text-center" id="merchLabMeta">FGC-TEE-RUN-TEA-26 · Organic Tee · Petrol Teal</div>
             </div>
 
             <div>
-              <div class="grid-2" style="gap:10px;">
-                <div class="field" style="margin-bottom:10px;">
+              <div class="grid-2 gap-sm">
+                <div class="field mb-sm">
                   <label for="labEditionSelect" data-i18n="teeEditionLbl">Campaign Edition</label>
                   <select id="labEditionSelect"></select>
                 </div>
-                <div class="field" style="margin-bottom:10px;">
+                <div class="field mb-sm">
                   <label for="labCustomTextInput" data-i18n="labCustomTextLbl">Custom Text Overlay (Optional)</label>
                   <input id="labCustomTextInput" type="text" maxlength="24" placeholder="e.g. BOWIE · RANCAGUA" />
                 </div>
               </div>
 
-              <div class="grid-2" style="gap:10px;">
-                <div class="field" style="margin-bottom:10px;">
+              <div class="grid-2 gap-sm">
+                <div class="field mb-sm">
                   <label for="labScaleSelect" data-i18n="labScaleLbl">Print Size</label>
                   <select id="labScaleSelect">
-                    <option value="S">S (Compact)</option>
-                    <option value="M" selected>M (Standard)</option>
-                    <option value="L">L (Bold)</option>
+                    <option value="S" data-i18n="labScaleS">S (Compact)</option>
+                    <option value="M" selected data-i18n="labScaleM">M (Standard)</option>
+                    <option value="L" data-i18n="labScaleL">L (Bold)</option>
                   </select>
                 </div>
-                <div class="field" style="margin-bottom:10px;">
+                <div class="field mb-sm">
                   <label for="labPosSelect" data-i18n="labPosLbl">Position</label>
                   <select id="labPosSelect">
-                    <option value="top">Upper Chest</option>
-                    <option value="center" selected>Center</option>
-                    <option value="low">Lower</option>
+                    <option value="top" data-i18n="labPosTop">Upper Chest</option>
+                    <option value="center" selected data-i18n="labPosCenter">Center</option>
+                    <option value="low" data-i18n="labPosLow">Lower</option>
                   </select>
                 </div>
               </div>
 
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div class="flex-between flex-wrap gap-sm">
                 <div>
-                  <span class="micro-label" data-i18n="teeColorLbl">Colorway</span>
-                  <div class="swatch-row" id="labColorSwatches" style="margin:6px 0 4px;"></div>
+                  <span class="micro-label" data-i18n="teeColorLbl">Organic Cotton Colorway</span>
+                  <div class="swatch-row mt-xs mb-xs" id="labColorSwatches"></div>
                 </div>
                 <div>
-                  <span class="micro-label" data-i18n="labBatchLbl">PoC Batch Size</span>
-                  <div style="display:flex; gap:6px; margin-top:6px;">
-                    <button type="button" class="pill-btn" data-lab-batch="50" style="padding:5px 11px; font-size:0.74rem;">50 u.</button>
-                    <button type="button" class="pill-btn active" data-lab-batch="100" style="padding:5px 11px; font-size:0.74rem;">100 u.</button>
-                    <button type="button" class="pill-btn" data-lab-batch="300" style="padding:5px 11px; font-size:0.74rem;">300 u.</button>
+                  <span class="micro-label" data-i18n="labBatchLbl">PoC Batch Size (Unit Economics)</span>
+                  <div class="flex-row gap-xs mt-xs" role="group" aria-label="PoC batch size">
+                    <button type="button" class="pill-btn" data-lab-batch="50" aria-pressed="false">50 u.</button>
+                    <button type="button" class="pill-btn active" data-lab-batch="100" aria-pressed="true">100 u.</button>
+                    <button type="button" class="pill-btn" data-lab-batch="300" aria-pressed="false">300 u.</button>
                   </div>
                 </div>
               </div>
 
               <div class="poc-econ-strip" id="labUnitEconBox"></div>
 
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" id="labSavePocBtn" style="flex:1;" data-i18n="labSavePocBtn">Save PoC Project</button>
-                <button type="button" class="btn btn-acid btn-sm" id="labAddSampleBtn" style="flex:1;">+ Sample to Bag</button>
+              <div class="flex-row flex-wrap gap-xs">
+                <button type="button" class="btn btn-primary btn-sm flex-1" id="labSavePocBtn" data-i18n="labSavePocBtn">Save PoC Project</button>
+                <button type="button" class="btn btn-acid btn-sm flex-1" id="labAddSampleBtn">+ Sample to Bag</button>
                 <button type="button" class="btn btn-glass btn-sm" id="labExportPngBtn" data-i18n="labExportPngBtn">Tech-Pack PNG</button>
               </div>
             </div>
           </div>
 
           <!-- Panel B: Dress Your Galgo Sighthound Fit Studio -->
-          <div class="studio-body hidden" id="panelStudioDress">
+          <div class="studio-body hidden" id="panelStudioDress" role="tabpanel" aria-labelledby="tabStudioDress">
             <div class="studio-stage">
-              <div id="dressSvgSlot" style="width:100%; display:flex; justify-content:center;"></div>
-              <div class="micro-label" id="dressComboSummary" style="text-align:center;">Coat: Petrol Teal · Martingale: Warm Coral · Snood: Acid Lime</div>
+              <div id="dressSvgSlot" class="dress-svg-slot stage-slot"></div>
+              <div class="micro-label text-center" id="dressComboSummary">Coat: Petrol Teal · Martingale: Warm Coral · Snood: Acid Lime</div>
             </div>
 
             <div>
               <span class="micro-label" data-i18n="dressToneLbl">Galgo Coat Tone</span>
               <div class="swatch-row" id="dressDogSwatches"></div>
 
-              <div class="grid-3" style="gap:12px; margin-bottom:10px;">
+              <div class="grid-3 gap-sm mb-sm">
                 <div>
                   <span class="micro-label" data-i18n="dressCoatLbl">Thermal Coat</span>
                   <div class="swatch-row" id="dressCoatSwatches"></div>
@@ -615,27 +626,27 @@
                   <div class="swatch-row" id="dressSnoodSwatches"></div>
                 </div>
               </div>
-              <button type="button" class="btn btn-acid" id="addCustomKitBtn" style="width:100%;">Add Custom Sighthound Kit ($38.900 CLP)</button>
+              <button type="button" class="btn btn-acid w-full" id="addCustomKitBtn">Add Custom Sighthound Kit ($38.900 CLP)</button>
             </div>
           </div>
 
           <!-- Panel C: Saved PoC Projects Comparison Gallery -->
-          <div class="hidden" id="panelStudioPocs" style="margin-top:20px;">
-            <div class="grid-2" id="savedPocsGrid" style="gap:14px;"></div>
+          <div class="hidden mt-md" id="panelStudioPocs" role="tabpanel" aria-labelledby="tabStudioPocs">
+            <div class="grid-2 gap-sm" id="savedPocsGrid"></div>
           </div>
         </div>
 
         <!-- Boutique Filter Bar + Preview Member Pricing -->
         <div class="shop-toolbar">
-          <div class="pill-bar">
-            <button type="button" class="pill-btn active" data-shop-filter="all" data-i18n="shopFilterAll">All Products (8)</button>
-            <button type="button" class="pill-btn" data-shop-filter="gear" data-i18n="shopFilterGear">Sighthound Gear</button>
-            <button type="button" class="pill-btn" data-shop-filter="apparel" data-i18n="shopFilterApparel">Donor Apparel</button>
-            <button type="button" class="pill-btn" data-shop-filter="bundle" data-i18n="shopFilterBundle">Summer Bundles</button>
+          <div class="pill-bar" role="group" aria-label="Filter boutique products">
+            <button type="button" class="pill-btn active" data-shop-filter="all" aria-pressed="true" data-i18n="shopFilterAll">All Products (8)</button>
+            <button type="button" class="pill-btn" data-shop-filter="gear" aria-pressed="false" data-i18n="shopFilterGear">Sighthound Gear</button>
+            <button type="button" class="pill-btn" data-shop-filter="apparel" aria-pressed="false" data-i18n="shopFilterApparel">Donor Apparel</button>
+            <button type="button" class="pill-btn" data-shop-filter="bundle" aria-pressed="false" data-i18n="shopFilterBundle">Summer Bundles</button>
           </div>
           <label class="discount-switch">
             <input type="checkbox" id="previewDiscountCheck" />
-            <span data-i18n="previewDiscountLabel">Preview 15% Guardian Member Pricing</span>
+            <span data-i18n="previewDiscountLabel">Preview 15% Guardian Donor Pricing</span>
           </label>
         </div>
 
@@ -649,89 +660,89 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill" data-i18n="eventsBadge">Summer Community Calendar · Dec–Feb</span>
+            <span class="section-kicker" data-i18n="eventsBadge">Summer Community Calendar · Dec–Feb</span>
             <h2 data-i18n="eventsTitle">Summer Community Events</h2>
           </div>
-          <p data-i18n="eventsDesc">Join family-friendly events across Rancagua, Santiago, and online to meet adopted galgos, earn Galgo Points, and support rescues.</p>
+          <p data-i18n="eventsDesc">RSVP for Rancagua, Santiago, and online events to meet adopted galgos and earn Galgo Points.</p>
         </div>
 
-        <div class="grid-3" id="summerRoadmapGrid" style="margin-bottom:24px;"></div>
+        <div class="grid-3 mb-lg" id="summerRoadmapGrid"></div>
 
-        <div class="pill-bar" style="margin-bottom:18px;">
-          <button type="button" class="pill-btn active" data-ev-filter="all" data-i18n="evFilterAll">All Events (6)</button>
-          <button type="button" class="pill-btn" data-ev-filter="flagship" data-i18n="evFilterFlagship">Flagship</button>
-          <button type="button" class="pill-btn" data-ev-filter="community" data-i18n="evFilterCommunity">Community</button>
-          <button type="button" class="pill-btn" data-ev-filter="creative" data-i18n="evFilterCreative">Creative &amp; Live</button>
+        <div class="pill-bar mb-md" role="group" aria-label="Filter summer events">
+          <button type="button" class="pill-btn active" data-ev-filter="all" aria-pressed="true" data-i18n="evFilterAll">All Events (6)</button>
+          <button type="button" class="pill-btn" data-ev-filter="flagship" aria-pressed="false" data-i18n="evFilterFlagship">Flagship</button>
+          <button type="button" class="pill-btn" data-ev-filter="community" aria-pressed="false" data-i18n="evFilterCommunity">Community</button>
+          <button type="button" class="pill-btn" data-ev-filter="creative" aria-pressed="false" data-i18n="evFilterCreative">Creative &amp; Live</button>
         </div>
 
         <div class="grid-3" id="summerEventsGrid"></div>
 
         <div class="csr-banner">
-          <div style="max-width:680px;">
-            <h3 style="font-size:1.25rem; margin-bottom:4px;" data-i18n="csrCalloutTitle">Own a Business in O’Higgins or RM? Sponsor a Summer Event</h3>
-            <p style="font-size:0.86rem; color:var(--text-secondary);" data-i18n="csrCalloutSub">We are onboarding 5 local CSR allies (Bronze $150k · Silver $350k · Gold $600k) with brand presence at Rancagua Bingo and Feb 1 Galgo-a-thon.</p>
+          <div>
+            <h3 class="heading-sm mb-xs" data-i18n="csrCalloutTitle">Own a Business in O’Higgins or RM? Sponsor a Summer Event</h3>
+            <p class="text-sm text-secondary" data-i18n="csrCalloutSub">We are onboarding 5 local CSR allies (Bronze $150k · Silver $350k · Gold $600k) with brand presence at Rancagua Bingo and Feb 1 Galgo-a-thon.</p>
           </div>
           <button type="button" class="btn btn-primary" id="openCsrModalBtn" data-i18n="csrCalloutBtn">Become a CSR Sponsor →</button>
         </div>
-        <div style="margin-top:18px;">
-          <div class="micro-label" style="color:var(--teal); margin-bottom:10px;" data-i18n="liveCsrHeading">Local Community Allies Supporting Summer 2026</div>
+        <div class="mt-md">
+          <div class="micro-label text-teal mb-sm" data-i18n="liveCsrHeading">Local Community Allies Supporting Summer 2026</div>
           <div class="grid-3" id="liveCsrAlliesGrid"></div>
         </div>
-        <!-- Phase 7: 3 Volunteer Squads (Zero-Cost Foster, Content Team & Field) -->
-        <div style="margin-top:26px;">
-          <h3 style="font-size:1.25rem; margin-bottom:14px;" data-i18n="squadsTitle">Volunteer Squads · Join From Rancagua or Online</h3>
+
+        <!-- 3 Volunteer Squads -->
+        <div class="mt-lg">
+          <h3 class="heading-sm mb-sm" data-i18n="squadsTitle">Volunteer Squads · Join From Rancagua or Online</h3>
           <div class="grid-3" id="volunteerSquadsGrid"></div>
         </div>
       </div>
     </section>
 
-    <!-- PHASE 5B: CANVAS FOOTAGE STUDIO (DELTATIME), ASSET KIT PNG & POLL -->
+    <!-- CANVAS FOOTAGE STUDIO, ASSET KIT PNG & POLL -->
     <section id="social">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill aqua" data-i18n="mediaBadge">Campaign Media &amp; Asset Kit</span>
+            <span class="section-kicker" data-i18n="mediaBadge">Campaign Media &amp; Asset Kit</span>
             <h2 data-i18n="mediaTitle">Interactive Reels &amp; Downloadable Campaign Kit</h2>
           </div>
-          <p data-i18n="mediaDesc">Explore interactive campaign reels and download ready-to-share PNG graphics for Instagram, WhatsApp groups, or community boards.</p>
+          <p data-i18n="mediaDesc">Preview interactive reels and export bilingual PNG campaign graphics in one click.</p>
         </div>
 
-        <div class="grid-2" style="align-items:start;">
+        <div class="grid-2">
           <!-- DeltaTime Canvas Footage Studio -->
           <div class="glass-card" id="footage">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-              <h3 style="font-size:1.2rem;" data-i18n="footageTitle">Interactive Story Reels</h3>
-              <span class="micro-label" style="color:var(--teal);">@fundaciongalgoschile</span>
+            <div class="flex-between flex-wrap gap-xs mb-sm">
+              <h3 class="heading-sm" data-i18n="footageTitle">Interactive Story Reels</h3>
+              <span class="micro-label text-teal">@fundaciongalgoschile</span>
             </div>
 
-            <div class="pill-bar" id="reelPills" style="margin-bottom:12px;"></div>
+            <div class="pill-bar mb-sm" id="reelPills"></div>
             <canvas id="footageCanvas" class="footage-frame" width="640" height="340" aria-label="Animated campaign footage canvas"></canvas>
 
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <div class="flex-row flex-wrap gap-xs mt-sm">
               <button type="button" class="btn btn-primary btn-sm" id="reelPlayPauseBtn" data-i18n="btnPlayPause">Pause</button>
               <button type="button" class="btn btn-glass btn-sm" id="reelSpeedBtn">1×</button>
               <button type="button" class="btn btn-acid btn-sm" id="reelExportBtn" data-i18n="btnExportFrame">Save Frame PNG</button>
             </div>
 
             <!-- Live Community Poll -->
-            <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--glass-border);">
-              <h4 style="font-size:1.05rem;" data-i18n="pollTitle">Community Poll · Feb 1 World Galgo Day</h4>
-              <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:2px;" data-i18n="pollSub">Which summer activity are you most excited to join?</p>
+            <div class="divider-top mt-md">
+              <h4 class="heading-sm" data-i18n="pollTitle">Community Poll · Feb 1 World Galgo Day</h4>
               <div class="poll-list" id="communityPollList"></div>
             </div>
           </div>
 
           <!-- Instant Bilingual PNG Asset Kit -->
           <div class="glass-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <h3 style="font-size:1.2rem;" data-i18n="assetsTitle">Campaign Asset Kit (Instant PNG)</h3>
-              <span class="micro-label" style="color:var(--coral-deep);">EN / ES Auto</span>
+            <div class="flex-between mb-sm">
+              <h3 class="heading-sm" data-i18n="assetsTitle">Campaign Asset Kit (Instant PNG)</h3>
+              <span class="micro-label text-coral">EN / ES Auto</span>
             </div>
             <div class="asset-kit-grid" id="assetKitGrid"></div>
 
-            <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--glass-border); display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+            <div class="divider-top mt-md flex-between flex-wrap gap-xs">
               <span class="micro-label">@fundaciongalgoschile · 58K+</span>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <div class="flex-row flex-wrap gap-xs">
                 <a href="https://www.instagram.com/fundaciongalgoschile" target="_blank" rel="noopener" class="btn btn-glass btn-sm">IG ↗</a>
                 <a href="https://www.tiktok.com/@fundacion_galgos_chile" target="_blank" rel="noopener" class="btn btn-glass btn-sm">TikTok ↗</a>
                 <a href="https://www.facebook.com/fundaciongalgoschile" target="_blank" rel="noopener" class="btn btn-glass btn-sm">FB ↗</a>
@@ -740,79 +751,79 @@
             </div>
           </div>
         </div>
-        <!-- Phase 6: Live #RunFreeArt2026 Gallery & Community Donor Wall -->
-        <div class="grid-2" style="margin-top:22px; align-items:start;">
+
+        <!-- Live #RunFreeArt2026 Gallery & Community Donor Wall -->
+        <div class="grid-2 mt-md">
           <div class="glass-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-              <h3 style="font-size:1.15rem;" data-i18n="artGalleryTitle">#RunFreeArt2026 Live Community Gallery</h3>
+            <div class="flex-between flex-wrap gap-sm mb-sm">
+              <h3 class="heading-sm" data-i18n="artGalleryTitle">#RunFreeArt2026 Live Community Gallery</h3>
               <button type="button" class="btn btn-coral btn-sm" id="openArtFromGalleryBtn" data-i18n="artGalleryBtn">+ Submit Artwork</button>
             </div>
-            <div style="display:grid; gap:10px;" id="artGalleryGrid"></div>
+            <div class="stack-grid-sm" id="artGalleryGrid"></div>
           </div>
 
           <div class="glass-card">
-            <h3 style="font-size:1.15rem; margin-bottom:4px;" data-i18n="donorWallTitle">Community Wall · Notes for the Pack</h3>
-            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;" data-i18n="donorWallSub">Leave a note of encouragement for rescued greyhounds and foster families.</p>
-            <form id="donorWallForm" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-              <input id="wallAuthorInput" type="text" required placeholder="Your name" data-i18n-placeholder="phWallName" style="flex:0.8; min-width:120px; padding:10px 12px; border-radius:10px; border:1.5px solid var(--glass-border-strong); background:#FFFFFF;" />
-              <input id="wallMsgInput" type="text" required placeholder="Write a message for the galgos..." data-i18n-placeholder="phWallMsg" style="flex:1.6; min-width:180px; padding:10px 12px; border-radius:10px; border:1.5px solid var(--glass-border-strong); background:#FFFFFF;" />
+            <h3 class="heading-sm mb-sm" data-i18n="donorWallTitle">Community Wall · Notes for the Pack</h3>
+            <form id="donorWallForm" class="wall-form mb-sm">
+              <input id="wallAuthorInput" class="wall-input" type="text" required placeholder="Your name" data-i18n-placeholder="phWallName" aria-label="Your name" />
+              <input id="wallMsgInput" class="wall-input wall-input--msg" type="text" required placeholder="Write a message for the galgos..." data-i18n-placeholder="phWallMsg" aria-label="Write a message for the galgos" />
               <button type="submit" class="btn btn-primary btn-sm" data-i18n="wallPostBtn">Post Note</button>
             </form>
-            <div style="display:grid; gap:8px;" id="donorWallList"></div>
+            <div class="stack-grid-sm" id="donorWallList"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PHASE 5C: INSTITUTIONAL HUB, MERLÍN ORIGIN, RUC STEPPER & 6 OFFICIAL DOCS -->
+    <!-- INSTITUTIONAL HUB, MERLÍN ORIGIN, RUC STEPPER & 6 OFFICIAL DOCS -->
     <section id="about">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="badge-pill teal" data-i18n="aboutBadge">Heritage, Transparency &amp; Ley 21.020</span>
+            <span class="section-kicker" data-i18n="aboutBadge">Heritage, Transparency &amp; Ley 21.020</span>
             <h2 data-i18n="aboutTitle">Institutional Hub &amp; Legal Protection</h2>
           </div>
-          <p data-i18n="aboutDesc">Born in 2018 from Merlín’s rescue in Quilicura, Fundación Galgos Chile combines open-book accounting with active legal prosecution of greyhound abuse.</p>
+          <p data-i18n="aboutDesc">Founded in 2018 after Merlín’s rescue, uniting open-book care with active Ley 21.020 legal defense.</p>
         </div>
 
-        <div class="glass-card" id="merlinOriginCard" style="margin-bottom:22px;"></div>
-        <!-- Phase 7: 2018–2026 Heritage Timeline -->
-        <div style="margin-bottom:24px;">
-          <h3 style="font-size:1.22rem; margin-bottom:14px;" data-i18n="timelineTitle">Milestones · From Merlín (2018) to Summer 2026</h3>
+        <div class="glass-card mb-md" id="merlinOriginCard"></div>
+
+        <!-- 2018–2026 Heritage Timeline -->
+        <div class="mb-lg">
+          <h3 class="heading-sm mb-sm" data-i18n="timelineTitle">Milestones · From Merlín (2018) to Summer 2026</h3>
           <div class="grid-4" id="heritageTimelineGrid"></div>
         </div>
 
-        <!-- Phase 7: Sighthound-Safe Partner Vet Clinics -->
-        <div style="margin-bottom:24px;">
-          <h3 style="font-size:1.22rem; margin-bottom:14px;" data-i18n="clinicsTitle">Sighthound-Safe Partner Clinics (Propofol / Isoflurane)</h3>
+        <!-- Sighthound-Safe Partner Vet Clinics -->
+        <div class="mb-lg">
+          <h3 class="heading-sm mb-sm" data-i18n="clinicsTitle">Sighthound-Safe Partner Clinics (Propofol / Isoflurane)</h3>
           <div class="grid-4" id="partnerClinicsGrid"></div>
         </div>
 
         <!-- 4-Step Fiscalía RUC Legal Protocol -->
-        <div class="glass-card" style="margin-bottom:24px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-            <h3 style="font-size:1.25rem;" data-i18n="rucTitle">How to File a Fiscalía RUC Abuse Report (Ley 21.020)</h3>
+        <div class="glass-card mb-lg">
+          <div class="flex-between flex-wrap gap-sm mb-md">
+            <h3 class="heading-sm" data-i18n="rucTitle">How to File a Fiscalía RUC Abuse Report (Ley 21.020)</h3>
             <button type="button" class="btn btn-coral btn-sm" id="rucOpenAlertBtn" data-i18n="rucActionBtn">Open Confidential Alert Portal →</button>
           </div>
           <div class="grid-4" id="rucStepperGrid"></div>
         </div>
 
         <!-- 6 Official Documents Library -->
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-          <h3 style="font-size:1.3rem;" data-i18n="docsTitle">Official Guides, Contracts &amp; Financial Ledger</h3>
-          <div class="pill-bar">
-            <button type="button" class="pill-btn active" data-doc-filter="all" data-i18n="docFilterAll">All Docs (6)</button>
-            <button type="button" class="pill-btn" data-doc-filter="care" data-i18n="docFilterCare">Care &amp; Adoption</button>
-            <button type="button" class="pill-btn" data-doc-filter="legal" data-i18n="docFilterLegal">Legal &amp; RUC</button>
-            <button type="button" class="pill-btn" data-doc-filter="transparency" data-i18n="docFilterTrans">Transparency</button>
+        <div class="flex-between flex-wrap gap-sm mb-md">
+          <h3 class="heading-sm" data-i18n="docsTitle">Official Guides, Contracts &amp; Financial Ledger</h3>
+          <div class="pill-bar" role="group" aria-label="Filter official documents">
+            <button type="button" class="pill-btn active" data-doc-filter="all" aria-pressed="true" data-i18n="docFilterAll">All Docs (6)</button>
+            <button type="button" class="pill-btn" data-doc-filter="care" aria-pressed="false" data-i18n="docFilterCare">Care &amp; Adoption</button>
+            <button type="button" class="pill-btn" data-doc-filter="legal" aria-pressed="false" data-i18n="docFilterLegal">Legal &amp; RUC</button>
+            <button type="button" class="pill-btn" data-doc-filter="transparency" aria-pressed="false" data-i18n="docFilterTrans">Transparency</button>
           </div>
         </div>
         <div class="grid-3" id="institutionalDocsGrid"></div>
 
-
-        <!-- Phase 6: Official Bilingual FAQ Accordion (galgos.cl) -->
-        <div id="faq" style="margin-top:28px;">
-          <h3 style="font-size:1.3rem; margin-bottom:14px;" data-i18n="faqTitle">Frequently Asked Questions (galgos.cl)</h3>
+        <!-- Official Bilingual FAQ Accordion -->
+        <div id="faq" class="mt-lg">
+          <h3 class="heading-sm mb-sm" data-i18n="faqTitle">Frequently Asked Questions (galgos.cl)</h3>
           <div class="faq-list" id="faqAccordion"></div>
         </div>
       </div>
@@ -824,59 +835,54 @@
     <div class="container">
       <div class="footer-row">
         <div>
-          <strong style="font-family:var(--font-display); font-size:1.05rem;">Fundación Galgos Chile</strong>
-          <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;" id="alertCountBadge">Confidential Ley 21.020 channel</div>
+          <strong class="brand-name">Fundación Galgos Chile</strong>
+          <div class="footer-meta" id="alertCountBadge">Confidential Ley 21.020 channel</div>
         </div>
         <div class="social-links">
           <a href="https://galgos.cl/" target="_blank" rel="noopener" class="btn btn-glass btn-sm">galgos.cl ↗</a>
           <a href="https://www.instagram.com/fundaciongalgoschile" target="_blank" rel="noopener" class="btn btn-glass btn-sm">Instagram ↗</a>
-          <button type="button" class="btn btn-glass btn-sm" id="footerPitchBtn" data-i18n="footerPitchLink">Executive Pitch (P)</button>
+          <button type="button" class="btn btn-glass btn-sm" id="footerPitchBtn" data-i18n="footerPitchLink">Executive Impact Deck (P)</button>
           <button type="button" class="btn btn-glass btn-sm" id="resetDemoBtn" data-i18n="resetDemo">↺ Reset Demo</button>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- PHASE 9: CONCEPT CART & LIVE POINTS RESCUE BAG DRAWER -->
+  <!-- RESCUE BAG DRAWER (INLINE RECEIPT VIEW · ZERO NESTED MODALS) -->
   <div class="backdrop drawer-mode" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Rescue Bag">
     <div class="glass-drawer">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:14px; border-bottom:1px solid var(--glass-border); margin-bottom:14px;">
-          <h3 style="font-size:1.25rem;" data-i18n="bagTitle">Your Rescue Bag</h3>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="btn btn-acid btn-sm" id="bagDemoFillBtn" style="min-height:44px; padding:4px 10px; font-size:0.74rem;" data-i18n="bagDemoFill">⚡ Demo</button>
-            <button type="button" class="btn btn-glass btn-sm" id="closeBagBtn" style="min-height:44px; padding:4px 10px;">✕</button>
-          </div>
+      <div class="bag-header">
+        <h3 class="heading-sm" data-i18n="bagTitle">Your Rescue Bag</h3>
+        <div class="bag-header-actions">
+          <button type="button" class="btn btn-acid btn-sm" id="bagDemoFillBtn" data-i18n="bagDemoFill">⚡ Demo</button>
+          <button type="button" class="btn btn-glass btn-sm" id="closeBagBtn" aria-label="Close Rescue Bag">✕</button>
         </div>
-        <div id="cartDrawerItems"></div>
       </div>
-      <div style="border-top:1px solid var(--glass-border); padding-top:14px;">
-        <div class="bag-pts-banner" id="bagPointsPreview"></div>
-        <div class="bag-coupon-box" id="bagCouponZone"></div>
-        <div class="bag-nudge" id="bagMemberNudge"></div>
-        <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:6px;">
-          <span data-i18n="bagSubtotal">Subtotal</span><strong id="bagSubtotalVal">$0 CLP</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--success); margin-bottom:6px;" id="bagDiscountRow">
-          <span data-i18n="bagDiscount">Guardian Member Perk (15% OFF)</span><strong id="bagDiscountVal">-$0 CLP</strong>
-        </div>
-        <div style="display:none; justify-content:space-between; font-size:0.84rem; color:var(--teal); margin-bottom:8px;" id="bagCouponRow">
-          <span data-i18n="bagCouponRowLbl">Points Coupon Applied</span><strong id="bagCouponVal">-$0 CLP</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-top:4px;">
-          <strong data-i18n="bagTotal">Total</strong>
-          <strong id="cartDrawerTotal" style="font-family:var(--font-display); font-size:1.35rem; color:var(--teal);">$0 CLP</strong>
-        </div>
-        <button type="button" class="btn btn-primary" id="bagCheckoutBtn" style="width:100%;" data-i18n="bagCheckoutBtn">Complete Order &amp; Earn Points →</button>
-      </div>
-    </div>
-  </div>
 
-  <!-- PHASE 9: POST-CHECKOUT IMPACT & POINTS RECEIPT MODAL -->
-  <div class="backdrop" id="orderReceiptModal" role="dialog" aria-modal="true" aria-label="Order Confirmation and Points Earned">
-    <div class="glass-modal">
-      <button type="button" class="close-btn" data-close-modal="orderReceiptModal" aria-label="Close">✕</button>
-      <div id="orderReceiptBody"></div>
+      <div id="bagCartView" class="card-col-between flex-1">
+        <div id="cartDrawerItems"></div>
+        <div class="bag-summary">
+          <div class="bag-pts-banner" id="bagPointsPreview"></div>
+          <div class="bag-coupon-box" id="bagCouponZone"></div>
+          <div class="bag-nudge" id="bagMemberNudge"></div>
+          <div class="bag-summary-row">
+            <span data-i18n="bagSubtotal">Subtotal</span><strong id="bagSubtotalVal" class="tabular-nums">$0 CLP</strong>
+          </div>
+          <div class="bag-summary-row bag-summary-row--discount" id="bagDiscountRow">
+            <span data-i18n="bagDiscount">Guardian Donor Perk (15% OFF)</span><strong id="bagDiscountVal" class="tabular-nums">-$0 CLP</strong>
+          </div>
+          <div class="bag-summary-row bag-summary-row--coupon hidden-row" id="bagCouponRow">
+            <span data-i18n="bagCouponRowLbl">Points Coupon Applied</span><strong id="bagCouponVal" class="tabular-nums">-$0 CLP</strong>
+          </div>
+          <div class="bag-summary-row bag-summary-row--total">
+            <strong data-i18n="bagTotal">Total</strong>
+            <strong id="cartDrawerTotal" class="bag-total-val tabular-nums">$0 CLP</strong>
+          </div>
+          <button type="button" class="btn btn-primary w-full" id="bagCheckoutBtn" data-i18n="bagCheckoutBtn">Complete Order &amp; Earn Points →</button>
+        </div>
+      </div>
+
+      <div id="bagReceiptView" class="bag-receipt-view hidden" aria-live="polite"></div>
     </div>
   </div>
 
@@ -888,8 +894,7 @@
     </div>
   </div>
 
-
-  <!-- PHASE 8: MEMBER CONTROL CENTER MODAL -->
+  <!-- MEMBER CONTROL CENTER MODAL -->
   <div class="backdrop" id="memberModal" role="dialog" aria-modal="true" aria-label="Member Control Center">
     <div class="glass-modal wide-modal">
       <button type="button" class="close-btn" data-close-modal="memberModal" aria-label="Close">✕</button>
@@ -897,7 +902,7 @@
     </div>
   </div>
 
-  <!-- PHASE 11: EXECUTIVE PITCH MODE 2.0 DECK MODAL -->
+  <!-- EXECUTIVE PITCH MODE 2.0 DECK MODAL -->
   <div class="backdrop" id="pitchModal" role="dialog" aria-modal="true" aria-label="Executive Pitch Mode 2.0">
     <div class="glass-modal pitch-deck-modal">
       <button type="button" class="close-btn" data-close-modal="pitchModal" aria-label="Close">✕</button>
@@ -905,18 +910,18 @@
     </div>
   </div>
 
-  <!-- GALGO IN DANGER MODAL -->
+  <!-- GALGO IN DANGER MODAL (EXCEPTION BADGE KEPT FOR URGENT LEY 21.020) -->
   <div class="backdrop" id="dangerAlertModal" role="dialog" aria-modal="true" aria-label="Report Galgo in Danger">
     <div class="glass-modal">
       <button type="button" class="close-btn" data-close-modal="dangerAlertModal" aria-label="Close">✕</button>
       <span class="badge-pill danger" data-i18n="alertModalBadge">Urgent Protection · Ley 21.020</span>
-      <h2 style="font-size:1.6rem; margin:10px 0 6px;" data-i18n="alertModalTitle">Saw a Galgo in Danger?</h2>
-      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:18px;" data-i18n="alertModalDesc">
+      <h2 class="heading-modal mt-sm mb-xs" data-i18n="alertModalTitle">Saw a Galgo in Danger?</h2>
+      <p class="text-sm text-secondary mb-md" data-i18n="alertModalDesc">
         Log location and safe evidence anonymously. Never confront aggressors directly; file with Carabineros / PDI (BIDEMA) to obtain a Fiscalía RUC.
       </p>
       <form id="dangerAlertForm">
         <div class="field">
-          <label for="alertLocation" data-i18n="alertLocLbl">Comuna &amp; Region</label>
+          <label for="alertLocation" data-i18n="alertLocLbl">City / District &amp; Region</label>
           <input id="alertLocation" type="text" placeholder="e.g., Rancagua, O'Higgins / Lampa, RM" data-i18n-placeholder="phAlertLoc" required />
         </div>
         <div class="field">
@@ -925,9 +930,9 @@
         </div>
         <div class="field">
           <label for="alertDetails" data-i18n="alertDetLbl">Situation &amp; Evidence Available</label>
-          <textarea id="alertDetails" rows="3" placeholder="Details, reference, photos/video..." data-i18n-placeholder="phAlertDet" required></textarea>
+          <textarea id="alertDetails" rows="3" placeholder="Details, street reference, photos/video..." data-i18n-placeholder="phAlertDet" required></textarea>
         </div>
-        <button type="submit" class="btn btn-coral" style="width:100%;" data-i18n="alertSubmit">Register Confidential Alert</button>
+        <button type="submit" class="btn btn-coral w-full" data-i18n="alertSubmit">Register Confidential Alert</button>
       </form>
     </div>
   </div>
@@ -936,9 +941,8 @@
   <div class="backdrop" id="fosterModal" role="dialog" aria-modal="true" aria-label="Foster and Volunteer Application">
     <div class="glass-modal">
       <button type="button" class="close-btn" data-close-modal="fosterModal" aria-label="Close">✕</button>
-      <span class="badge-pill coral" data-i18n="fosterModalBadge">Hogar Temporal Costo Cero</span>
-      <h2 style="font-size:1.6rem; margin:10px 0 6px;" data-i18n="fosterModalTitle">Join Our Foster &amp; Volunteer Network</h2>
-      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:18px;" data-i18n="fosterModalDesc">
+      <h2 class="heading-modal mb-xs" data-i18n="fosterModalTitle">Join Our Foster &amp; Volunteer Network</h2>
+      <p class="text-sm text-secondary mb-md" data-i18n="fosterModalDesc">
         We cover 100% of food, vet visits, and Martingale gear for foster homes—or join our Content Team from home.
       </p>
       <form id="fosterForm">
@@ -949,24 +953,22 @@
         <div class="field">
           <label for="fosterTrack" data-i18n="fosterTrackLbl">Volunteer Track</label>
           <select id="fosterTrack">
-          <option value="foster" data-i18n="fosterOptFoster">Zero-Cost Foster Home (Rancagua / Lampa / Nationwide)</option>
-          <option value="content" data-i18n="fosterOptContent">Content &amp; Storytelling Team</option>
-          <option value="field" data-i18n="fosterOptField">Field Volunteer (Fairs, Bingo &amp; Transport)</option>
-        </select>
+            <option value="foster" data-i18n="fosterOptFoster">Zero-Cost Foster Home (Rancagua / Lampa / Nationwide)</option>
+            <option value="content" data-i18n="fosterOptContent">Content &amp; Storytelling Team</option>
+            <option value="field" data-i18n="fosterOptField">Field Volunteer (Fairs, Bingo &amp; Transport)</option>
+          </select>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="fosterSubmit">Submit Application</button>
+        <button type="submit" class="btn btn-primary w-full" data-i18n="fosterSubmit">Submit Application</button>
       </form>
     </div>
   </div>
-
 
   <!-- CSR SPONSORSHIP MODAL -->
   <div class="backdrop" id="csrModal" role="dialog" aria-modal="true" aria-label="CSR Sponsorship">
     <div class="glass-modal">
       <button type="button" class="close-btn" data-close-modal="csrModal" aria-label="Close">✕</button>
-      <span class="badge-pill teal" data-i18n="csrModalBadge">Corporate Social Responsibility · Summer 2026</span>
-      <h2 style="font-size:1.55rem; margin:10px 0 6px;" data-i18n="csrModalTitle">Partner as a Local CSR Sponsor</h2>
-      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:18px;" data-i18n="csrModalDesc">Support Rancagua Summer Bingo &amp; Feb 1 World Galgo Day with transparent open-book recognition.</p>
+      <h2 class="heading-modal mb-xs" data-i18n="csrModalTitle">Partner as a Local CSR Sponsor</h2>
+      <p class="text-sm text-secondary mb-md" data-i18n="csrModalDesc">Support Rancagua Summer Bingo &amp; Feb 1 World Galgo Day with transparent open-book recognition.</p>
       <form id="csrForm">
         <div class="field">
           <label for="csrOrgInput" data-i18n="csrOrgLbl">Company / Organization Name</label>
@@ -980,7 +982,7 @@
           <label for="csrEmailInput" data-i18n="csrEmailLbl">Contact Email</label>
           <input id="csrEmailInput" type="email" required placeholder="partners@company.cl" data-i18n-placeholder="phCsrEmail" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="csrSubmit">Confirm CSR Sponsorship Pledge</button>
+        <button type="submit" class="btn btn-primary w-full" data-i18n="csrSubmit">Confirm CSR Sponsorship Pledge</button>
       </form>
     </div>
   </div>
@@ -989,9 +991,8 @@
   <div class="backdrop" id="artContestModal" role="dialog" aria-modal="true" aria-label="Run Free Art Contest">
     <div class="glass-modal">
       <button type="button" class="close-btn" data-close-modal="artContestModal" aria-label="Close">✕</button>
-      <span class="badge-pill coral" data-i18n="artModalBadge">#RunFreeArt2026 · Creative Contest</span>
-      <h2 style="font-size:1.55rem; margin:10px 0 6px;" data-i18n="artModalTitle">Submit Artwork to “Run Free”</h2>
-      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:18px;" data-i18n="artModalDesc">Share your original greyhound illustration, poster, or photo. Top community vote prints on our Fall 2026 charity tee.</p>
+      <h2 class="heading-modal mb-xs" data-i18n="artModalTitle">Submit Artwork to “Run Free”</h2>
+      <p class="text-sm text-secondary mb-md" data-i18n="artModalDesc">Share your original greyhound illustration, poster, or photo. Top community vote prints on our Fall 2026 charity tee.</p>
       <form id="artContestForm">
         <div class="field">
           <label for="artArtistInput" data-i18n="artArtistLbl">Artist Name / Handle</label>
@@ -1004,12 +1005,12 @@
         <div class="field">
           <label for="artCatSelect" data-i18n="artCatLbl">Medium</label>
           <select id="artCatSelect">
-            <option>Digital Illustration</option>
-            <option>Poster / Graphic Design</option>
-            <option>Photography</option>
+            <option data-i18n="artCatDigital">Digital Illustration</option>
+            <option data-i18n="artCatPoster">Poster / Graphic Design</option>
+            <option data-i18n="artCatPhoto">Photography</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-coral" style="width:100%;" data-i18n="artSubmit">Submit Entry to Contest</button>
+        <button type="submit" class="btn btn-coral w-full" data-i18n="artSubmit">Submit Entry to Contest</button>
       </form>
     </div>
   </div>
@@ -1022,16 +1023,14 @@
     </div>
   </div>
 
-
   <!-- 4-STEP LEY 21.020 ADOPTION MODAL -->
   <div class="backdrop" id="adoptionModal" role="dialog" aria-modal="true" aria-label="Adopt a Greyhound">
     <div class="glass-modal">
       <button type="button" class="close-btn" data-close-modal="adoptionModal" aria-label="Close">✕</button>
-      <span class="badge-pill aqua" data-i18n="adoptModalBadge">Ley 21.020 · 4-Step Responsible Adoption</span>
-      <h2 style="font-size:1.55rem; margin:10px 0 6px;" data-i18n="adoptModalTitle">Apply to Adopt a Rescued Galgo</h2>
-      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;" data-i18n="adoptModalDesc">Tell us about your home so our Valparaíso &amp; RM coordinators can schedule your match interview.</p>
+      <h2 class="heading-modal mb-xs" data-i18n="adoptModalTitle">Apply to Adopt a Rescued Galgo</h2>
+      <p class="text-sm text-secondary mb-md" data-i18n="adoptModalDesc">Tell us about your home so our Valparaíso &amp; RM coordinators can schedule your match interview.</p>
       <form id="adoptionForm">
-        <div class="grid-2" style="gap:12px;">
+        <div class="grid-2 gap-sm">
           <div class="field">
             <label for="adoptNameInput" data-i18n="adoptNameLbl">Applicant Full Name</label>
             <input id="adoptNameInput" type="text" required placeholder="Full name" data-i18n-placeholder="phFullName" />
@@ -1041,7 +1040,7 @@
             <input id="adoptEmailInput" type="email" required placeholder="you@example.com" data-i18n-placeholder="phEmail" />
           </div>
         </div>
-        <div class="grid-2" style="gap:12px;">
+        <div class="grid-2 gap-sm">
           <div class="field">
             <label for="adoptDogSelect" data-i18n="adoptDogLbl">Greyhound of Interest</label>
             <select id="adoptDogSelect"></select>
@@ -1049,30 +1048,29 @@
           <div class="field">
             <label for="adoptHomeSelect" data-i18n="adoptHomeLbl">Home Type</label>
             <select id="adoptHomeSelect">
-              <option>Apartment (Indoor Couch Ready)</option>
-              <option>House with Enclosed Yard</option>
-              <option>Rural Property (Fenced)</option>
+              <option data-i18n="adoptHomeApt">Apartment (Indoor Couch Ready)</option>
+              <option data-i18n="adoptHomeHouse">House with Enclosed Yard</option>
+              <option data-i18n="adoptHomeRural">Rural Property (Fenced)</option>
             </select>
           </div>
         </div>
-        <label style="display:flex; align-items:flex-start; gap:10px; font-size:0.82rem; color:var(--text-secondary); margin:8px 0 16px; cursor:pointer;">
-          <input type="checkbox" required style="margin-top:3px; accent-color:var(--teal);" />
+        <label class="adopt-consent">
+          <input type="checkbox" class="adopt-consent-check" required />
           <span data-i18n="adoptCheckLbl">I commit to indoor sleeping, microchip registration (Ley 21.020), and walking exclusively with an anti-slip Martingale collar.</span>
         </label>
-        <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="adoptSubmit">Submit Adoption Application</button>
+        <button type="submit" class="btn btn-primary w-full" data-i18n="adoptSubmit">Submit Adoption Application</button>
       </form>
     </div>
   </div>
 
-
-  <!-- MOBILE FLOATING QUICK-ACTION DOCK (Light Theme 2.0) -->
-  <nav class="mobile-dock" aria-label="Mobile quick actions">
+  <!-- MOBILE FLOATING QUICK-ACTION DOCK (TOOLBAR, NOT DUPLICATE NAV) -->
+  <div class="mobile-dock" role="toolbar" aria-label="Mobile quick actions">
     <a href="#plans" class="dock-btn primary" data-i18n="dockDonate">Donate</a>
     <button type="button" class="dock-btn" id="dockMemberBtn" data-i18n="dockMember">Panel</button>
     <button type="button" class="dock-btn coral" id="dockAlertBtn" data-i18n="dockAlert">Alert</button>
-    <button type="button" class="dock-btn" id="dockBagBtn"><span data-i18n="dockBag">Bag</span> (<span id="dockBagCount">0</span>)</button>
+    <button type="button" class="dock-btn" id="dockBagBtn"><span data-i18n="dockBag">Bag</span> (<span id="dockBagCount" class="tabular-nums">0</span>)</button>
     <button type="button" class="dock-btn" id="dockTopBtn" aria-label="Back to top">↑</button>
-  </nav>
+  </div>
 
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 

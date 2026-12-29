@@ -322,27 +322,27 @@ export const SVGS = {
       <path d="M364 56 C376 44, 392 40, 404 42" fill="none" stroke="#EA662E" stroke-width="2.2" stroke-dasharray="4 3"/>
       <path d="M160 88 C210 86, 265 89, 306 96 C322 118, 314 156, 286 168 C252 162, 200 144, 162 146 Z" fill="rgba(196,240,82,0.14)" stroke="rgba(196,240,82,0.75)" stroke-width="1.6" stroke-dasharray="5 4"/>
       <path d="M254 128 L266 128 L272 116 L280 140 L286 128 L298 128" fill="none" stroke="#C4F052" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <g class="hotspot-node" data-hotspot="0">
+      <g class="hotspot-node" data-hotspot="0" tabindex="0" role="button" aria-label="Care Point 1: Anti-slip Martingale collar">
         <circle cx="355" cy="84" r="16" fill="none" stroke="#EA662E" stroke-width="2" class="hs-ring"/>
         <circle cx="355" cy="84" r="13" fill="#EA662E" stroke="#FFFFFF" stroke-width="2.5"/>
         <text x="355" y="88" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">1</text>
       </g>
-      <g class="hotspot-node" data-hotspot="1">
+      <g class="hotspot-node" data-hotspot="1" tabindex="0" role="button" aria-label="Care Point 2: Thermal knit ear snood">
         <circle cx="384" cy="43" r="16" fill="none" stroke="#EA662E" stroke-width="2" class="hs-ring"/>
         <circle cx="384" cy="43" r="13" fill="#EA662E" stroke="#FFFFFF" stroke-width="2.5"/>
         <text x="384" y="47" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">2</text>
       </g>
-      <g class="hotspot-node" data-hotspot="2">
+      <g class="hotspot-node" data-hotspot="2" tabindex="0" role="button" aria-label="Care Point 3: Deep barrel chest fleece coat">
         <circle cx="222" cy="118" r="16" fill="none" stroke="#EA662E" stroke-width="2" class="hs-ring"/>
         <circle cx="222" cy="118" r="13" fill="#EA662E" stroke="#FFFFFF" stroke-width="2.5"/>
         <text x="222" y="122" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">3</text>
       </g>
-      <g class="hotspot-node" data-hotspot="3">
+      <g class="hotspot-node" data-hotspot="3" tabindex="0" role="button" aria-label="Care Point 4: Track-worn paw decompression">
         <circle cx="314" cy="222" r="16" fill="none" stroke="#0D9D9C" stroke-width="2" class="hs-ring"/>
         <circle cx="314" cy="222" r="13" fill="#0D9D9C" stroke="#FFFFFF" stroke-width="2.5"/>
         <text x="314" y="226" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">4</text>
       </g>
-      <g class="hotspot-node" data-hotspot="4">
+      <g class="hotspot-node" data-hotspot="4" tabindex="0" role="button" aria-label="Care Point 5: Sighthound blood chemistry and anesthesia">
         <circle cx="282" cy="134" r="16" fill="none" stroke="#84BD00" stroke-width="2" class="hs-ring"/>
         <circle cx="282" cy="134" r="13" fill="#C4F052" stroke="#092129" stroke-width="2"/>
         <text x="282" y="138" text-anchor="middle" fill="#092129" font-size="11.5" font-weight="700">5</text>

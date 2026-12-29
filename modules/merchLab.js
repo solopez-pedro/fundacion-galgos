@@ -494,18 +494,29 @@ export function renderMerchLab() {
 
   const supPills = document.getElementById('labSupportPills');
   if (supPills) {
-    supPills.innerHTML = MERCH_SUPPORTS.map(sp => `
-      <button type="button" class="pill-btn ${sp.id === ml.support ? 'active' : ''}" data-lab-support="${sp.id}" style="padding:6px 12px; font-size:0.78rem;">
+    supPills.innerHTML = MERCH_SUPPORTS.map(sp => {
+      const act = sp.id === ml.support;
+      return `
+      <button type="button" class="pill-btn ${act ? 'active' : ''}" data-lab-support="${sp.id}" aria-pressed="${act}" style="padding:6px 12px; font-size:0.78rem;">
         ${pick(sp.short)}
       </button>
-    `).join('');
+    `;
+    }).join('');
     supPills.querySelectorAll('[data-lab-support]').forEach(btn => {
       btn.addEventListener('click', () => store.update(st => { st.merchLab.support = btn.dataset.labSupport; }));
     });
   }
 
-  document.getElementById('labSideFront')?.classList.toggle('active', ml.side === 'front');
-  document.getElementById('labSideBack')?.classList.toggle('active', ml.side === 'back');
+  const frontBtn = document.getElementById('labSideFront');
+  const backBtn = document.getElementById('labSideBack');
+  if (frontBtn) {
+    frontBtn.classList.toggle('active', ml.side === 'front');
+    frontBtn.setAttribute('aria-pressed', String(ml.side === 'front'));
+  }
+  if (backBtn) {
+    backBtn.classList.toggle('active', ml.side === 'back');
+    backBtn.setAttribute('aria-pressed', String(ml.side === 'back'));
+  }
 
   const edSel = document.getElementById('labEditionSelect');
   if (edSel) {
@@ -522,11 +533,24 @@ export function renderMerchLab() {
   if (txtInp && document.activeElement !== txtInp && txtInp.value !== ml.customText) txtInp.value = ml.customText;
 
   const swEl = document.getElementById('labColorSwatches');
+  const swatchKeyOf = (hex) => ({
+    '#0B585B': 'teal',
+    '#D9551E': 'coral',
+    '#F4EFE6': 'sand-cream',
+    '#162026': 'charcoal',
+    '#0D9D9C': 'aqua',
+    '#C4F052': 'acid',
+    '#7A3B52': 'plum'
+  }[String(hex || '').toUpperCase()] || 'teal');
+
   if (swEl) {
-    swEl.innerHTML = LAB_COLORS.map(c => `
-      <button type="button" class="swatch-dot ${c.hex === ml.color ? 'active' : ''}"
-              style="background:${c.hex};" title="${c.name} (${c.hex})" aria-label="${c.name}" data-lab-color="${c.hex}"></button>
-    `).join('');
+    swEl.innerHTML = LAB_COLORS.map(c => {
+      const act = c.hex === ml.color;
+      return `
+      <button type="button" class="swatch-dot ${act ? 'active' : ''}" aria-pressed="${act}"
+              data-swatch="${swatchKeyOf(c.hex)}" title="${c.name} (${c.hex})" aria-label="${c.name}" data-lab-color="${c.hex}"></button>
+    `;
+    }).join('');
     swEl.querySelectorAll('[data-lab-color]').forEach(btn => {
       btn.addEventListener('click', () => {
         const picked = LAB_COLORS.find(x => x.hex === btn.dataset.labColor);
@@ -543,7 +567,9 @@ export function renderMerchLab() {
 
   document.querySelectorAll('[data-lab-batch]').forEach(btn => {
     const qty = Number(btn.dataset.labBatch);
-    btn.classList.toggle('active', qty === ml.batchQty);
+    const active = qty === ml.batchQty;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
     btn.textContent = lang === 'es' ? `${qty} u.` : `${qty} units`;
   });
 
@@ -555,22 +581,22 @@ export function renderMerchLab() {
       <div class="poc-econ-grid">
         <div class="poc-econ-cell">
           <span class="micro-label">${lang === 'es' ? 'Costo Unit.' : 'Unit Cost'}</span>
-          <strong>${formatCLP(unitCostCLP)}</strong>
+          <strong class="tabular-nums">${formatCLP(unitCostCLP)}</strong>
         </div>
         <div class="poc-econ-cell">
           <span class="micro-label">${lang === 'es' ? 'PVP' : 'Retail'} · +${samplePts} pts</span>
-          <strong>${formatCLP(sup.retailCLP)}</strong>
+          <strong class="tabular-nums">${formatCLP(sup.retailCLP)}</strong>
         </div>
         <div class="poc-econ-cell">
           <span class="micro-label">${lang === 'es' ? 'Margen' : 'Margin'}</span>
-          <strong style="color:var(--success);">${econ.marginPct}%</strong>
+          <strong class="tabular-nums" style="color:var(--success-deep);">${econ.marginPct}%</strong>
         </div>
         <div class="poc-econ-cell">
           <span class="micro-label">${lang === 'es' ? `Utilidad (${ml.batchQty} u.)` : `Net (${ml.batchQty} units)`}</span>
-          <strong>${formatCompactCLP(econ.netProfit)}</strong>
+          <strong class="tabular-nums">${formatCompactCLP(econ.netProfit)}</strong>
         </div>
       </div>
-      <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:8px;">
+      <div class="text-xs text-secondary mt-xs">
         <strong>${pick(sup.technique)}</strong> · ${lang === 'es'
           ? `Este lote financia ~<strong>${econ.surgeriesFunded} cirugías</strong> (${econ.vetMonthsCovered} meses de línea base vet).`
           : `Batch funds ~<strong>${econ.surgeriesFunded} surgeries</strong> (${econ.vetMonthsCovered} mos of vet baseline).`}
@@ -594,26 +620,28 @@ export function renderMerchLab() {
       const batchUnit = lang === 'es' ? 'u.' : 'units';
       pocGrid.innerHTML = s.pocProjects.map(poc => {
         const pe = computePocEconomics(poc);
+        const edMeta = LAB_EDITIONS.find(e => e.id === poc.edition);
+        const edText = edMeta ? pick(edMeta.label) : poc.editionLabel;
         return `
           <article class="poc-card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
-              <div>
-                <span class="badge-pill teal">${poc.sku}</span>
-                <span class="badge-pill acid">${poc.batchQty} ${batchUnit} · ${pe.marginPct}%</span>
+            <div class="flex-between flex-wrap gap-xs">
+              <div class="flex-row flex-wrap gap-xs">
+                <strong class="micro-label text-teal tabular-nums">${poc.sku}</strong>
+                <span class="micro-label tabular-nums">· ${poc.batchQty} ${batchUnit} · ${pe.marginPct}%</span>
               </div>
-              <small class="micro-label">${poc.date}</small>
+              <small class="micro-label tabular-nums">${poc.date}</small>
             </div>
-            <h4 style="font-size:1.02rem; margin:10px 0 4px;">${pick(poc.supportName)}</h4>
-            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px;">
-              <span class="dot" style="background:${poc.color}; vertical-align:middle; margin-right:5px;"></span>
-              ${poc.colorName} (${poc.color}) · ${poc.editionLabel}${poc.customText ? ` · "${poc.customText}"` : ''}
+            <h4 style="font-size:1.02rem; margin:8px 0 4px;">${pick(poc.supportName)}</h4>
+            <div class="text-xs text-secondary mb-xs">
+              <span class="dot" data-swatch="${swatchKeyOf(poc.color)}" style="vertical-align:middle; margin-right:5px;"></span>
+              ${poc.colorName} (${poc.color}) · ${edText}${poc.customText ? ` · "${poc.customText}"` : ''}
             </div>
-            <div class="poc-mini-stats">
+            <div class="poc-mini-stats tabular-nums">
               <span>${lang === 'es' ? 'Costo' : 'Cost'}: <strong>${formatCLP(poc.unitCostCLP)}</strong></span>
               <span>${lang === 'es' ? 'PVP' : 'Retail'}: <strong>${formatCLP(poc.retailCLP)}</strong></span>
-              <span>${lang === 'es' ? 'Neto Lote' : 'Batch Net'}: <strong style="color:var(--teal);">${formatCLP(pe.netProfit)}</strong></span>
+              <span>${lang === 'es' ? 'Neto Lote' : 'Batch Net'}: <strong class="text-teal">${formatCLP(pe.netProfit)}</strong></span>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;">
+            <div class="flex-row flex-wrap gap-xs mt-sm">
               <button type="button" class="btn btn-primary btn-sm" data-poc-cart="${poc.id}">${lang === 'es' ? '+ Bolsa' : '+ Bag'}</button>
               <button type="button" class="btn btn-glass btn-sm" data-poc-md="${poc.id}">.md ↓</button>
               <button type="button" class="btn btn-glass btn-sm" data-poc-json="${poc.id}">.json ↓</button>

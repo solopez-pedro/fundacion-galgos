@@ -1,11 +1,12 @@
 /* ==========================================================================
-   OMEGA v4.2-optical ARCHITECTURAL LAYER (WebAtelier v2.7.0 · Optical Craft & Luminous Glass)
-   Single Top-Left Light Physics (~145deg) · 4-Layer Liquid Glass · Concentric Radii
-   Strict 60-30-10 Brand Identity (Alabaster #FCFDFC · Petrol #0B585B · Semantic Coral/Acid)
-   WCAG 2.2 AA · Filter-Safe Bento Grids · >=44px Touch · >=16px Inputs · 10-Foot TV UI
+   OMEGA v5.0-atelier-3.1 ARCHITECTURAL LAYER (WebAtelier v3.1.0)
+   Optical Craft & Physical Lighting · Spatial Studio Glass & Micro-Telemetry
+   Single Top-Left Light Physics · Concentric Radii · Strict 60-30-10
+   WCAG 2.2 AA · Filter-Safe Bento Grids · >=44px Touch · >=16px Inputs · 10-Foot TV
+   Single Source of Truth: zero literal colors outside styles/tokens.css
    ========================================================================== */
 
-/* 0. Anchor Precision, Hidden State Guard & Controlled Atmospheric Canvas */
+/* 0. Anchor Precision & Hidden State Guard */
 main > section:nth-of-type(n+4) {
   content-visibility: visible !important;
   contain-intrinsic-size: auto !important;
@@ -15,18 +16,9 @@ section[id] {
   scroll-margin-top: 92px;
 }
 
-/* Never allow additive layout rules to break JS filter/tab visibility toggles */
 .hidden,
 .is-hidden {
   display: none !important;
-}
-
-/* Controlled 2-Veil Ambient Canvas behind Liquid Glass (Low-Saturation, Zero Neon) */
-.ambient-canvas {
-  background:
-    radial-gradient(48% 40% at 16% 10%, var(--bg-ambient-cool), transparent 72%),
-    radial-gradient(42% 36% at 86% 20%, var(--bg-ambient-warm), transparent 74%),
-    var(--bg-main);
 }
 
 /* Zero-Overflow Grid Child & Card Shrink Invariant */
@@ -44,160 +36,7 @@ section[id] {
 }
 
 /* ==========================================================================
-   1. FLOATING 4-LAYER LIQUID GLASS NAVBAR, DRAWER, MODALS & MOBILE DOCK
-   ========================================================================== */
-.navbar {
-  min-height: 64px;
-  height: auto;
-  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
-  background: var(--glass-surface-floating);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-rim-border-strong);
-  box-shadow: var(--elevation-floating);
-  border-radius: var(--radius-pill);
-}
-
-.brand {
-  min-height: var(--tap-min);
-  gap: var(--gap-inner-tight);
-}
-
-.nav-links {
-  gap: var(--space-1);
-}
-
-.nav-link {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-3);
-  color: var(--text-secondary);
-  border-radius: var(--radius-pill);
-  transition:
-    background-color var(--dur-fast) ease,
-    color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-tactile);
-}
-
-.nav-link.active {
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
-  box-shadow: var(--elevation-btn-primary);
-}
-
-.nav-link:active {
-  transform: scale(0.97);
-}
-
-/* Concave Recessed Language Switcher inside Floating Navbar */
-.lang-toggle {
-  padding: 3px;
-  gap: 2px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave-sm);
-}
-
-.lang-btn {
-  min-height: var(--tap-min);
-  min-width: var(--tap-min);
-  padding: 0 10px;
-  border-radius: var(--radius-pill);
-  color: var(--text-secondary);
-  transition:
-    background-color var(--dur-fast) ease,
-    color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-tactile);
-}
-
-.lang-btn.active {
-  background: var(--control-thumb-bg);
-  color: var(--teal);
-  box-shadow: var(--control-thumb-shadow);
-}
-
-.lang-btn:active {
-  transform: scale(0.96);
-}
-
-/* Navbar Action Pills — Strict >= 44px Height & Convex Tactile Relief */
-.pitch-pill,
-.member-pill,
-.bag-pill {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  transition:
-    background-color var(--dur-fast) ease,
-    color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-tactile);
-}
-
-.pitch-pill {
-  background: var(--glass-surface-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--elevation-convex-sm);
-}
-
-.member-pill {
-  background: var(--teal-soft);
-  border: 1px solid var(--border-hairline-petrol);
-  color: var(--teal);
-  box-shadow: var(--specular-rim-soft), var(--shadow-contact);
-}
-
-.bag-pill {
-  background: var(--glass-surface-card);
-  border: 1px solid var(--border-hairline-strong);
-  color: var(--text-primary);
-  box-shadow: var(--elevation-convex-sm);
-}
-
-.menu-toggle {
-  min-width: var(--tap-min);
-  min-height: var(--tap-min);
-  background: var(--glass-surface-card);
-  border: 1px solid var(--border-hairline-strong);
-  color: var(--text-primary);
-  box-shadow: var(--elevation-convex-sm);
-  line-height: 1;
-}
-
-.pitch-pill:active,
-.member-pill:active,
-.bag-pill:active,
-.menu-toggle:active {
-  transform: translateY(1px) scale(0.97);
-  box-shadow: var(--shadow-btn-pressed);
-}
-
-/* 4-Layer Liquid Glass Modals, Slide-Out Rescue Bag Drawer & Toast */
-.glass-modal,
-.glass-drawer {
-  background: var(--glass-surface-floating);
-  backdrop-filter: var(--glass-blur-liquid);
-  -webkit-backdrop-filter: var(--glass-blur-liquid);
-  border: 1px solid var(--glass-rim-border-strong);
-  border-radius: var(--radius-shell-xl);
-  box-shadow: var(--specular-rim), 0 0 0 var(--bevel-pad-sm) var(--bevel-bg), var(--shadow-floating);
-}
-
-.toast {
-  background: var(--glass-surface-petrol);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  color: var(--control-ink-text);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: var(--specular-rim-dark), var(--shadow-floating);
-}
-
-/* ==========================================================================
-   2. EDITORIAL HERO FRAMING & QUICK SHIELD LIQUID GLASS WIDGET
+   1. EDITORIAL HERO FRAMING & QUICK SHIELD ELEVATED ALABASTER SURFACE
    ========================================================================== */
 .hero {
   padding: clamp(24px, 4vw, 56px) 0 clamp(30px, 4.5vw, 56px);
@@ -212,15 +51,11 @@ section[id] {
   pointer-events: none;
   z-index: -1;
   background-image:
-    linear-gradient(to right, rgba(9, 33, 41, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 33, 41, 0.028) 1px, transparent 1px);
+    linear-gradient(to right, var(--bevel-bg) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bevel-bg) 1px, transparent 1px);
   background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 18%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 18%, transparent 80%);
-}
-
-.hero-grid {
-  gap: var(--gap-section);
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, var(--bg-deep) 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, var(--bg-deep) 18%, transparent 80%);
 }
 
 .hero h1 {
@@ -229,7 +64,7 @@ section[id] {
   line-height: 1.07;
 }
 
-/* Anti-AI Guard: Zero gradient clipping on H1-H6 headings */
+/* Anti-Slop Guard: Zero gradient clipping on H1-H6 headings */
 .hero h1 .accent-text {
   background: none;
   -webkit-background-clip: border-box;
@@ -263,7 +98,7 @@ section[id] {
   margin-bottom: var(--gap-outer);
 }
 
-/* Structured Architectural KPI Strip (< 1s Entry Hierarchy + Tabular Numerals) */
+/* Structured Architectural KPI Strip (Elevated Alabaster, NO backdrop-filter) */
 .kpi-row,
 .hero-kpis {
   display: grid;
@@ -272,11 +107,9 @@ section[id] {
 }
 
 .kpi-chip {
-  background: var(--glass-surface-card);
-  backdrop-filter: var(--glass-blur-card);
-  -webkit-backdrop-filter: var(--glass-blur-card);
-  border: 1px solid var(--glass-rim-border);
-  border-top: 2.5px solid var(--teal);
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-top: 2px solid var(--teal);
   box-shadow: var(--specular-rim), 0 0 0 var(--bevel-pad-sm) var(--bevel-bg), var(--shadow-convex-sm);
   border-radius: var(--radius-inner-lg);
   padding: var(--space-4);
@@ -289,7 +122,7 @@ section[id] {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.08;
-  color: var(--text-primary);
+  color: var(--kpi-value-color);
   font-variant-numeric: tabular-nums;
 }
 
@@ -298,59 +131,27 @@ section[id] {
   margin-top: var(--space-1);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-tertiary);
+  color: var(--kpi-unit-color);
 }
 
-/* Editorial Quick Shield Widget — 4-Layer Liquid Glass & Concentric Concave Tray */
+/* Quick Shield Widget — Crisp Elevated Alabaster & Concentric Concave Tray (NO backdrop-filter) */
 .shield-widget {
-  background: var(--glass-surface-floating);
-  backdrop-filter: var(--glass-blur-liquid);
-  -webkit-backdrop-filter: var(--glass-blur-liquid);
+  background: var(--surface-shield);
   border: 1px solid var(--border-hairline-petrol);
-  border-top: 4px solid var(--teal);
+  border-top: 3px solid var(--teal);
   border-radius: var(--radius-shell-xl);
   padding: clamp(20px, 2.5vw, 28px);
   box-shadow:
     var(--specular-rim),
     0 0 0 6px var(--bevel-bg),
-    var(--shadow-floating);
-}
-
-/* Concave Recessed Amount Track (R_outer 16px - pad 4px = R_inner 12px) */
-.shield-amounts {
-  padding: var(--track-pad);
-  gap: var(--space-1);
-  border-radius: var(--radius-track);
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave);
-  margin: var(--space-4) 0 var(--space-3);
-}
-
-.amt-btn {
-  min-height: 60px;
-  border-radius: var(--radius-track-inner);
-  background: transparent;
-  border: 1px solid transparent;
-  padding: var(--space-2) var(--space-2);
-  transition:
-    transform var(--dur-fast) var(--ease-tactile),
-    border-color var(--dur-fast) ease,
-    background-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease;
+    var(--shadow-convex);
 }
 
 .amt-btn strong {
   font-family: var(--font-display);
   font-size: clamp(0.98rem, 1.3vw, 1.08rem);
   letter-spacing: -0.02em;
-  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
-}
-
-.amt-btn small {
-  color: var(--text-secondary);
-  font-weight: 600;
 }
 
 .amt-btn:active {
@@ -358,90 +159,21 @@ section[id] {
   box-shadow: var(--shadow-btn-pressed);
 }
 
-.amt-btn.active {
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
-  border-color: var(--teal-deep);
-  box-shadow: var(--elevation-btn-primary);
-}
-
-.amt-btn.active strong,
-.amt-btn.active small {
-  color: var(--control-active-text);
-}
-
-/* Recessed Concave Readout Cavity inside Quick Shield */
-.impact-readout {
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-inner-lg);
-  box-shadow: var(--shadow-concave-sm);
-  color: var(--text-secondary);
-  padding: var(--space-4);
-  margin-bottom: var(--space-4);
-}
-
 /* ==========================================================================
-   3. BUTTONS — MULTI-STOP CONVEX RELIEF, TACTILE MICRO-DEPRESSION & WCAG AA
+   2. BUTTON OVERRIDES — 60-30-10 RESTRAINT & WCAG 2.2 AA CONTRAST
    ========================================================================== */
-.btn,
-.btn-sm {
-  min-height: var(--tap-min);
-  border-radius: var(--radius-pill);
-  transition:
-    transform var(--dur-fast) var(--ease-tactile),
-    background-color var(--dur-fast) ease,
-    color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease;
-}
-
-.btn:active,
-.btn-sm:active {
-  transform: translateY(1px) scale(0.98);
-}
-
-/* Primary Petrol Button (8.20:1 AAA) */
-.btn-primary,
 #quickShieldCta.btn-acid {
   background: var(--teal);
-  color: var(--control-active-text);
+  color: var(--text-inverse);
   border: 1px solid var(--teal-deep);
   box-shadow: var(--elevation-btn-primary);
 }
 
-.btn-primary:active,
 #quickShieldCta.btn-acid:active {
   box-shadow: var(--shadow-btn-primary-pressed);
 }
 
-/* Secondary / Ghost Luminous Glass Button */
-.btn-glass {
-  background: var(--glass-surface-card);
-  backdrop-filter: var(--glass-blur-card);
-  -webkit-backdrop-filter: var(--glass-blur-card);
-  border: 1px solid var(--border-hairline-strong);
-  color: var(--text-primary);
-  box-shadow: var(--elevation-convex-sm);
-}
-
-.btn-glass:active {
-  box-shadow: var(--shadow-btn-pressed);
-}
-
-/* Semantic Coral Urgency CTA — Strict WCAG 2.2 AA (>= 7.17:1 White on --coral-deep) */
-.btn-coral {
-  background: var(--coral-deep);
-  color: var(--control-active-text);
-  border: 1px solid var(--coral-deep);
-  box-shadow: var(--specular-rim-accent), var(--coral-glow);
-}
-
-.btn-coral:active {
-  box-shadow: var(--shadow-btn-primary-pressed);
-}
-
-/* Above-the-Fold 60-30-10 Restraint: Secondary Semantic Alert Outline */
+/* Above-the-Fold 60-30-10 Restraint: Secondary Semantic Alert Outline (6.41:1 AA) */
 #heroAlertBtn.btn-coral {
   background: var(--coral-soft);
   color: var(--coral-deep);
@@ -453,53 +185,17 @@ section[id] {
   box-shadow: var(--shadow-btn-pressed);
 }
 
-/* Semantic Loyalty Confirmation Accent (12.8:1 Dark Ink on Acid) */
-.btn-acid {
-  background: var(--acid);
-  color: var(--acid-ink);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--specular-rim-soft), var(--acid-glow);
-}
-
-.btn-acid:active {
-  box-shadow: var(--shadow-btn-pressed);
-}
-
-/* Wallet Card Secondary Actions — Calm Petrol Hierarchy */
-.wallet-actions .btn-acid,
-#walletOpenPanelBtn.btn-acid {
-  background: var(--teal-soft);
-  color: var(--teal);
-  border: 1px solid var(--border-hairline-petrol);
-  box-shadow: var(--elevation-convex-sm);
-}
-
 /* ==========================================================================
-   4. BENTO CARDS, CONVEX SURFACES & CONCENTRIC DOUBLE-BEVEL GEOMETRY
+   3. BENTO CARDS, CONVEX ELEVATION & CONCENTRIC GEOMETRY
    ========================================================================== */
-.glass-card {
-  background: var(--glass-surface-card);
-  backdrop-filter: var(--glass-blur-card);
-  -webkit-backdrop-filter: var(--glass-blur-card);
-  border: 1px solid var(--glass-rim-border);
-  border-radius: var(--radius-shell-lg);
-  box-shadow: var(--elevation-bevel-card);
-  transition:
-    transform var(--dur-med) var(--ease-apple),
-    border-color var(--dur-med) ease,
-    background-color var(--dur-med) ease,
-    box-shadow var(--dur-med) ease;
-}
-
 .pillar-card:active,
 .doc-card:active {
   transform: translateY(0) scale(0.99);
   box-shadow: var(--elevation-convex-sm);
 }
 
-/* Featured Subscription Plan Card (Single Calm Anchor per Bento Row) */
 .plan-card.featured {
-  background: linear-gradient(var(--light-angle), var(--bg-elevated) 0%, var(--bg-soft) 100%);
+  background: var(--surface-card-featured);
   border: 2px solid var(--teal);
   box-shadow:
     var(--specular-rim),
@@ -515,333 +211,25 @@ section[id] {
     var(--shadow-convex-hover);
 }
 
-.plan-ribbon {
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
-  box-shadow: var(--elevation-btn-primary);
-}
-
-/* Concentric Sub-Cards (R_inner = max(4px, 20px - 8px) = 12px) */
-.member-subcard,
-.pitch-box,
-.roadmap-step,
-.timeline-card,
-.clinic-card,
-.ruc-step,
-.coffee-card,
-.receipt-breakdown,
-.pub-pillar-box,
-.region-stat,
-.sim-kpi,
-.smart-kpi-card,
-.story-card,
-.journey-step,
-.member-stat-box,
-.member-reward-card,
-.poc-card,
-.poc-econ-strip,
-.asset-card,
-.ally-chip,
-.art-entry-card,
-.faq-item,
-.hotspot-readout,
-.anatomy-canvas,
-.ba-viewport {
-  border-radius: var(--radius-inner-lg);
-  border-color: var(--border-hairline);
-}
-
-/* Elevated Convex Sub-Cards (Standing on Alabaster) */
-.story-card,
-.clinic-card,
-.pitch-box,
-.faq-item,
-.ally-chip,
-.smart-kpi-card,
-.sim-kpi,
-.coffee-card,
-.member-stat-box,
-.member-reward-card,
-.pub-pillar-box,
-.region-stat {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--elevation-convex-sm);
-}
-
-/* Recessed Concave Informational Cavities (Sunk into Card Plane) */
-.hotspot-readout,
-.poc-econ-strip,
-.receipt-breakdown,
-.doc-pre,
-.anatomy-canvas,
-.pitch-timer-bar,
-.bag-coupon-box {
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave-sm);
-}
-
-.hotspot-readout {
-  border-left: 4px solid var(--teal);
-}
-
-/* Deeper Nested Cells (R_inner_sm = 8px) */
-.poc-econ-cell,
-.poc-mini-stats,
-.origin-stat,
-.wall-note,
-.ledger-row,
-.ledger-item-row,
-.member-event-row,
-.receipt-impact-note,
-.chart-readout-bar,
-.poll-option {
-  border-radius: var(--radius-inner-sm);
-}
-
-.poc-econ-cell,
-.poc-mini-stats,
-.chart-readout-bar,
-.poll-option {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--specular-rim-soft), var(--shadow-contact);
-}
-
-.coffee-card {
-  min-height: 88px;
-  text-align: left;
-  transition:
-    transform var(--dur-fast) var(--ease-tactile),
-    border-color var(--dur-fast) ease,
-    background-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease;
-}
-
-.coffee-card:active {
-  transform: scale(0.98);
-  box-shadow: var(--shadow-btn-pressed);
-}
-
-.coffee-card.active {
-  border-color: var(--teal);
-  background: var(--teal-soft);
-  box-shadow: var(--specular-rim), var(--shadow-convex-sm);
-}
-
-/* Apple Wallet Monochrome Deep Petrol Card & Dark Optical Stages */
-.wallet-card {
-  background:
-    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.10) 0%, transparent 46%),
-    radial-gradient(circle at 88% 90%, rgba(18, 123, 126, 0.28) 0%, transparent 50%),
-    linear-gradient(var(--light-angle), #072A2E 0%, #0B4D50 56%, #083338 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-shell-xl);
-  box-shadow: var(--specular-rim-dark), var(--shadow-floating);
-}
-
-.wallet-card.onetime-style {
-  background:
-    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.10) 0%, transparent 44%),
-    linear-gradient(var(--light-angle), #25363F 0%, #3A525E 58%, #2B3F49 100%) !important;
-}
-
-.map-stage,
-.receipt-pts-hero {
-  border-radius: var(--radius-shell-xl);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: var(--specular-rim-dark), var(--shadow-floating);
-}
-
-.receipt-pts-hero {
-  border-radius: var(--radius-shell-lg);
-}
-
-/* Remove centered neon-like glow on active map polygon; obey top-left light */
-.region-poly.active {
-  filter: drop-shadow(1px 3px 6px rgba(9, 33, 41, 0.32));
-}
-
-/* Concave Progress Track & Clean Petrol Fill (No 3-Color Rainbow) */
-.prog-track {
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave-sm);
-}
-
-.prog-fill {
-  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%) !important;
-  box-shadow: var(--specular-rim-accent);
-}
-
-/* CSR Banner — Calm Editorial Convex Frame */
-.csr-banner {
-  margin-top: var(--gap-outer);
-  background: var(--glass-surface-card) !important;
-  backdrop-filter: var(--glass-blur-card);
-  -webkit-backdrop-filter: var(--glass-blur-card);
-  border: 1px solid var(--border-hairline-petrol) !important;
-  border-left: 5px solid var(--teal) !important;
-  border-radius: var(--radius-shell-lg);
-  box-shadow: var(--elevation-bevel-card);
-}
-
-/* Heritage Timeline — Unified Petrol Accent */
-.timeline-card {
-  border-top: 3px solid var(--teal) !important;
-}
-
-/* Studio Stage Concentric Framing inside .studio-shell */
-.studio-stage {
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-inner-lg);
-  box-shadow: var(--shadow-concave-sm);
-}
-
 /* ==========================================================================
-   5. SEGMENTED CONTROLS & PILL TABS (CONCAVE TRACK + CONVEX ELEVATED ACTIVE)
+   4. LIVE CHILEAN CURRENCY INPUT UX (.clp-input-wrap) & COMMUNITY WALL INPUTS
    ========================================================================== */
-.segmented {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--track-pad);
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-concave);
-  max-width: 100%;
-}
-
-.seg-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: var(--tap-min);
-  min-height: var(--tap-min);
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-secondary);
-  font-weight: 700;
-  transition:
-    background-color var(--dur-fast) ease,
-    color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-tactile);
-}
-
-.seg-btn.active,
-.seg-btn[aria-selected="true"],
-.seg-btn[aria-pressed="true"] {
-  background: var(--control-active-bg);
-  color: var(--control-active-text);
-  box-shadow: var(--elevation-btn-primary);
-}
-
-.seg-btn:active {
-  transform: scale(0.97);
-}
-
-/* Filter Pill Bars — Convex Chips with >= 44px Ergonomics */
-.pill-bar {
-  gap: var(--gap-inner-tight);
-}
-
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--tap-min);
-  min-height: var(--tap-min) !important;
-  padding: 0 var(--space-4);
-  background: var(--glass-surface-card);
-  border: 1px solid var(--border-hairline-strong);
-  color: var(--text-secondary);
-  box-shadow: var(--elevation-convex-sm);
-  transition:
-    background-color var(--dur-fast) ease,
-    color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-tactile);
-}
-
-.pill-btn.active,
-.pill-btn[aria-pressed="true"] {
-  background: var(--control-active-bg);
-  border-color: var(--teal-deep);
-  color: var(--control-active-text);
-  box-shadow: var(--elevation-btn-primary);
-}
-
-.pill-btn:active {
-  transform: scale(0.97);
-  box-shadow: var(--shadow-btn-pressed);
-}
-
-/* ==========================================================================
-   6. FORM INPUTS & CAVITIES (CONCAVE INSET · >=16px · CRISP NON-NEON FOCUS)
-   ========================================================================== */
-.field {
-  margin-bottom: var(--space-4);
-}
-
-.field label {
-  color: var(--text-secondary);
-  margin-bottom: 6px;
-}
-
-.field input,
-.field select,
-.field textarea {
+#wallAuthorInput,
+#wallMsgInput {
   min-height: var(--tap-min);
   font-size: var(--input-font-min);
+  padding: 10px 14px;
   border-radius: var(--radius-inner-lg);
   background: var(--bg-surface-recessed);
   border: 1.5px solid var(--border-hairline-strong);
   color: var(--text-primary);
   box-shadow: var(--shadow-concave-input);
-  transition:
-    background-color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease,
-    box-shadow var(--dur-fast) ease;
 }
 
-.field input::placeholder,
-.field textarea::placeholder,
 #wallAuthorInput::placeholder,
 #wallMsgInput::placeholder {
   color: var(--text-tertiary);
   opacity: 1;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus,
-.field input:focus-visible,
-.field select:focus-visible,
-.field textarea:focus-visible {
-  outline: none;
-  background: var(--bg-elevated);
-  border-color: var(--teal);
-  box-shadow: var(--shadow-concave-input-focus);
-}
-
-/* Community Wall Inputs (Overrides inline white background to match concave cavities) */
-#wallAuthorInput,
-#wallMsgInput {
-  min-height: var(--tap-min) !important;
-  font-size: var(--input-font-min) !important;
-  padding: 10px 14px !important;
-  border-radius: var(--radius-inner-lg) !important;
-  background: var(--bg-surface-recessed) !important;
-  border: 1.5px solid var(--border-hairline-strong) !important;
-  color: var(--text-primary);
-  box-shadow: var(--shadow-concave-input);
 }
 
 #wallAuthorInput:focus,
@@ -849,21 +237,11 @@ section[id] {
 #wallAuthorInput:focus-visible,
 #wallMsgInput:focus-visible {
   outline: none;
-  background: var(--bg-elevated) !important;
-  border-color: var(--teal) !important;
+  background: var(--bg-elevated);
+  border-color: var(--teal);
   box-shadow: var(--shadow-concave-input-focus);
 }
 
-.discount-switch {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-4);
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--shadow-concave-sm);
-  color: var(--text-primary);
-}
-
-/* Live Chilean Currency Input UX (.clp-input-wrap) */
 .clp-input-wrap {
   position: relative;
   display: flex;
@@ -915,42 +293,17 @@ section[id] {
 }
 
 /* ==========================================================================
-   7. VERTICAL COLUMN LANES, GESTALT PROXIMITY, KPI HIERARCHY & OPTICAL ICONS
+   5. VERTICAL COLUMN LANES, GESTALT PROXIMITY, KPI HIERARCHY & OPTICAL ICONS
    ========================================================================== */
-.section-head {
-  gap: var(--gap-outer);
-  margin-bottom: var(--gap-section);
-}
-
 .section-head .badge-pill {
   background: transparent;
   border: none;
-  border-left: 3px solid var(--teal);
   border-radius: 0;
-  padding: 2px 0 2px 10px;
+  padding: 2px 0;
   color: var(--teal);
   letter-spacing: 0.1em;
 }
 
-.checkout-grid,
-.map-grid,
-.studio-body {
-  gap: var(--gap-outer);
-}
-
-.stories-shell {
-  margin-top: var(--gap-section);
-}
-
-.region-stats,
-.plan-perks,
-.faq-list,
-.poll-list,
-.member-kpi-grid {
-  gap: var(--gap-inner);
-}
-
-/* Tabular Figures & < 1s Typographic Hierarchy across All KPIs & Structured Lanes */
 .plan-price,
 .sim-kpi strong,
 .smart-kpi-card strong,
@@ -969,7 +322,6 @@ section[id] {
 #bagDiscountVal,
 #bagCouponVal,
 #cartDrawerTotal,
-#pitchTimerDisplay,
 .poc-pitch-table td {
   font-variant-numeric: tabular-nums;
 }
@@ -988,14 +340,6 @@ section[id] {
   line-height: 1.1;
 }
 
-/* Column-Lane Alignment for Structured Data Rows */
-.receipt-row,
-.legend-row,
-.poll-option,
-.bag-item-row {
-  column-gap: var(--gap-inner);
-}
-
 .receipt-row strong,
 .legend-row strong,
 .poll-pct,
@@ -1005,39 +349,11 @@ section[id] {
   white-space: nowrap;
 }
 
-/* Pillar Icons & Asymmetric Icon Optical Centering (1px–2px Mass Compensation) */
-.pillar-icon {
-  background: var(--teal-soft);
-  color: var(--teal);
-  border: 1px solid var(--border-hairline-petrol);
-  border-radius: var(--radius-inner-lg);
-  box-shadow: var(--specular-rim-soft), var(--shadow-contact);
-}
-
-.pillar-icon.coral {
-  background: var(--coral-soft);
-  color: var(--coral-deep);
-  border-color: rgba(154, 55, 15, 0.22);
-}
-
-.pillar-icon.aqua {
-  background: var(--teal-soft);
-  color: var(--teal);
-  border-color: var(--border-hairline-petrol);
-}
-
-.pillar-icon.danger {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-color: rgba(220, 38, 38, 0.22);
-}
-
-/* Warning triangle points upward: shift -1px vertically so visual mass centers optically */
+/* Asymmetric Icon Optical Centering (1px–2px Mass Compensation) */
 .pillar-icon.danger > svg {
   transform: translateY(-1px);
 }
 
-/* Circular / Compact Directional Controls — Optical Centering & >= 44px Target */
 .icon-circle-btn,
 #storiesPrevBtn,
 #storiesNextBtn {
@@ -1058,83 +374,28 @@ section[id] {
   font-size: 1rem;
 }
 
-#storiesPrevBtn {
-  padding-right: var(--optical-chevron-x);
-}
-
-#storiesNextBtn {
-  padding-left: var(--optical-chevron-x);
-}
+#storiesPrevBtn { padding-right: var(--optical-chevron-x); }
+#storiesNextBtn { padding-left: var(--optical-chevron-x); }
 
 #dockTopBtn {
   line-height: 1;
   padding-bottom: 1px;
 }
 
-.ba-knob {
-  width: var(--tap-min);
-  height: var(--tap-min);
-  line-height: 1;
-  box-shadow: var(--elevation-convex);
-}
-
-.close-btn {
-  min-width: var(--tap-min);
-  min-height: var(--tap-min);
-  line-height: 1;
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--elevation-convex-sm);
-}
-
-.close-btn:active {
-  transform: scale(0.95);
-  box-shadow: var(--shadow-btn-pressed);
-}
-
-.faq-chevron {
-  line-height: 1;
-  box-shadow: var(--specular-rim-soft), var(--shadow-contact);
-}
-
-/* WebAtelier v2.7.0 Reusable Optical Compensation Utilities */
 .icon-optical-play > svg {
   transform: translateX(var(--optical-play-x));
 }
-
 .icon-optical-chevron-right > svg {
   transform: translateX(var(--optical-chevron-x));
 }
-
 .icon-optical-chevron-left > svg {
   transform: translateX(calc(var(--optical-chevron-x) * -1));
 }
-
 .icon-optical-arrow-up-right > svg {
   transform: translate(var(--optical-arrow-x), var(--optical-arrow-y));
 }
 
-/* ==========================================================================
-   8. STRICT APPLE HIG >= 44x44px TOUCH TARGETS & SWATCH REFINEMENT
-   ========================================================================== */
-.qty-btn {
-  width: var(--tap-min) !important;
-  height: var(--tap-min) !important;
-  min-width: var(--tap-min) !important;
-  min-height: var(--tap-min) !important;
-  border-radius: var(--radius-inner-lg) !important;
-  font-size: 1.05rem !important;
-  line-height: 1;
-  background: var(--bg-surface-recessed);
-  border: 1px solid var(--border-hairline-strong);
-  box-shadow: var(--elevation-convex-sm);
-}
-
-.qty-btn:active {
-  transform: scale(0.96);
-  box-shadow: var(--shadow-btn-pressed);
-}
-
+/* Strict Apple HIG >= 44x44px Touch Targets across All Dynamic Controls */
 .faq-q,
 .coupon-chip,
 .filter-btn,
@@ -1162,28 +423,8 @@ section[id] {
   line-height: 1;
 }
 
-/* Swatch Dots: 36px Jewel Circle + 44x44px Hit Area + Crisp Non-Neon Active Ring */
-.swatch-dot {
-  width: 36px !important;
-  height: 36px !important;
-  position: relative;
-}
-
-.swatch-dot::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-}
-
-.swatch-dot.active {
-  border-color: var(--teal);
-  transform: scale(1.1);
-  box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 4.5px var(--teal);
-}
-
 /* ==========================================================================
-   9. FILTER-SAFE BENTO ASYMMETRIC GRIDS (DESKTOP > 980px)
+   6. FILTER-SAFE BENTO ASYMMETRIC GRIDS (DESKTOP > 980px)
    ========================================================================== */
 @media (min-width: 981px) {
   #pillarsGrid.grid-4 {
@@ -1205,9 +446,7 @@ section[id] {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: var(--bento-gap);
   }
-  #summerEventsGrid.grid-3 .event-card {
-    grid-column: auto;
-  }
+  #summerEventsGrid.grid-3 .event-card { grid-column: auto; }
   #summerEventsGrid.grid-3:has(> .event-card:nth-child(6)) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
@@ -1221,9 +460,7 @@ section[id] {
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: var(--bento-gap);
   }
-  #institutionalDocsGrid.grid-3 .doc-card {
-    grid-column: auto;
-  }
+  #institutionalDocsGrid.grid-3 .doc-card { grid-column: auto; }
   #institutionalDocsGrid.grid-3:has(> .doc-card:nth-child(6)) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
@@ -1236,10 +473,9 @@ section[id] {
 }
 
 /* ==========================================================================
-   10. POINTER-ONLY HOVER PHYSICS (PREVENT STICKY HOVER ON TOUCH DEVICES)
+   7. POINTER-ONLY HOVER PHYSICS (WCAG AA >= 4.5:1 ON ALL HOVER STATES)
    ========================================================================== */
 @media (hover: hover) {
-  .glass-card.interactive:hover,
   .pillar-card:hover,
   .plan-card:hover,
   .event-card:hover,
@@ -1248,65 +484,40 @@ section[id] {
   .product-card:hover,
   .squad-card:hover {
     transform: translateY(-2px);
-    background: var(--glass-surface-floating);
+    background: var(--surface-card-hover);
     border-color: var(--border-hairline-petrol);
     box-shadow: var(--elevation-bevel-card-hover);
   }
 
-  .btn-primary:hover,
   #quickShieldCta.btn-acid:hover {
-    background: var(--teal-bright);
-    border-color: var(--teal);
-    color: var(--control-active-text);
+    background: var(--teal-hover);
+    border-color: var(--teal-deep);
+    color: var(--text-inverse);
     transform: translateY(-1px);
     box-shadow: var(--elevation-btn-primary-hover);
-    filter: none;
   }
 
-  .btn-glass:hover {
-    background: var(--bg-elevated);
-    border-color: var(--teal);
-    color: var(--teal);
-    transform: translateY(-1px);
-    box-shadow: var(--elevation-convex);
-  }
-
-  .btn-coral:hover,
   #heroAlertBtn.btn-coral:hover {
-    background: var(--coral-deep);
-    color: var(--control-active-text);
-    border-color: var(--coral-deep);
+    background: var(--coral-btn-hover);
+    color: var(--coral-btn-text);
+    border-color: var(--coral-btn-hover);
     transform: translateY(-1px);
     box-shadow: var(--specular-rim-accent), var(--coral-glow);
   }
 
-  .btn-acid:hover {
-    background: var(--acid-bright);
-    color: var(--acid-ink);
-    transform: translateY(-1px);
-    filter: none;
-  }
-
-  .wallet-actions .btn-acid:hover,
-  #walletOpenPanelBtn.btn-acid:hover {
-    background: var(--teal);
-    color: var(--control-active-text);
-    border-color: var(--teal-deep);
-  }
-
   .amt-btn:not(.active):hover {
-    background: var(--bg-elevated);
+    background: var(--surface-card);
     border-color: var(--border-hairline-petrol);
     box-shadow: var(--elevation-convex-sm);
   }
 
   .seg-btn:not(.active):hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.52);
+    background: var(--surface-card);
   }
 
   .pill-btn:not(.active):hover {
-    background: var(--bg-elevated);
+    background: var(--surface-card-hover);
     border-color: var(--teal);
     color: var(--teal);
     box-shadow: var(--elevation-convex);
@@ -1325,12 +536,12 @@ section[id] {
 
   .member-pill:hover {
     background: var(--teal);
-    color: var(--control-active-text);
+    color: var(--text-inverse);
     border-color: var(--teal-deep);
   }
 
   .bag-pill:hover {
-    background: var(--bg-elevated);
+    background: var(--surface-card-hover);
     border-color: var(--teal);
     color: var(--teal);
   }
@@ -1355,22 +566,8 @@ section[id] {
 }
 
 /* ==========================================================================
-   11. LIQUID GLASS DRAWER (<= 1140px) & MOBILE NATIVE ERGONOMICS (<= 600px)
+   8. RESPONSIVE TABLET & MOBILE NATIVE ERGONOMICS (0px HORIZONTAL OVERFLOW)
    ========================================================================== */
-@media (max-width: 1140px) {
-  .nav-links {
-    top: 86px;
-    background: var(--glass-surface-floating);
-    backdrop-filter: var(--glass-blur-liquid);
-    -webkit-backdrop-filter: var(--glass-blur-liquid);
-    border: 1px solid var(--glass-rim-border-strong);
-    border-radius: var(--radius-shell-xl);
-    box-shadow: var(--elevation-floating);
-    gap: var(--space-1);
-  }
-}
-
-/* Prevent 1fr Grid Track Blowout on Tablet & Mobile (<= 980px) */
 @media (max-width: 980px) {
   .hero-grid,
   .checkout-grid,
@@ -1383,23 +580,6 @@ section[id] {
 }
 
 @media (max-width: 600px) {
-  .navbar-wrap {
-    top: 8px;
-    padding: 0 8px;
-  }
-
-  .navbar {
-    min-height: 60px;
-    padding: 6px 8px 6px 10px;
-    gap: 6px;
-  }
-
-  #brandLogoSlot {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-  }
-
   .brand {
     flex: 1 1 auto;
     min-width: 0;
@@ -1425,18 +605,7 @@ section[id] {
     flex-shrink: 0;
   }
 
-  .pitch-pill {
-    min-height: var(--tap-min);
-    padding: 0 10px;
-    font-size: 0.7rem;
-  }
-
-  /* Align mobile nav drawer cleanly beneath expanded 44px-target navbar */
-  .nav-links {
-    top: 80px !important;
-  }
-
-  /* Allow long bilingual CTA labels to wrap cleanly without forcing horizontal overflow */
+  /* Allow long bilingual CTA labels to wrap cleanly without horizontal overflow */
   .btn,
   .btn-sm {
     white-space: normal;
@@ -1463,39 +632,6 @@ section[id] {
   .donut-legend {
     width: 100%;
     min-width: 0;
-  }
-
-  /* 4-Layer Liquid Glass Bottom Floating Dock */
-  .mobile-dock {
-    background: var(--glass-surface-floating);
-    backdrop-filter: var(--glass-blur-liquid);
-    -webkit-backdrop-filter: var(--glass-blur-liquid);
-    border: 1px solid var(--glass-rim-border-strong);
-    box-shadow: var(--elevation-floating);
-  }
-
-  .dock-btn {
-    min-height: var(--tap-min);
-    border: 1px solid var(--border-hairline);
-    box-shadow: var(--specular-rim-soft);
-    transition: transform var(--dur-fast) var(--ease-tactile), background-color var(--dur-fast) ease;
-  }
-
-  .dock-btn:active {
-    transform: scale(0.96);
-  }
-
-  .dock-btn.primary {
-    background: var(--control-active-bg);
-    color: var(--control-active-text);
-    border-color: var(--teal-deep);
-    box-shadow: var(--elevation-btn-primary);
-  }
-
-  .dock-btn.coral {
-    background: var(--coral-soft);
-    color: var(--coral-deep);
-    border-color: rgba(154, 55, 15, 0.24);
   }
 
   .kpi-row,
@@ -1545,7 +681,7 @@ section[id] {
     order: -1;
   }
 
-  /* Smooth Horizontally Scrollable Segmented Controls (Zero Overflow / Zero Wrap) */
+  /* Smooth Horizontally Scrollable Segmented Controls */
   .segmented {
     display: flex;
     overflow-x: auto;
@@ -1554,9 +690,7 @@ section[id] {
     max-width: 100%;
     padding: var(--track-pad);
   }
-  .segmented::-webkit-scrollbar {
-    display: none;
-  }
+  .segmented::-webkit-scrollbar { display: none; }
   .segmented .seg-btn {
     flex: 0 0 auto;
     white-space: nowrap;
@@ -1571,13 +705,15 @@ section[id] {
     padding: 6px 6px 6px 8px;
     gap: 4px;
   }
+  .brand-logo-slot {
+    width: 32px;
+    height: 32px;
+  }
   #brandLogoSlot svg {
     width: 30px;
     height: 30px;
   }
-  .brand {
-    gap: 6px;
-  }
+  .brand { gap: 6px; }
   .brand-name {
     max-width: 100%;
     font-size: 0.82rem;
@@ -1593,19 +729,8 @@ section[id] {
 }
 
 /* ==========================================================================
-   12. PITCH MODE EXECUTIVE DECK, ACCESSIBILITY, 10-FOOT TV & MOTION GUARDS
+   9. ACCESSIBILITY, SKIP-LINK, 10-FOOT SMART TV (>= 1920px) & MOTION GUARDS
    ========================================================================== */
-.pitch-kpi-grid {
-  gap: var(--gap-inner);
-}
-
-.pitch-box {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--specular-rim-soft), 0 0 0 3px var(--bevel-bg), var(--shadow-contact);
-}
-
-/* WCAG 2.2 AA Skip-Link (Keyboard & D-Pad) */
 .skip-link {
   position: fixed;
   top: -120px;
@@ -1622,17 +747,15 @@ section[id] {
   transition: top var(--dur-fast) ease;
 }
 
-.skip-link:focus {
-  top: 16px;
-}
+.skip-link:focus { top: 16px; }
 
-/* High-Contrast Non-Neon :focus-visible Ring (Preserves Convex Shadow on High-Specificity Buttons) */
+/* Crisp High-Contrast :focus-visible Ring (ZERO scale outside 1920px Smart TV) */
 :where(button, a, input, select, textarea, [tabindex], [role="tab"]):focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
 
-/* 10-Foot Smart TV UI (>= 1920px or Coarse-Pointer Large Format) */
+/* 10-Foot Smart TV UI — EXCLUSIVELY inside @media (min-width: 1920px) */
 @media (min-width: 1920px) {
   .navbar {
     max-width: 1480px;
@@ -1640,28 +763,14 @@ section[id] {
     padding: 10px 16px 10px 20px;
   }
 
-  .glass-card {
-    padding: var(--space-7);
-  }
-
-  .shield-widget {
-    padding: var(--space-8);
-  }
+  .glass-card { padding: var(--space-7); }
+  .shield-widget { padding: var(--space-8); }
 
   :where(button, a, input, select, textarea, [tabindex], [role="tab"]):focus-visible {
     outline: 4px solid var(--teal);
     outline-offset: 4px;
     box-shadow: var(--focus-ring-tv);
     transform: scale(1.02);
-  }
-}
-
-@media (min-width: 1920px) and (hover: none), (pointer: coarse) and (min-width: 1280px) {
-  :where(button, a, [role="tab"]):focus-visible {
-    outline: 4px solid var(--teal);
-    outline-offset: 4px;
-    box-shadow: var(--focus-ring-tv);
-    transform: scale(1.03);
   }
 }
 
@@ -1683,19 +792,17 @@ section[id] {
   animation-timing-function: var(--ease-apple);
 }
 
-/* Reduced Transparency Graceful Solid Fallback */
+/* Reduced Transparency Graceful Solid Fallback (All 8 Floating Glass Surfaces) */
 @media (prefers-reduced-transparency: reduce) {
   .navbar,
   .nav-links,
+  .nav-links.open,
   .mobile-dock,
-  .shield-widget,
-  .glass-card,
+  .backdrop,
   .glass-modal,
   .glass-drawer,
-  .btn-glass,
-  .kpi-chip,
-  .csr-banner,
-  .toast {
+  .toast,
+  .ba-pill {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -1721,7 +828,11 @@ section[id] {
   .dock-btn,
   .close-btn,
   .qty-btn,
-  .swatch-dot {
+  .swatch-dot,
+  .progress-fill,
+  .skeleton-block,
+  .clickable-row,
+  .row-chevron {
     transition: none !important;
     animation: none !important;
   }
@@ -1736,6 +847,7 @@ section[id] {
   .dock-btn:active,
   .pillar-card:active,
   .doc-card:active,
+  .clickable-row:active,
   :focus-visible {
     transform: none !important;
   }

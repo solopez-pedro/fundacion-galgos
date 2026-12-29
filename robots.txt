@@ -1,4 +1,4 @@
-# robots.txt — Fundación Galgos Chile (OMEGA v4.0-atelier)
+# robots.txt — Fundación Galgos Chile (OMEGA v5.0-atelier-3.1 · WebAtelier v3.1.0)
 # Allows indexing and citation by search engines and generative AI answer crawlers (SEO / AEO / GEO / LLMO)
 
 User-agent: *
@@ -24,6 +24,9 @@ User-agent: ClaudeBot
 Allow: /
 
 User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 User-agent: CCBot

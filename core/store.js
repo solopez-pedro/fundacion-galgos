@@ -4,6 +4,7 @@ export const DEFAULT_STATE = {
   lang: 'en',
   billingMode: 'monthly',
   selectedPlanId: 'guardian',
+  customAmountCLP: 0,
   selectedDogName: 'Coco (Lampa, RM)',
   donorName: 'Pedro',
   donorEmail: 'pedro@uoh.cl',
@@ -204,7 +205,7 @@ class ReactiveStore {
   }
   exportSnapshot() {
     return JSON.stringify({
-      schema: 'fgc-omega-v3.3',
+      schema: 'fgc-omega-v5.0-atelier-3.1',
       exportedAt: new Date().toISOString(),
       state: this.state
     }, null, 2);
@@ -222,6 +223,7 @@ class ReactiveStore {
     this.state = cloneDefaults();
     this.state.lang = keepLang;
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    this.persist();
     this.listeners.forEach(fn => fn(this.state));
   }
 }

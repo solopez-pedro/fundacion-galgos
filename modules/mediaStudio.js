@@ -381,11 +381,14 @@ export function renderMediaStudio() {
 
   const pillsEl = document.getElementById('reelPills');
   if (pillsEl) {
-    pillsEl.innerHTML = REELS.map((r, i) => `
-      <button type="button" class="pill-btn ${i === s.activeReelIdx ? 'active' : ''}" data-reel-idx="${i}">
+    pillsEl.innerHTML = REELS.map((r, i) => {
+      const active = i === s.activeReelIdx;
+      return `
+      <button type="button" class="pill-btn ${active ? 'active' : ''}" data-reel-idx="${i}" aria-pressed="${active}">
         ${pick(r.label)}
       </button>
-    `).join('');
+    `;
+    }).join('');
     pillsEl.querySelectorAll('[data-reel-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
         store.update(st => { st.activeReelIdx = Number(btn.dataset.reelIdx); });
@@ -399,20 +402,24 @@ export function renderMediaStudio() {
     playBtn.textContent = isPlaying
       ? (lang === 'es' ? 'Pausar' : 'Pause')
       : (lang === 'es' ? 'Reproducir' : 'Play');
+    playBtn.setAttribute('aria-pressed', String(isPlaying));
   }
   const speedBtn = document.getElementById('reelSpeedBtn');
-  if (speedBtn) speedBtn.textContent = `${s.reelSpeed}×`;
+  if (speedBtn) {
+    speedBtn.textContent = `${s.reelSpeed}×`;
+    speedBtn.setAttribute('aria-pressed', String(s.reelSpeed > 1));
+  }
 
   const assetsGrid = document.getElementById('assetKitGrid');
   if (assetsGrid) {
     assetsGrid.innerHTML = ASSET_KIT.map(a => `
       <div class="asset-card">
         ${SVGS.assetPreview(a.id)}
-        <div style="margin-top:8px;">
-          <strong style="font-size:0.88rem; display:block;">${pick(a.title)}</strong>
-          <small style="color:var(--text-muted); font-size:0.74rem;">${pick(a.sub)} · ${a.size}</small>
+        <div class="mt-xs">
+          <strong class="text-sm" style="display:block;">${pick(a.title)}</strong>
+          <small class="text-xs text-muted">${pick(a.sub)} · ${a.size}</small>
         </div>
-        <button type="button" class="btn btn-glass btn-sm" style="width:100%; margin-top:8px;" data-dl-asset="${a.id}">
+        <button type="button" class="btn btn-glass btn-sm w-full mt-xs" data-dl-asset="${a.id}">
           ${lang === 'es' ? 'Descargar PNG ↓' : 'Download PNG ↓'}
         </button>
       </div>
@@ -431,10 +438,10 @@ export function renderMediaStudio() {
       const pct = Math.round((votes / total) * 100);
       const voted = s.pollVoteId === o.id;
       return `
-        <button type="button" class="poll-option ${voted ? 'voted' : ''}" data-poll-id="${o.id}">
+        <button type="button" class="poll-option ${voted ? 'voted' : ''}" data-poll-id="${o.id}" aria-pressed="${voted}">
           <div class="poll-bar-bg" style="width:${s.pollVoteId ? pct : 0}%;"></div>
           <span class="poll-text">${pick(o.label)} ${voted ? '✓' : ''}</span>
-          <strong class="poll-pct">${s.pollVoteId ? `${pct}%` : (lang === 'es' ? 'Votar' : 'Vote')}</strong>
+          <strong class="poll-pct tabular-nums">${s.pollVoteId ? `${pct}%` : (lang === 'es' ? 'Votar' : 'Vote')}</strong>
         </button>
       `;
     }).join('');
@@ -464,11 +471,11 @@ export function renderMediaStudio() {
       return `
         <div class="art-entry-card ${a.isNew ? 'is-new' : ''}">
           <div>
-            <span class="micro-label" style="color:var(--teal);">${a.medium}</span>
-            <h5 style="font-size:0.96rem; margin:4px 0 2px;">${a.title}</h5>
-            <small style="color:var(--text-muted);">${a.artist}</small>
+            <span class="micro-label text-teal">${a.medium}</span>
+            <h4 style="font-size:0.96rem; margin:4px 0 2px;">${a.title}</h4>
+            <small class="text-muted">${a.artist}</small>
           </div>
-          <button type="button" class="like-pill ${liked ? 'liked' : ''}" data-like-art="${a.id}">
+          <button type="button" class="like-pill ${liked ? 'liked' : ''}" data-like-art="${a.id}" aria-pressed="${liked}">
             ♥ ${count}
           </button>
         </div>

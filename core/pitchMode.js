@@ -3,7 +3,7 @@ import { CAMPAIGN } from '../data/campaign.js';
 import { applyDemoMemberPreset } from '../data/loyalty.js';
 import { store } from './store.js';
 import { getLang, pick } from './i18n.js';
-import { openOverlay, closeOverlay, formatCLP, formatCompactCLP, showToast } from './ui.js';
+import { openOverlay, closeOverlay, formatCLP, formatCompactCLP, showToast, bindTablistKeyboard } from './ui.js';
 import { renderExecutiveSimulator } from '../modules/simulator.js';
 import { computePocEconomics, exportPocMarkdown } from '../modules/merchLab.js';
 
@@ -206,7 +206,7 @@ export function renderPitchSheet() {
       <div class="grid-2" style="gap:16px; align-items:stretch; margin-bottom:14px;">
         <div class="member-subcard" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;">
           <span class="micro-label" style="color:var(--teal);">${lang === 'es' ? 'Escanea para Probar el Prototipo en Vivo' : 'Scan to Try the Live Prototype'}</span>
-          <div style="background:#FFFFFF; padding:10px; border-radius:16px; border:1px solid var(--glass-border-strong); box-shadow:var(--glass-shadow-soft);">
+          <div class="qr-surface" style="padding:10px; border-radius:16px; border:1px solid var(--border-hairline-strong); box-shadow:var(--glass-shadow-soft);">
             <img id="pmQrImg" src="${qrSrc}" alt="${lang === 'es' ? 'Código QR al prototipo en vivo' : 'QR Code to live prototype'}" width="176" height="176" style="display:block; border-radius:8px;"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div style="display:none; width:176px; height:176px; align-items:center; justify-content:center; font-size:0.78rem; color:var(--text-muted); padding:8px;">
@@ -228,12 +228,12 @@ export function renderPitchSheet() {
             </div>
           </div>
 
-          <div style="border-top:1px solid var(--glass-border); padding-top:12px;">
+          <div style="border-top:1px solid var(--border-hairline); padding-top:12px;">
             <label for="pmShareUrlInput" class="micro-label" style="display:block; color:var(--text-muted); margin-bottom:6px;">
               ${lang === 'es' ? 'URL Pública del QR' : 'Public QR Share URL'}
             </label>
-            <input id="pmShareUrlInput" type="url" value="${shareUrl}" placeholder="https://solopez-pedro.github.io/fundacion-galgos/"
-                   style="width:100%; min-height:44px; padding:8px 12px; font-size:1rem; border-radius:10px; border:1px solid var(--glass-border-strong); background:#FFFFFF; margin-bottom:8px;" />
+            <input id="pmShareUrlInput" class="pm-share-input" type="url" value="${shareUrl}" placeholder="https://solopez-pedro.github.io/fundacion-galgos/"
+                   style="width:100%; min-height:44px; padding:8px 12px; font-size:1rem; border-radius:10px; border:1px solid var(--border-hairline-strong); margin-bottom:8px;" />
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-glass btn-sm" id="pmSaveShareUrlBtn" style="min-height:44px;">${lang === 'es' ? 'Actualizar QR' : 'Update QR'}</button>
               <button type="button" class="btn btn-glass btn-sm" id="pmCopyShareUrlBtn" style="min-height:44px;">${lang === 'es' ? 'Copiar URL' : 'Copy URL'}</button>
@@ -255,25 +255,32 @@ export function renderPitchSheet() {
     `;
   }
 
+  const tabsMeta = [
+    { key: 'thesis', label: lang === 'es' ? '1. Tesis e Impacto' : '1. Thesis & Impact' },
+    { key: 'simulator', label: lang === 'es' ? '2. Simulador 12m' : '2. Financial Simulator' },
+    { key: 'smart', label: lang === 'es' ? '3. Verano & PoC Merch' : '3. SMART & PoC Merch' },
+    { key: 'fair', label: lang === 'es' ? '4. Feria en Vivo y QR' : '4. Live Fair & QR' }
+  ];
+
   body.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; padding-right:44px;">
       <div>
-        <span class="badge-pill teal">${lang === 'es' ? 'Deck de Impacto Ejecutivo · 2026' : 'Executive Impact Deck · 2026'}</span>
-        <h2 style="font-size:1.55rem; margin:8px 0 4px;">${lang === 'es' ? 'Impacto y Sostenibilidad — Fundación Galgos Chile' : 'Impact & Sustainability — Fundación Galgos Chile'}</h2>
+        <span class="section-kicker">${lang === 'es' ? 'Deck de Impacto Ejecutivo · 2026' : 'Executive Impact Deck · 2026'}</span>
+        <h2 style="font-size:1.55rem; margin:6px 0 4px;">${lang === 'es' ? 'Impacto y Sostenibilidad — Fundación Galgos Chile' : 'Impact & Sustainability — Fundación Galgos Chile'}</h2>
       </div>
-      <span class="micro-label" style="margin-top:6px;">${lang === 'es' ? 'Atajos: P · 1–4 · D · Esc' : 'Keys: P · 1–4 · D · Esc'}</span>
+      <span class="micro-label" style="margin-top:6px;">${lang === 'es' ? 'Atajos: P · 1–4 · Espacio · D · R · Esc' : 'Keys: P · 1–4 · Space · D · R · Esc'}</span>
     </div>
 
-    <div class="pill-bar" style="margin:14px 0 18px;">
-      <button type="button" class="pill-btn ${activeTab === 'thesis' ? 'active' : ''}" data-pm-tab="thesis">${lang === 'es' ? '1. Tesis e Impacto' : '1. Thesis & Impact'}</button>
-      <button type="button" class="pill-btn ${activeTab === 'simulator' ? 'active' : ''}" data-pm-tab="simulator">${lang === 'es' ? '2. Simulador 12m' : '2. Financial Simulator'}</button>
-      <button type="button" class="pill-btn ${activeTab === 'smart' ? 'active' : ''}" data-pm-tab="smart">${lang === 'es' ? '3. Verano & PoC Merch' : '3. SMART & PoC Merch'}</button>
-      <button type="button" class="pill-btn ${activeTab === 'fair' ? 'active' : ''}" data-pm-tab="fair">${lang === 'es' ? '4. Feria en Vivo y QR' : '4. Live Fair & QR'}</button>
+    <div class="pill-bar" role="tablist" aria-label="${lang === 'es' ? 'Secciones del Deck Ejecutivo' : 'Executive Deck Sections'}" style="margin:14px 0 18px;">
+      ${tabsMeta.map(tb => {
+        const sel = activeTab === tb.key;
+        return `<button type="button" id="pmTab-${tb.key}" role="tab" aria-selected="${sel}" aria-controls="pmPanel" tabindex="${sel ? '0' : '-1'}" class="pill-btn ${sel ? 'active' : ''}" data-pm-tab="${tb.key}">${tb.label}</button>`;
+      }).join('')}
     </div>
 
-    <div>${tabHtml}</div>
+    <div id="pmPanel" role="tabpanel" aria-labelledby="pmTab-${activeTab}" tabindex="0">${tabHtml}</div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid var(--glass-border);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border-hairline);">
       <span class="micro-label">${lang === 'es' ? 'Fundación Galgos Chile · Prototipo Interactivo' : 'Fundación Galgos Chile · Interactive Prototype'}</span>
       <button type="button" class="btn btn-primary btn-sm" id="closePitchBtn" style="min-height:44px;">${lang === 'es' ? 'Volver a Vista Donante' : 'Return to Donor View'}</button>
     </div>
@@ -283,10 +290,16 @@ export function renderPitchSheet() {
     renderExecutiveSimulator(document.getElementById('pmExecutiveSimMount'));
   }
 
-  body.querySelectorAll('[data-pm-tab]').forEach(btn => {
+  const pmTabBtns = Array.from(body.querySelectorAll('[data-pm-tab]'));
+  pmTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       store.update(st => { st.pitchTab = btn.dataset.pmTab; });
     });
+  });
+  bindTablistKeyboard(pmTabBtns, (nextBtn) => {
+    const nextKey = nextBtn.dataset.pmTab;
+    store.update(st => { st.pitchTab = nextKey; });
+    document.getElementById(`pmTab-${nextKey}`)?.focus();
   });
 
   body.querySelectorAll('[data-pm-poc-md]').forEach(btn => {
@@ -306,11 +319,9 @@ export function renderPitchSheet() {
 
   document.getElementById('pmLoadFullDemoBtn')?.addEventListener('click', loadFullExecutiveDemo);
   document.getElementById('pmJumpMemberBtn')?.addEventListener('click', () => {
-    closeOverlay('pitchModal');
     openOverlay('memberModal');
   });
   document.getElementById('pmJumpCartBtn')?.addEventListener('click', () => {
-    closeOverlay('pitchModal');
     openOverlay('bagDrawer');
   });
   document.getElementById('pmCleanResetBtn')?.addEventListener('click', () => {
@@ -359,15 +370,18 @@ export function renderPitchSheet() {
   });
 }
 
+function openPitchDeck() {
+  renderPitchSheet();
+  openOverlay('pitchModal');
+  requestAnimationFrame(() => {
+    const activeTab = document.querySelector('#pitchModal [role="tab"][aria-selected="true"]');
+    if (activeTab instanceof HTMLElement) activeTab.focus({ preventScroll: true });
+  });
+}
+
 export function initPitchMode() {
-  document.getElementById('pitchModeBtn')?.addEventListener('click', () => {
-    renderPitchSheet();
-    openOverlay('pitchModal');
-  });
-  document.getElementById('footerPitchBtn')?.addEventListener('click', () => {
-    renderPitchSheet();
-    openOverlay('pitchModal');
-  });
+  document.getElementById('pitchModeBtn')?.addEventListener('click', openPitchDeck);
+  document.getElementById('footerPitchBtn')?.addEventListener('click', openPitchDeck);
 
   document.addEventListener('keydown', (e) => {
     const tag = (e.target.tagName || '').toLowerCase();
@@ -379,20 +393,40 @@ export function initPitchMode() {
 
     if (key === 'p') {
       if (isOpen) { closeOverlay('pitchModal'); }
-      else { renderPitchSheet(); openOverlay('pitchModal'); }
+      else { openPitchDeck(); }
       return;
     }
 
     if (!isOpen) return;
 
+    const tabOrder = ['thesis', 'simulator', 'smart', 'fair'];
     const tabMap = { '1': 'thesis', '2': 'simulator', '3': 'smart', '4': 'fair' };
     if (tabMap[key]) {
       store.update(st => { st.pitchTab = tabMap[key]; });
       return;
     }
 
+    const isPitchTab = e.target instanceof Element && e.target.matches('#pitchModal [role="tab"]');
+    if (e.key === ' ' && (isPitchTab || (tag !== 'button' && tag !== 'a' && tag !== 'summary'))) {
+      e.preventDefault();
+      const cur = store.get().pitchTab === 'defense' ? 'fair' : (store.get().pitchTab || 'thesis');
+      const nextIdx = (tabOrder.indexOf(cur) + 1) % tabOrder.length;
+      store.update(st => { st.pitchTab = tabOrder[nextIdx]; });
+      requestAnimationFrame(() => {
+        const nextTab = document.querySelector('#pitchModal [role="tab"][aria-selected="true"]');
+        if (nextTab instanceof HTMLElement) nextTab.focus({ preventScroll: true });
+      });
+      return;
+    }
+
     if (key === 'd') {
       loadFullExecutiveDemo();
+      return;
+    }
+
+    if (key === 'r') {
+      store.resetAll();
+      showToast(getLang() === 'es' ? 'Estado limpio restaurado (R).' : 'Clean state restored (R).');
     }
   });
 }

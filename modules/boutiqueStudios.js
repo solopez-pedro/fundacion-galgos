@@ -4,7 +4,7 @@ import { addToCart } from './cartConcept.js';
 import { SVGS } from '../assets/svgs.js';
 import { store } from '../core/store.js';
 import { getLang, pick } from '../core/i18n.js';
-import { formatCLP, openOverlay, closeOverlay, showToast } from '../core/ui.js';
+import { formatCLP, openOverlay, closeOverlay, showToast, syncTablistAria, bindTablistKeyboard, bindClickableRowKeyboard } from '../core/ui.js';
 
 const LEGACY_HEX_MAP = {
   '#0C5A5C': '#0B585B',
@@ -57,20 +57,20 @@ function openProductQuickView(productId) {
   if (!body) return;
 
   body.innerHTML = `
-    <span class="badge-pill teal">${pick(p.tag)} · ${lang === 'es' ? 'Guía de Tallas' : 'Sighthound Size Guide'}</span>
+    <span class="section-kicker">${pick(p.tag)} · ${lang === 'es' ? 'Guía de Tallas' : 'Sighthound Size Guide'}</span>
     <div style="display:flex; justify-content:center; padding:14px 0;">
       ${SVGS.productArt(p.id)}
     </div>
     <h2 style="font-size:1.55rem; margin-bottom:6px;">${pick(p.name)}</h2>
     <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:14px;">${pick(p.desc)}</p>
-    <div style="background:var(--bg-soft); border:1px solid var(--glass-border); border-left:4px solid var(--teal); border-radius:var(--radius-sm); padding:14px; font-size:0.86rem; color:var(--text-secondary); margin-bottom:18px;">
+    <div class="member-subcard" style="margin-bottom:18px; font-size:0.86rem; color:var(--text-secondary);">
       <strong style="color:var(--teal); display:block; margin-bottom:4px;">${lang === 'es' ? 'Calce Especializado para Galgos' : 'Sighthound Fit & Sizing'}</strong>
       ${pick(p.sizeGuide)}
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
       <div>
         ${showDisc ? `<span class="price-strike">${formatCLP(p.price)}</span>` : ''}
-        <strong style="font-size:1.3rem; color:var(--teal);">${formatCLP(displayPrice)}</strong>
+        <strong class="tabular-nums" style="font-size:1.3rem; color:var(--teal);">${formatCLP(displayPrice)}</strong>
         <span class="prod-pts-tag" style="margin-left:8px;">+${computeOrderPoints(displayPrice, s).earned} pts</span>
       </div>
       <button type="button" class="btn btn-primary" id="qvAddBtn">
@@ -92,15 +92,24 @@ function openProductQuickView(productId) {
   openOverlay('productModal');
 }
 
+const STUDIO_TAB_MAP = {
+  tabStudioLab: 'merchlab',
+  tabStudioDress: 'dress',
+  tabStudioPocs: 'pocs'
+};
+
 export function renderBoutiqueAndStudios() {
   const s = store.get();
   const lang = getLang();
 
   // 1. Studio 3-Tab Switcher (Merch Designer 2.0 | Dress Your Galgo | Saved PoCs)
   const tab = s.activeStudioTab || 'merchlab';
-  document.getElementById('tabStudioLab')?.classList.toggle('active', tab === 'merchlab');
-  document.getElementById('tabStudioDress')?.classList.toggle('active', tab === 'dress');
-  document.getElementById('tabStudioPocs')?.classList.toggle('active', tab === 'pocs');
+  const studioTabs = [
+    document.getElementById('tabStudioLab'),
+    document.getElementById('tabStudioDress'),
+    document.getElementById('tabStudioPocs')
+  ];
+  syncTablistAria(studioTabs, btn => STUDIO_TAB_MAP[btn.id] === tab);
   document.getElementById('panelStudioLab')?.classList.toggle('hidden', tab !== 'merchlab');
   document.getElementById('panelStudioDress')?.classList.toggle('hidden', tab !== 'dress');
   document.getElementById('panelStudioPocs')?.classList.toggle('hidden', tab !== 'pocs');
@@ -125,12 +134,24 @@ export function renderBoutiqueAndStudios() {
     dressSummary.textContent = parts.join(' · ');
   }
 
+  const dressSwatchKey = (hex) => ({
+    '#0B585B': 'teal',
+    '#D9551E': 'coral',
+    '#7A3B52': 'plum',
+    '#C4F052': 'acid',
+    '#0D9D9C': 'aqua',
+    'NONE': 'none'
+  }[String(hex || 'none').toUpperCase()] || 'none');
+
   const dogToneEl = document.getElementById('dressDogSwatches');
   if (dogToneEl) {
-    dogToneEl.innerHTML = DOG_TONES.map(t => `
-      <button type="button" class="swatch-dot ${t.id === ds.dogTone ? 'active' : ''}"
-              style="background:${t.body};" title="${pick(t.label)}" aria-label="${pick(t.label)}" data-dog-tone="${t.id}"></button>
-    `).join('');
+    dogToneEl.innerHTML = DOG_TONES.map(t => {
+      const act = t.id === ds.dogTone;
+      return `
+      <button type="button" class="swatch-dot ${act ? 'active' : ''}" aria-pressed="${act}"
+              data-swatch="${t.id}" title="${pick(t.label)}" aria-label="${pick(t.label)}" data-dog-tone="${t.id}"></button>
+    `;
+    }).join('');
     dogToneEl.querySelectorAll('[data-dog-tone]').forEach(btn => {
       btn.addEventListener('click', () => {
         const picked = DOG_TONES.find(t => t.id === btn.dataset.dogTone);
@@ -147,12 +168,15 @@ export function renderBoutiqueAndStudios() {
   const bindSwatches = (elId, arr, currentHex, keyHex, keyName) => {
     const el = document.getElementById(elId);
     if (!el) return;
-    el.innerHTML = arr.map(c => `
-      <button type="button" class="swatch-dot ${c.hex === currentHex ? 'active' : ''} ${c.hex === 'none' ? 'swatch-none' : ''}"
-              style="${c.hex === 'none' ? '' : `background:${c.hex};`}" title="${c.name}" aria-label="${c.name}" data-sw-hex="${c.hex}">
+    el.innerHTML = arr.map(c => {
+      const act = c.hex === currentHex;
+      return `
+      <button type="button" class="swatch-dot ${act ? 'active' : ''} ${c.hex === 'none' ? 'swatch-none' : ''}" aria-pressed="${act}"
+              data-swatch="${dressSwatchKey(c.hex)}" title="${c.name}" aria-label="${c.name}" data-sw-hex="${c.hex}">
         ${c.hex === 'none' ? '∅' : ''}
       </button>
-    `).join('');
+    `;
+    }).join('');
     el.querySelectorAll('[data-sw-hex]').forEach(btn => {
       btn.addEventListener('click', () => {
         const picked = arr.find(x => x.hex === btn.dataset.swHex);
@@ -190,7 +214,7 @@ export function renderBoutiqueAndStudios() {
       discStatus.textContent = lang === 'es'
         ? '15% OFF Guardián ACTIVO en tu bolsa ✓'
         : '15% Guardian Member OFF ACTIVE at checkout ✓';
-      discStatus.style.color = 'var(--success)';
+      discStatus.style.color = 'var(--success-deep)';
     } else if (s.previewMemberPrices) {
       discStatus.textContent = lang === 'es'
         ? 'Previsualizando precios socio — activa plan Guardián ($12k) para aplicar en bolsa'
@@ -201,9 +225,11 @@ export function renderBoutiqueAndStudios() {
     }
   }
 
-  // 4. Vector Product Catalog (8 SKUs, Zero Emojis)
+  // 4. Vector Product Catalog (8 SKUs, Zero Emojis, Clean Status Chips)
   document.querySelectorAll('[data-shop-filter]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.shopFilter === s.shopFilter);
+    const active = btn.dataset.shopFilter === s.shopFilter;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 
   const grid = document.getElementById('boutiqueProductsGrid');
@@ -215,15 +241,17 @@ export function renderBoutiqueAndStudios() {
 
     grid.innerHTML = list.map(p => {
       const displayPrice = showDisc ? Math.round(p.price * 0.85) : p.price;
+      const isBundleException = p.cat === 'bundle';
       return `
         <article class="glass-card interactive product-card">
-          <div class="product-stage" data-qv-id="${p.id}">
-            <span class="badge-pill teal product-badge">${pick(p.tag)}</span>
+          <div class="product-stage" role="button" tabindex="0" data-qv-id="${p.id}" aria-label="${pick(p.name)} — ${lang === 'es' ? 'Ver guía de tallas' : 'View size guide'}">
+            ${isBundleException ? `<span class="status-chip product-badge">${pick(p.tag)}</span>` : ''}
             ${SVGS.productArt(p.id)}
             <span class="size-hint-pill">${lang === 'es' ? 'Guía de tallas' : 'Size Guide'}</span>
           </div>
           <div class="product-body">
             <div>
+              ${!isBundleException ? `<span class="micro-label text-teal" style="display:block; margin-bottom:2px;">${pick(p.tag)}</span>` : ''}
               <h3 style="font-size:1.02rem; margin-bottom:4px;">${pick(p.name)}</h3>
               <p style="font-size:0.82rem; color:var(--text-secondary);">${pick(p.desc)}</p>
             </div>
@@ -231,7 +259,7 @@ export function renderBoutiqueAndStudios() {
               <div style="margin:10px 0; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
                 <div>
                   ${showDisc ? `<span class="price-strike">${formatCLP(p.price)}</span>` : ''}
-                  <strong style="font-size:1.06rem; color:var(--teal);">${formatCLP(displayPrice)}</strong>
+                  <strong class="tabular-nums" style="font-size:1.06rem; color:var(--teal);">${formatCLP(displayPrice)}</strong>
                 </div>
                 <span class="prod-pts-tag">+${computeOrderPoints(displayPrice, s).earned} pts</span>
               </div>
@@ -245,7 +273,9 @@ export function renderBoutiqueAndStudios() {
     }).join('');
 
     grid.querySelectorAll('[data-qv-id]').forEach(el => {
-      el.addEventListener('click', () => openProductQuickView(el.dataset.qvId));
+      const openQv = () => openProductQuickView(el.dataset.qvId);
+      el.addEventListener('click', openQv);
+      bindClickableRowKeyboard(el, openQv);
     });
     grid.querySelectorAll('[data-add-prod]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -263,30 +293,35 @@ export function renderBoutiqueAndStudios() {
 }
 
 export function initBoutiqueAndStudios() {
-  document.getElementById('tabStudioLab')?.addEventListener('click', () => {
-    store.update(st => { st.activeStudioTab = 'merchlab'; });
+  const studioTabs = [
+    document.getElementById('tabStudioLab'),
+    document.getElementById('tabStudioDress'),
+    document.getElementById('tabStudioPocs')
+  ];
+  studioTabs.forEach(btn => {
+    btn?.addEventListener('click', () => {
+      store.update(st => { st.activeStudioTab = STUDIO_TAB_MAP[btn.id]; });
+    });
   });
-  document.getElementById('tabStudioDress')?.addEventListener('click', () => {
-    store.update(st => { st.activeStudioTab = 'dress'; });
-  });
-  document.getElementById('tabStudioPocs')?.addEventListener('click', () => {
-    store.update(st => { st.activeStudioTab = 'pocs'; });
+  bindTablistKeyboard(studioTabs, (nextTab) => {
+    store.update(st => { st.activeStudioTab = STUDIO_TAB_MAP[nextTab.id]; });
   });
 
   document.getElementById('addCustomKitBtn')?.addEventListener('click', () => {
+    const lang = getLang();
     const ds = store.get().dressStudio;
     const coatHex = normalizeSwatchHex(ds.coat);
     const snoodHex = normalizeSwatchHex(ds.snood);
     const kitPrice = (coatHex !== 'none' ? 24900 : 0) + 14900 + (snoodHex !== 'none' ? 9900 : 0) - (coatHex !== 'none' && snoodHex !== 'none' ? 10800 : 0);
     const pieces = [
-      coatHex !== 'none' ? `Coat:${ds.coatName}` : null,
+      coatHex !== 'none' ? `${lang === 'es' ? 'Abrigo' : 'Coat'}:${ds.coatName}` : null,
       `Collar:${ds.collarName}`,
       snoodHex !== 'none' ? `Snood:${ds.snoodName}` : null
     ].filter(Boolean);
     const id = `kit-${ds.coatName}-${ds.collarName}-${ds.snoodName}`.toLowerCase().replace(/\s+/g, '-');
     addToCart({
       id,
-      name: `Custom Galgo Kit (${pieces.join(', ')})`,
+      name: `${lang === 'es' ? 'Kit Galgo Personalizado' : 'Custom Galgo Kit'} (${pieces.join(', ')})`,
       price: kitPrice,
       unitsPerItem: pieces.length
     });

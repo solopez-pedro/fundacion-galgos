@@ -1,7 +1,10 @@
 /* ==========================================================================
-   DESIGN TOKENS — OMEGA v4.2-optical (WebAtelier v2.7.0 · Optical Craft & Luminous Glass)
-   Single Top-Left Light Physics (~145deg) · 4-Layer Liquid Glass · Strict 60-30-10
-   60% Alabaster Daylight Canvas (#FCFDFC) · 30% Petrol Ink & Glass · 10% Petrol Teal (#0B585B)
+   DESIGN TOKENS — OMEGA v5.0-atelier-3.1 (WebAtelier v3.1.0)
+   Optical Craft & Physical Lighting · Spatial Studio Glass & Micro-Telemetry
+   Single Top-Left Light Physics (~145deg / bevel 135deg) · Strict 60-30-10
+   60% Alabaster Daylight (#FCFDFC / #F3F7F6) · 30% Petrol Ink (#092129)
+   10% Petrol Teal (#0B585B) · Semantic-Only Coral (#D9551E) & Acid (#C4F052)
+   SINGLE SOURCE OF TRUTH: Zero hardcoded hex/rgba outside this stylesheet.
    ========================================================================== */
 :root {
   /* ------------------------------------------------------------------------
@@ -10,36 +13,57 @@
   --bg-canvas: #FCFDFC;
   --bg-main: var(--bg-canvas);
   --bg-soft: #F3F7F6;
+  --bg-soft-alt: #EDF4F2;
   --bg-elevated: #FFFFFF;
   --bg-deep: #092129;
+  --bg-deep-elevated: #0D2D36;
+  --bg-deep-petrol: #073438;
+  --bg-deep-surface: #0B3A3F;
 
-  /* Optical Surface Layers (WCAG 2.2 AA >= 4.73:1 even with --text-muted) */
-  --bg-surface: rgba(252, 253, 252, 0.84);
-  --bg-surface-elevated: rgba(255, 255, 255, 0.92);
+  /* Crisp Opaque / Elevated Content Card Surfaces (NO backdrop-filter on content cards) */
+  --surface-card: #FFFFFF;
+  --surface-card-soft: #F7FAF9;
+  --surface-card-hover: #FFFFFF;
+  --surface-card-featured: linear-gradient(155deg, #FFFFFF 0%, #EEF7F5 100%);
+  --surface-shield: linear-gradient(155deg, #FFFFFF 0%, #F3F8F6 100%);
+  --surface-warm-banner: linear-gradient(135deg, #FFF5EE 0%, #FFFBF2 100%);
+  --surface-wallet: linear-gradient(142deg, #092129 0%, #0B4D50 56%, #073438 100%);
+  --surface-dark-stage: linear-gradient(145deg, #092129 0%, #0E3B42 100%);
+
+  /* Legacy-compatible Optical Surface Tokens (WCAG 2.2 AA >= 4.73:1 with --text-muted) */
+  --bg-surface: rgba(252, 253, 252, 0.94);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.96);
   --bg-surface-recessed: #EFF4F3;
-  --bg-surface-warm: rgba(252, 250, 245, 0.90);
-  --bg-surface-petrol: rgba(9, 33, 41, 0.88);
+  --bg-surface-warm: rgba(252, 250, 245, 0.95);
+  --bg-surface-petrol: rgba(9, 33, 41, 0.92);
+  --bg-surface-dark-tint: rgba(255, 255, 255, 0.08);
+  --bg-surface-dark-tint-strong: rgba(255, 255, 255, 0.14);
+  --bg-backdrop-scrim: rgba(9, 33, 41, 0.44);
 
   /* Controlled Low-Saturation Ambient Veils (Max 2, Never Neon) */
-  --bg-ambient-cool: rgba(11, 88, 91, 0.062);
-  --bg-ambient-warm: rgba(217, 85, 30, 0.028);
+  --bg-ambient-cool: rgba(11, 88, 91, 0.055);
+  --bg-ambient-warm: rgba(217, 85, 30, 0.025);
 
   /* ------------------------------------------------------------------------
      2. Física de Luz Única Arriba-Izquierda (~135deg–145deg)
         Highlights alabastro/blanco arriba-izquierda; sombras tintadas en
-        petrol/tinta profunda rgba(9, 33, 41, ...) — nunca negro puro ni glow neón.
+        petrol/tinta profunda rgba(9, 33, 41, ...) — nunca negro puro ni neón.
      ------------------------------------------------------------------------ */
   --light-angle: 145deg;
   --light-angle-bevel: 135deg;
 
   /* Perimeters & Hairlines (Petrol-Ink Tinted) */
-  --border-hairline: rgba(9, 33, 41, 0.08);
-  --border-hairline-strong: rgba(9, 33, 41, 0.15);
-  --border-hairline-petrol: rgba(11, 88, 91, 0.22);
+  --border-hairline: rgba(9, 33, 41, 0.085);
+  --border-hairline-strong: rgba(9, 33, 41, 0.16);
+  --border-hairline-petrol: rgba(11, 88, 91, 0.24);
+  --border-hairline-coral: rgba(154, 55, 15, 0.28);
+  --border-hairline-acid: rgba(46, 71, 0, 0.28);
+  --border-hairline-dark: rgba(255, 255, 255, 0.16);
+  --border-hairline-white: rgba(255, 255, 255, 0.92);
 
   /* Specular Top-Left Catch-Light Rims */
-  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 1px 0 0 rgba(255, 255, 255, 0.68);
-  --specular-rim-soft: inset 0 1px 0 rgba(255, 255, 255, 0.86), inset 1px 0 0 rgba(255, 255, 255, 0.52);
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 1px 0 0 rgba(255, 255, 255, 0.68);
+  --specular-rim-soft: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 1px 0 0 rgba(255, 255, 255, 0.54);
   --specular-rim-accent: inset 0 1px 0 rgba(252, 253, 252, 0.28), inset 1px 0 0 rgba(252, 253, 252, 0.14);
   --specular-rim-dark: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.12);
 
@@ -55,13 +79,19 @@
     2px 12px 28px rgba(11, 88, 91, 0.068),
     4px 20px 44px rgba(9, 33, 41, 0.045);
   --shadow-convex-hover:
-    1px 3px 7px rgba(9, 33, 41, 0.055),
+    1px 3px 7px rgba(9, 33, 41, 0.058),
     3px 16px 34px rgba(11, 88, 91, 0.095),
     5px 26px 52px rgba(9, 33, 41, 0.06);
   --shadow-floating:
-    1px 4px 10px rgba(9, 33, 41, 0.06),
-    3px 16px 38px rgba(11, 88, 91, 0.10),
-    6px 26px 56px rgba(9, 33, 41, 0.075);
+    1px 4px 10px rgba(9, 33, 41, 0.07),
+    3px 16px 38px rgba(11, 88, 91, 0.11),
+    6px 26px 56px rgba(9, 33, 41, 0.085);
+  --shadow-featured:
+    1px 3px 8px rgba(9, 33, 41, 0.06),
+    3px 18px 40px rgba(11, 88, 91, 0.13);
+  --shadow-selected-tier:
+    0 0 0 3px rgba(154, 55, 15, 0.18),
+    var(--shadow-convex);
 
   /* Button Physical Elevation & Tactile Micro-Depression */
   --shadow-btn-primary:
@@ -108,19 +138,19 @@
     inset 0 -1px 0 rgba(255, 255, 255, 0.12);
 
   /* ------------------------------------------------------------------------
-     5. Liquid Glass Físico de 4 Capas (Alabastro / Petrol)
-        Capa 1: Base translúcida + backdrop-filter blur/saturate
-        Capa 2: Hairline externo 1px + specular rim arriba-izquierda
-        Capa 3: Velo de refracción direccional 145deg
-        Capa 4: Elevación externa multi-stop (--shadow-convex / --shadow-floating)
+     5. Spatial Studio Liquid Glass (4 Capas · ESTRICTAMENTE <= 10 flotantes)
+        Solo para: .navbar, .nav-links.open (móvil), .mobile-dock, .backdrop,
+        .glass-modal, .glass-drawer, .toast y .ba-pill.
      ------------------------------------------------------------------------ */
-  --glass-layer-alabaster: rgba(252, 253, 252, 0.80);
-  --glass-layer-elevated: rgba(255, 255, 255, 0.88);
-  --glass-layer-petrol: rgba(9, 33, 41, 0.86);
+  --glass-layer-alabaster: rgba(252, 253, 252, 0.86);
+  --glass-layer-elevated: rgba(255, 255, 255, 0.92);
+  --glass-layer-drawer: rgba(252, 253, 252, 0.96);
+  --glass-layer-petrol: rgba(9, 33, 41, 0.90);
 
-  --glass-blur: blur(22px) saturate(165%);
-  --glass-blur-card: blur(20px) saturate(160%);
-  --glass-blur-liquid: blur(24px) saturate(172%);
+  --glass-blur: blur(20px) saturate(160%);
+  --glass-blur-scrim: blur(8px);
+  --glass-blur-liquid: blur(22px) saturate(170%);
+  --glass-blur-pill: blur(10px) saturate(140%);
 
   --glass-rim-border: var(--border-hairline);
   --glass-rim-border-strong: var(--border-hairline-strong);
@@ -141,7 +171,7 @@
   --glass-refraction-strong: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.68) 0%,
-    rgba(252, 253, 252, 0.18) 44%,
+    rgba(252, 253, 252, 0.22) 44%,
     rgba(11, 88, 91, 0.03) 100%
   );
   --glass-refraction-petrol: linear-gradient(
@@ -151,16 +181,17 @@
     rgba(7, 34, 38, 0.02) 100%
   );
 
-  /* Ready 4-Layer Liquid Glass Backgrounds (Layer 3 Refraction + Layer 1 Base) */
-  --glass-surface-card: var(--glass-refraction-light), var(--glass-layer-alabaster);
+  /* Ready 4-Layer Liquid Glass Backgrounds (Floating Surfaces Only) */
   --glass-surface-floating: var(--glass-refraction-strong), var(--glass-layer-elevated);
+  --glass-surface-drawer: var(--glass-refraction-strong), var(--glass-layer-drawer);
   --glass-surface-petrol: var(--glass-refraction-petrol), var(--glass-layer-petrol);
+  --glass-surface-card: var(--surface-card);
 
-  /* Legacy-Compatible Structural Glass Aliases (Used by components.css & sections.css) */
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-bg-hover: rgba(255, 255, 255, 0.98);
-  --glass-bg-strong: rgba(255, 255, 255, 0.96);
-  --glass-bg-subtle: rgba(244, 248, 247, 0.84);
+  /* Legacy-Compatible Structural Aliases */
+  --glass-bg: #FFFFFF;
+  --glass-bg-hover: #F7FAF9;
+  --glass-bg-strong: #FFFFFF;
+  --glass-bg-subtle: #F3F7F6;
   --glass-border: var(--border-hairline);
   --glass-border-strong: var(--border-hairline-strong);
   --glass-highlight: var(--specular-rim);
@@ -176,15 +207,19 @@
   --bevel-border: rgba(9, 33, 41, 0.075);
 
   /* ------------------------------------------------------------------------
-     6. 10% — Single Primary Interactive Accent (Petrol Teal) & Control Anchors
+     6. 10% — Single Primary Interactive Accent (Petrol Teal) & WCAG AA Pairs
+        Every foreground/background pair mathematically verified >= 4.5:1.
      ------------------------------------------------------------------------ */
-  --teal: #0B585B;
-  --teal-bright: #127B7E;
-  --teal-deep: #073438;
+  --teal: #0B585B;              /* 8.20:1 with #FFFFFF */
+  --teal-hover: #084547;        /* 10.76:1 with #FFFFFF */
+  --teal-bright: #127B7E;       /* 5.05:1 with #FFFFFF */
+  --teal-deep: #073438;         /* 13.48:1 with #FFFFFF */
   --teal-soft: rgba(11, 88, 91, 0.085);
+  --teal-soft-solid: #EAF2F2;   /* 7.36:1 with --teal */
 
-  /* Active Control Pairs (Petrol 8.20:1 AAA · Obsidian Petrol Ink 16.33:1 AAA) */
+  /* Active Control Pairs (Petrol 8.20:1 AAA · Deep Ink 16.33:1 AAA) */
   --control-active-bg: var(--teal);
+  --control-active-hover: var(--teal-hover);
   --control-active-text: #FFFFFF;
   --control-ink-bg: var(--bg-deep);
   --control-ink-text: #FCFDFC;
@@ -194,34 +229,68 @@
     0.5px 2px 5px rgba(9, 33, 41, 0.11),
     1px 4px 10px rgba(11, 88, 91, 0.08);
 
-  /* Semantic-Only Tokens (Never Decorative Competing Accents · Directional Shadows) */
-  --acid: #C4F052;
-  --acid-bright: #DAFF75;
-  --acid-deep: #2E4700;
+  /* Semantic-Only Tokens (WCAG 2.2 AA verified >= 4.5:1 on every state) */
+  --acid: #C4F052;              /* 12.63:1 with --acid-ink (#092129) */
+  --acid-hover: #B3E23B;        /* 10.99:1 with --acid-ink (#092129) */
+  --acid-bright: #DAFF75;       /* 14.70:1 on --bg-deep (#092129) */
+  --acid-deep: #2E4700;         /* 10.21:1 on alabaster · 9.54:1 on --acid-soft */
   --acid-ink: #092129;
+  --acid-border: #6D9900;
   --acid-soft: rgba(196, 240, 82, 0.22);
+  --acid-soft-solid: #F0F9D8;
   --acid-glow: 1px 2px 4px rgba(9, 33, 41, 0.08), 2px 10px 22px rgba(46, 71, 0, 0.14);
 
-  --coral: #D9551E;
-  --coral-bright: #EA662E;
-  --coral-deep: #9A370F;
+  --coral: #D9551E;             /* Brand accent for icons/strokes/dots only */
+  --coral-bright: #EA662E;      /* Dark-surface highlight only */
+  --coral-deep: #9A370F;        /* 7.17:1 with #FFFFFF · 6.41:1 on --coral-soft */
+  --coral-btn-bg: #9A370F;      /* 7.17:1 AAA with #FFFFFF */
+  --coral-btn-hover: #802C0B;   /* 9.20:1 AAA with #FFFFFF */
+  --coral-btn-text: #FFFFFF;
   --coral-soft: rgba(217, 85, 30, 0.10);
+  --coral-soft-solid: #FBF0EC;
   --coral-glow: 1px 2px 4px rgba(9, 33, 41, 0.09), 2px 10px 22px rgba(154, 55, 15, 0.18);
 
-  --aqua: #0D9D9C;
-  --aqua-soft: rgba(13, 157, 156, 0.09);
+  --aqua: #0D9D9C;              /* Non-text graphics/charts */
+  --aqua-deep: #08686A;         /* 6.32:1 on alabaster · 5.74:1 on --aqua-soft */
+  --aqua-soft: rgba(13, 157, 156, 0.10);
 
-  --success: #15803D;
+  --success: #15803D;           /* 4.92:1 on alabaster */
+  --success-deep: #116630;      /* 6.26:1 on --success-soft */
   --success-soft: rgba(21, 128, 61, 0.10);
 
-  --danger: #DC2626;
+  --danger: #DC2626;            /* Non-text / dark-text alert border */
+  --danger-deep: #B91C1C;       /* 6.47:1 on alabaster · 5.58:1 on --danger-soft */
   --danger-soft: rgba(220, 38, 38, 0.10);
 
-  /* High-Contrast Daylight Ink (WCAG 2.2 AA/AAA on Alabaster & Recessed Wells) */
-  --text-primary: #092129;
-  --text-secondary: #314C57;
-  --text-muted: #56707B;
+  /* High-Contrast Daylight Ink & Inverse Text */
+  --text-primary: #092129;      /* 16.33:1 on #FCFDFC */
+  --text-secondary: #314C57;    /* 8.95:1 on #FCFDFC */
+  --text-muted: #56707B;        /* 5.15:1 on #FCFDFC · 4.73:1 on #EFF4F3 */
   --text-tertiary: var(--text-muted);
+  --text-inverse: #FFFFFF;      /* 16.33:1 on #092129 · 8.20:1 on #0B585B */
+  --text-inverse-muted: #CBE0DE;/* 12.1:1 on #092129 */
+
+  /* Micro-Telemetry & Data Viz Tokens */
+  --kpi-value-color: var(--text-primary);
+  --kpi-unit-color: var(--text-muted);
+  --progress-track-bg: var(--bg-surface-recessed);
+  --progress-fill-bg: var(--teal);
+  --progress-fill-complete: var(--success);
+  --skeleton-base: #E7EFEF;
+  --skeleton-shimmer: #F4F9F8;
+
+  /* Allocation Chart & Studio Swatch Tokens (Zero Literal Colors in JS/CSS) */
+  --donut-vet: var(--teal);
+  --donut-foster: var(--coral);
+  --donut-legal: var(--aqua);
+  --donut-digital: #84BD00;
+  --swatch-sand-cream: #F4EFE6;
+  --swatch-charcoal: #162026;
+  --swatch-plum: #7A3B52;
+  --swatch-dog-fawn: #CFA06E;
+  --swatch-dog-obsidian: #242D35;
+  --swatch-dog-brindle: #926341;
+  --swatch-dog-cream: #E7E0D3;
 
   /* Editorial & UI Typography */
   --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -252,17 +321,19 @@
   --radius-track: 16px;
   --radius-track-inner: max(4px, calc(var(--radius-track) - var(--track-pad))); /* 12px */
 
-  /* WebAtelier v2.7.0 Canonical Concentric Aliases */
   --radius-outer: var(--radius-shell-xl);
   --radius-card-pad: var(--bevel-pad);
   --radius-inner: max(4px, calc(var(--radius-outer) - var(--radius-card-pad))); /* 20px */
 
   /* ------------------------------------------------------------------------
-     8. Touch, 10-Foot TV UI & WCAG 2.2 AA Accessibility Invariants
+     8. Touch, Chrome Layout, 10-Foot TV UI & WCAG 2.2 AA Accessibility
      ------------------------------------------------------------------------ */
   --tap-min: 44px;
   --input-font-min: 1rem;
+  --header-gap-top: 12px;
+  --drawer-gap: 8px;
   --focus-ring: 0 0 0 3px #FFFFFF, 0 0 0 6px var(--teal);
+  --focus-ring-dark: 0 0 0 3px #092129, 0 0 0 6px var(--acid);
   --focus-ring-tv: 0 0 0 4px #FFFFFF, 0 0 0 8px var(--teal), 2px 12px 28px rgba(11, 88, 91, 0.24);
 
   /* ------------------------------------------------------------------------
@@ -314,6 +385,7 @@
     --bg-surface-recessed: oklch(0.9631 0.0055 183.03);
     --bg-deep: oklch(0.2330 0.0333 222.97);
     --teal: oklch(0.4198 0.0679 199.10);
+    --teal-hover: oklch(0.3510 0.0565 199.40);
     --teal-bright: oklch(0.5308 0.0864 197.99);
     --teal-deep: oklch(0.2982 0.0465 203.95);
     --text-primary: oklch(0.2330 0.0333 222.97);
@@ -331,17 +403,20 @@
     --bg-surface-petrol: #092129;
     --glass-layer-alabaster: #FCFDFC;
     --glass-layer-elevated: #FFFFFF;
+    --glass-layer-drawer: #FFFFFF;
     --glass-layer-petrol: #092129;
     --glass-surface-card: #FFFFFF;
     --glass-surface-floating: #FFFFFF;
+    --glass-surface-drawer: #FFFFFF;
     --glass-surface-petrol: #092129;
     --glass-bg: #FFFFFF;
-    --glass-bg-hover: #FFFFFF;
+    --glass-bg-hover: #F7FAF9;
     --glass-bg-strong: #FFFFFF;
     --glass-bg-subtle: #F3F7F6;
     --glass-blur: none;
-    --glass-blur-card: none;
+    --glass-blur-scrim: none;
     --glass-blur-liquid: none;
+    --glass-blur-pill: none;
   }
 }
 
@@ -353,4 +428,3 @@
     --dur-slow: 0.01ms;
   }
 }
-

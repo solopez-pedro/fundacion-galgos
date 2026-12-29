@@ -5,7 +5,7 @@ import { store } from './core/store.js';
 import { submitToFormBridge } from './core/formBridge.js';
 import { initInputUX } from './core/inputUX.js';
 import { applyStaticI18n, getLang, pick } from './core/i18n.js';
-import { initGlobalUI, openOverlay, closeOverlay, showToast, withViewTransition } from './core/ui.js';
+import { initGlobalUI, openOverlay, closeOverlay, showToast, withViewTransition, bindClickableRowKeyboard } from './core/ui.js';
 import { initPitchMode, renderPitchSheet, loadFullExecutiveDemo } from './core/pitchMode.js';
 import { initSubscriptions, renderSubscriptions } from './modules/subscriptions.js';
 import { initSimulator, renderSimulator } from './modules/simulator.js';
@@ -18,6 +18,8 @@ import { initCampaignHub, renderCampaignHub } from './modules/campaignHub.js';
 import { initMediaStudio, renderMediaStudio } from './modules/mediaStudio.js';
 import { initInstitutionalHub, renderInstitutionalHub } from './modules/institutionalHub.js';
 import { initMemberPanel, renderMemberPanel } from './modules/memberPanel.js';
+
+const GUARDIAN_VET_GOAL = 210;
 
 function renderBrandLogo() {
   const slot = document.getElementById('brandLogoSlot');
@@ -32,12 +34,15 @@ function renderQuickShieldWidget() {
   const readout = document.getElementById('quickShieldReadout');
 
   if (container) {
-    container.innerHTML = COMMERCE.plans.map(p => `
-      <button type="button" class="amt-btn ${p.id === plan.id ? 'active' : ''}" data-quick-plan="${p.id}">
-        <strong>$${p.monthlyCLP.toLocaleString('es-CL')}</strong>
+    container.innerHTML = COMMERCE.plans.map(p => {
+      const isSelected = p.id === plan.id;
+      return `
+      <button type="button" class="amt-btn ${isSelected ? 'active' : ''}" data-quick-plan="${p.id}" aria-pressed="${isSelected}">
+        <strong class="tabular-nums">$${p.monthlyCLP.toLocaleString('es-CL')}</strong>
         <small>CLP / ${lang === 'es' ? 'mes' : 'mo'}</small>
       </button>
-    `).join('');
+    `;
+    }).join('');
 
     container.querySelectorAll('.amt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -52,9 +57,9 @@ function renderQuickShieldWidget() {
 
   if (readout) {
     readout.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">
-        <strong style="color:var(--teal);">${pick(plan.name)}</strong>
-        <span class="micro-label" style="color:${plan.hasStoreDiscount ? 'var(--acid-deep)' : 'var(--text-muted)'};">
+      <div class="flex-between gap-xs mb-xs">
+        <strong class="text-teal">${pick(plan.name)}</strong>
+        <span class="micro-label ${plan.hasStoreDiscount ? 'text-teal' : 'text-muted'}">
           ${plan.hasStoreDiscount
             ? (lang === 'es' ? 'Desbloquea 15% OFF Tienda' : 'Unlocks 15% Boutique OFF')
             : (lang === 'es' ? 'Nivel Preventivo Inicial' : 'Entry Preventive Tier')}
@@ -69,25 +74,40 @@ function renderFourPillars() {
   const grid = document.getElementById('pillarsGrid');
   if (!grid) return;
   grid.innerHTML = FOUNDATION.pillars.map(p => `
-    <article class="glass-card interactive pillar-card" data-action="${p.action}">
+    <article class="glass-card interactive pillar-card" role="button" tabindex="0" data-action="${p.action}" aria-label="${pick(p.title)} — ${pick(p.cta)}">
       <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <span class="pillar-icon ${p.tone === 'acid' ? '' : p.tone}">${SVGS.icons[p.id]}</span>
+        <div class="flex-between mb-sm">
+          <span class="pillar-icon ${p.tone === 'acid' ? '' : p.tone}" aria-hidden="true">${SVGS.icons[p.id]}</span>
           <span class="micro-label">${pick(p.badge)}</span>
         </div>
         <h3>${pick(p.title)}</h3>
-        <p style="margin-top:6px;">${pick(p.summary)}</p>
+        <p class="mt-xs">${pick(p.summary)}</p>
       </div>
-      <div style="font-size:0.84rem; font-weight:700; color:var(--teal);">${pick(p.cta)} →</div>
+      <div class="flex-between text-sm text-teal" style="font-weight:700;">
+        <span>${pick(p.cta)}</span>
+        <span class="row-chevron" aria-hidden="true">›</span>
+      </div>
     </article>
   `).join('');
 
   grid.querySelectorAll('.pillar-card').forEach(card => {
-    card.addEventListener('click', () => {
+    const activatePillar = () => {
       const [type, target] = card.dataset.action.split(':');
       if (type === 'scroll') document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
       else if (type === 'modal') openOverlay(target + 'Modal');
-    });
+    };
+    card.addEventListener('click', activatePillar);
+    bindClickableRowKeyboard(card, activatePillar);
+  });
+}
+
+function syncLangAttributes() {
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    const active = btn.dataset.setLang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 }
 
@@ -103,6 +123,18 @@ function renderShellMetrics() {
 
   const subCount = document.getElementById('heroSubCount');
   if (subCount) subCount.textContent = String(s.subscribers);
+
+  // Live 210-Guardian Vet Baseline micro-telemetry meter
+  const goalPct = Math.min(100, Math.round((s.subscribers / GUARDIAN_VET_GOAL) * 100));
+  const goalLabel = document.getElementById('guardianGoalLabel');
+  if (goalLabel) goalLabel.textContent = `${s.subscribers} / ${GUARDIAN_VET_GOAL} (${goalPct}%)`;
+  const goalBar = document.getElementById('guardianGoalBar');
+  if (goalBar) goalBar.style.width = `${goalPct}%`;
+  const goalTrack = document.getElementById('guardianGoalTrack');
+  if (goalTrack) {
+    goalTrack.setAttribute('aria-valuenow', String(s.subscribers));
+    goalTrack.setAttribute('aria-valuemax', String(GUARDIAN_VET_GOAL));
+  }
 
   const alertBadge = document.getElementById('alertCountBadge');
   if (alertBadge) {
@@ -211,6 +243,7 @@ function applyLaunchQueryParams() {
 
 function hydrate() {
   applyStaticI18n();
+  syncLangAttributes();
   renderQuickShieldWidget();
   renderFourPillars();
   renderSubscriptions();

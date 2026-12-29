@@ -1,6 +1,6 @@
-# Fundación Galgos Chile — Monthly Shield & Loyalty Fundraising Hub (OMEGA v4.0-atelier)
+# Fundación Galgos Chile — Monthly Shield & Loyalty Fundraising Hub (OMEGA v5.0-atelier-3.1)
 
-> Bilingual (EN | ES) interactive web platform designed to convert sporadic one-time donations into predictable recurring monthly subscriptions ("Escudo Mensual") for rescued racing greyhounds in Chile, raising donor retention from 35% to 65% and covering 100% of the $1,102,500 CLP/month veterinary baseline at 210 active monthly guardians.
+> Bilingual (EN | ES) interactive web platform engineered under WebAtelier v3.1.0 (Optical Craft & Physical Lighting, WCAG 2.2 AA mathematically verified >= 4.5:1, Single `<nav>`, Zero Nested Modals, CLS = 0) to convert sporadic one-time donations into predictable recurring monthly subscriptions ("Escudo Mensual") for rescued racing greyhounds in Chile, raising donor retention from 35% to 65% and covering 100% of the $1,102,500 CLP/month veterinary baseline at 210 active monthly guardians.
 
 - Canonical Live URL: https://solopez-pedro.github.io/fundacion-galgos/
 - Oral Defense Launch URL (EN + Demo State + Pitch Deck): https://solopez-pedro.github.io/fundacion-galgos/?lang=en&demo=1&pitch=thesis
@@ -40,7 +40,7 @@ All 7 citizen and supporter forms connect directly to a live Google Sheets ledge
 3. Sighthound Adoption Application (`adoption_application`)
 4. Corporate Social Responsibility (CSR) Sponsorship Pledge (`csr_pledge`)
 5. Monthly Shield Subscription & One-Time Gift Intent (`subscription_intent`, `onetime_gift_intent`)
-6. Concept Boutique Order (`boutique_order`)
+6. Concept Boutique Order (`boutique_order`) with inline Rescue Bag order receipt (zero nested modals)
 7. `#RunFreeArt2026` Community Art Contest Entry (`art_contest_entry`)
 
 ## Sighthound Clinical & Care Facts (FAQ Summary)

@@ -2,6 +2,7 @@ import { store } from './store.js';
 
 export const DICT = {
   en: {
+    skipLink: 'Skip to content',
     brandSub: 'Rescue · Care · Adopt',
     navDonate: 'Donate',
     navSim: 'Transparency',
@@ -44,7 +45,7 @@ export const DICT = {
     shieldEyebrow: 'Quick Monthly Shield',
     shieldCancel: 'Cancel anytime',
     shieldTitle: 'Pick Your Monthly Impact',
-    shieldSub: '100% open-book CLP allocation.',
+    goalMeterLabel: '210-Guardian Vet Baseline',
     shieldCta: 'Continue to Monthly Gift →',
 
     plansBadge: 'Monthly Rescue Shield',
@@ -63,26 +64,13 @@ export const DICT = {
 
     simBadge: 'Open-Book Transparency',
     simTitle: 'Where Every Monthly Peso Goes',
-    simDesc: 'We publish our monthly care budget openly so every guardian knows exactly how their support heals rescued greyhounds.',
-    simLabel: 'Simulated Monthly Donors',
-    simSubLabel: 'active monthly donors',
-    presetBase: 'Baseline (85)',
-    presetFloor: '+50% Floor (128)',
-    presetM6: '6-Mo 100% Vet (210)',
-    presetM12: '12-Mo Goal (380)',
-    simKpiRev: 'Predictable Monthly Funding',
-    simKpiDogs: 'Galgo Rehabs Funded',
-    simKpiStatus: 'Operational Stability',
+    simDesc: 'Inspect our monthly care ledger to see how every peso funds sighthound recovery.',
     donutEyebrow: 'Transparent Allocation (Tap Any Pillar)',
     donutTitle: 'Where Every Monthly Peso Goes',
-    areaEyebrow: '12-Month Cash Flow · Tap Any Month',
-    areaTitle: '65% Monthly Donors vs. 35% One-Time',
-    legendSub: 'Monthly Donors (65% Retention)',
-    legendOne: 'Sporadic Transfers (35% Retention)',
 
     mapBadge: 'National Rescue Network',
     mapTitle: 'Where Your Monthly Shield Acts Across Chile',
-    mapDesc: 'Tap any regional polygon or hub to inspect rescues, $0 foster homes, sighthound clinics, and Fiscalía RUC cases—highlighting urgent demand in Lampa and Rancagua.',
+    mapDesc: 'Select a region to inspect rescues, $0 foster homes, partner clinics, and Fiscalía RUC filings.',
     statRescues: 'Greyhounds Rescued',
     statFosters: 'Active $0 Foster Homes',
     statVets: 'Sighthound Vet Partners',
@@ -92,7 +80,7 @@ export const DICT = {
 
     guideBadge: 'Sighthound Care & Rehabilitation',
     guideTitle: 'Why Greyhounds Need Specialized Care',
-    guideDesc: 'Tap the 5 anatomical points to learn why sighthound gear & vet care matter, and drag Luna’s slider from Day 1 rescue to Day 60 adoption.',
+    guideDesc: 'Inspect 5 sighthound anatomy points and compare Luna’s 60-day recovery from track intake to adoption.',
     anatomyTitle: 'Sighthound Anatomy Explorer',
     anatomyHint: 'Tap 1–5',
     baTitle: 'Luna’s 60-Day Transformation',
@@ -113,8 +101,7 @@ export const DICT = {
 
     shopBadge: 'Galgo Gear & Organic Apparel',
     shopTitle: 'Sighthound Boutique & Design Studios',
-    shopDesc: '100% of net proceeds fund sighthound rehabilitation & zero-cost fosters. Guardian and Protector donors save 15% and earn up to 2× Galgo Points.',
-    smartMerchLabel: 'Summer Merch SMART Goal',
+    shopDesc: '100% of net proceeds fund vet care and $0 fosters; Guardian donors save 15% and earn up to 2× Points.',
     studioTabLab: 'Merch Designer 2.0 & PoC',
     studioTabDress: 'Dress Your Galgo Studio',
     shopFilterAll: 'All Products (8)',
@@ -139,7 +126,6 @@ export const DICT = {
     alertDetLbl: 'Situation & Evidence Available',
     alertSubmit: 'Register Confidential Alert',
 
-    fosterModalBadge: 'Zero-Cost Foster Program',
     fosterModalTitle: 'Join Our Foster & Volunteer Network',
     fosterModalDesc: 'We cover 100% of food, vet visits, and Martingale gear for foster homes—or join our Content Team from home.',
     fosterNameLbl: 'Your Name',
@@ -149,12 +135,9 @@ export const DICT = {
     fosterOptField: 'Field Volunteer (Fairs, Bingo & Transport)',
     fosterSubmit: 'Submit Application',
     resetDemo: '↺ Reset Demo',
-    studioTagline: '100% Organic Cotton & Sighthound Fit',
     teeFront: 'Front',
     teeBack: 'Back',
     teeEditionLbl: 'Campaign Edition',
-    teeCutLbl: 'Cut',
-    teeSizeLbl: 'Size',
     teeColorLbl: 'Organic Cotton Colorway',
     dressToneLbl: 'Galgo Coat Tone',
     dressCoatLbl: 'Thermal Coat',
@@ -163,7 +146,7 @@ export const DICT = {
 
     eventsBadge: 'Summer Community Calendar · Dec–Feb',
     eventsTitle: 'Summer Community Events',
-    eventsDesc: 'Join family-friendly events across Rancagua, Santiago, and online to meet adopted galgos, earn Galgo Points, and support rescues.',
+    eventsDesc: 'RSVP for Rancagua, Santiago, and online events to meet adopted galgos and earn Galgo Points.',
     evFilterAll: 'All Events (6)',
     evFilterFlagship: 'Flagship',
     evFilterCommunity: 'Community',
@@ -174,17 +157,16 @@ export const DICT = {
 
     mediaBadge: 'Campaign Media & Asset Kit',
     mediaTitle: 'Interactive Reels & Downloadable Campaign Kit',
-    mediaDesc: 'Explore interactive campaign reels and download ready-to-share PNG graphics for Instagram, WhatsApp groups, or community boards.',
+    mediaDesc: 'Preview interactive reels and export bilingual PNG campaign graphics in one click.',
     footageTitle: 'Interactive Story Reels',
     btnPlayPause: 'Pause',
     btnExportFrame: 'Save Frame PNG',
     assetsTitle: 'Campaign Asset Kit (Instant PNG)',
     pollTitle: 'Community Poll · Feb 1 World Galgo Day',
-    pollSub: 'Which summer activity are you most excited to join?',
 
     aboutBadge: 'Heritage, Transparency & Ley 21.020',
     aboutTitle: 'Institutional Hub & Legal Protection',
-    aboutDesc: 'Born in 2018 from Merlín’s rescue in Quilicura, Fundación Galgos Chile combines open-book accounting with active legal prosecution of greyhound abuse.',
+    aboutDesc: 'Founded in 2018 after Merlín’s rescue, uniting open-book care with active Ley 21.020 legal defense.',
     rucTitle: 'How to File a Fiscalía RUC Abuse Report (Ley 21.020)',
     rucActionBtn: 'Open Confidential Alert Portal →',
     docsTitle: 'Official Guides, Contracts & Financial Ledger',
@@ -193,7 +175,6 @@ export const DICT = {
     docFilterLegal: 'Legal & RUC',
     docFilterTrans: 'Transparency',
 
-    csrModalBadge: 'Corporate Social Responsibility · Summer 2026',
     csrModalTitle: 'Partner as a Local CSR Sponsor',
     csrModalDesc: 'Support Rancagua Summer Bingo & Feb 1 World Galgo Day with transparent open-book recognition.',
     csrOrgLbl: 'Company / Organization Name',
@@ -201,7 +182,6 @@ export const DICT = {
     csrEmailLbl: 'Contact Email',
     csrSubmit: 'Confirm CSR Sponsorship Pledge',
 
-    artModalBadge: '#RunFreeArt2026 · Creative Contest',
     artModalTitle: 'Submit Artwork to “Run Free”',
     artModalDesc: 'Share your original greyhound illustration, poster, or photo. Top community vote prints on our Fall 2026 charity tee.',
     artArtistLbl: 'Artist Name / Handle',
@@ -212,11 +192,8 @@ export const DICT = {
     artGalleryTitle: '#RunFreeArt2026 Live Community Gallery',
     artGalleryBtn: '+ Submit Artwork',
     donorWallTitle: 'Community Wall · Notes for the Pack',
-    donorWallSub: 'Leave a note of encouragement for rescued greyhounds and foster families.',
     wallPostBtn: 'Post Note',
-    liveLedgerTitle: 'Live Session Activity Log (RUC Alerts, Fosters & Adoptions)',
     faqTitle: 'Frequently Asked Questions (galgos.cl)',
-    adoptModalBadge: 'Ley 21.020 · 4-Step Responsible Adoption',
     adoptModalTitle: 'Apply to Adopt a Rescued Galgo',
     adoptModalDesc: 'Tell us about your home so our Valparaíso & RM coordinators can schedule your match interview.',
     adoptNameLbl: 'Applicant Full Name',
@@ -249,10 +226,23 @@ export const DICT = {
     phCsrOrg: "e.g., Café O'Higgins / Vet Rancagua",
     phCsrEmail: 'partners@company.cl',
     phArtHandle: '@yourhandle',
-    phArtTitle: 'e.g., Dawn Sprint in Rancagua'
+    phArtTitle: 'e.g., Dawn Sprint in Rancagua',
+    labScaleS: 'S (Compact)',
+    labScaleM: 'M (Standard)',
+    labScaleL: 'L (Bold)',
+    labPosTop: 'Upper Chest',
+    labPosCenter: 'Center',
+    labPosLow: 'Lower',
+    artCatDigital: 'Digital Illustration',
+    artCatPoster: 'Poster / Graphic Design',
+    artCatPhoto: 'Photography',
+    adoptHomeApt: 'Apartment (Indoor Couch Ready)',
+    adoptHomeHouse: 'House with Enclosed Yard',
+    adoptHomeRural: 'Rural Property (Fenced)'
   },
 
   es: {
+    skipLink: 'Saltar al contenido',
     brandSub: 'Rescate · Cuidado · Adopción',
     navDonate: 'Donar',
     navSim: 'Transparencia',
@@ -295,7 +285,7 @@ export const DICT = {
     shieldEyebrow: 'Escudo Mensual Rápido',
     shieldCancel: 'Cancela cuando quieras',
     shieldTitle: 'Elige tu Impacto Mensual',
-    shieldSub: 'Asignación 100% transparente en CLP.',
+    goalMeterLabel: 'Meta Base Clínica · 210 Socios',
     shieldCta: 'Continuar a tu Aporte →',
 
     plansBadge: 'Escudo Mensual de Rescate',
@@ -314,26 +304,13 @@ export const DICT = {
 
     simBadge: 'Transparencia a Libro Abierto',
     simTitle: 'Cómo se Distribuye Cada Peso',
-    simDesc: 'Publicamos nuestra estructura mensual a libro abierto para que cada socio sepa exactamente cómo su aporte sana a los galgos rescatados.',
-    simLabel: 'Socios Mensuales Simulados',
-    simSubLabel: 'donantes mensuales activos',
-    presetBase: 'Base Actual (85)',
-    presetFloor: 'Piso +50% (128)',
-    presetM6: 'Mes 6 · 100% Vet (210)',
-    presetM12: 'Meta 12m (380)',
-    simKpiRev: 'Base Mensual Predecible',
-    simKpiDogs: 'Galgos Rehabilitados / Año',
-    simKpiStatus: 'Estabilidad Operativa',
+    simDesc: 'Revisa el balance mensual abierto y cómo cada peso financia su rehabilitación.',
     donutEyebrow: 'Asignación Transparente (Toca un Pilar)',
     donutTitle: 'Dónde Va Cada Peso Mensual',
-    areaEyebrow: 'Flujo de Caja a 12 Meses · Toca un Mes',
-    areaTitle: 'Socios Mensuales (65%) vs. Aporte Único (35%)',
-    legendSub: 'Socios Mensuales (65% Retención)',
-    legendOne: 'Transferencias Esporádicas (35%)',
 
     mapBadge: 'Red Nacional de Rescate',
     mapTitle: 'Dónde Actúa tu Escudo Mensual en Chile',
-    mapDesc: 'Toca cualquier región o nodo para explorar rescates, hogares temporales costo cero, clínicas especializadas y causas RUC en Fiscalía — destacando urgencia en Lampa y Rancagua.',
+    mapDesc: 'Elige una región para ver rescates, temporales costo cero, clínicas aliadas y causas RUC.',
     statRescues: 'Galgos Rescatados',
     statFosters: 'Hogares Temporales $0',
     statVets: 'Clínicas Aliadas',
@@ -343,7 +320,7 @@ export const DICT = {
 
     guideBadge: 'Cuidado y Rehabilitación de Lebreles',
     guideTitle: 'Por Qué los Galgos Necesitan Cuidado Especial',
-    guideDesc: 'Toca los 5 puntos anatómicos para entender su equipamiento y medicina, y desliza la historia de Luna desde el Día 1 hasta su adopción.',
+    guideDesc: 'Explora 5 puntos anatómicos clave y compara los 60 días de recuperación de Luna.',
     anatomyTitle: 'Explorador Anatómico del Galgo',
     anatomyHint: 'Toca 1–5',
     baTitle: 'La Transformación de Luna en 60 Días',
@@ -364,8 +341,7 @@ export const DICT = {
 
     shopBadge: 'Equipamiento y Merch Solidario',
     shopTitle: 'Tienda para Galgos y Estudios de Diseño',
-    shopDesc: 'El 100% de la utilidad neta financia rehabilitación y temporales costo cero. Socios Guardián y Protector ahorran 15% y suman hasta 2× Puntos Galgo.',
-    smartMerchLabel: 'Meta SMART de Merch Verano',
+    shopDesc: 'El 100% de la utilidad financia clínica y temporales $0; socios Guardián ahorran 15% y suman hasta 2× Puntos.',
     studioTabLab: 'Diseñador Merch 2.0 y PoC',
     studioTabDress: 'Estudio “Viste a tu Galgo”',
     shopFilterAll: 'Todos (8)',
@@ -390,7 +366,6 @@ export const DICT = {
     alertDetLbl: 'Situación y Evidencia Disponible',
     alertSubmit: 'Registrar Alerta Confidencial',
 
-    fosterModalBadge: 'Hogar Temporal Costo Cero',
     fosterModalTitle: 'Únete a la Red de Temporales y Voluntarios',
     fosterModalDesc: 'Cubrimos el 100% de alimento, veterinario y collar Martingale en hogares temporales — o súmate al Equipo de Contenidos desde casa.',
     fosterNameLbl: 'Tu Nombre',
@@ -400,12 +375,9 @@ export const DICT = {
     fosterOptField: 'Voluntariado en Terreno (Ferias, Bingo y Traslados)',
     fosterSubmit: 'Enviar Postulación',
     resetDemo: '↺ Reiniciar Demo',
-    studioTagline: 'Algodón Orgánico 100% y Calce para Lebreles',
     teeFront: 'Frente',
     teeBack: 'Espalda',
     teeEditionLbl: 'Edición de Campaña',
-    teeCutLbl: 'Corte',
-    teeSizeLbl: 'Talla',
     teeColorLbl: 'Color de Algodón Orgánico',
     dressToneLbl: 'Pelaje del Galgo',
     dressCoatLbl: 'Abrigo Polar',
@@ -414,7 +386,7 @@ export const DICT = {
 
     eventsBadge: 'Calendario Comunitario de Verano · Dic–Feb',
     eventsTitle: 'Eventos Comunitarios de Verano',
-    eventsDesc: 'Súmate a actividades familiares en Rancagua, Santiago y online para conocer galgos adoptados, sumar Puntos Galgo y apoyar rescates.',
+    eventsDesc: 'Confirma cupo en Rancagua, Santiago u online para conocer galgos adoptados y sumar Puntos.',
     evFilterAll: 'Todos (6)',
     evFilterFlagship: 'Hitos Principales',
     evFilterCommunity: 'Comunidad',
@@ -425,17 +397,16 @@ export const DICT = {
 
     mediaBadge: 'Estudio de Medios y Kit Descargable',
     mediaTitle: 'Reels Interactivos y Kit Gráfico de Campaña',
-    mediaDesc: 'Explora reels interactivos de campaña y descarga gráficas PNG listas para compartir en redes sociales o murales comunitarios.',
+    mediaDesc: 'Explora reels interactivos y descarga gráficas PNG bilingües listas para compartir.',
     footageTitle: 'Reels Interactivos de Rescate',
     btnPlayPause: 'Pausar',
     btnExportFrame: 'Guardar Cuadro PNG',
     assetsTitle: 'Kit Gráfico de Campaña (PNG Instantáneo)',
     pollTitle: 'Encuesta Comunitaria · 1 Feb Día Mundial del Galgo',
-    pollSub: '¿A qué actividad de verano te gustaría sumarte?',
 
     aboutBadge: 'Historia, Transparencia y Ley 21.020',
     aboutTitle: 'Hub Institucional y Protección Legal',
-    aboutDesc: 'Nacida en 2018 tras el rescate de Merlín en Quilicura, Fundación Galgos Chile combina transparencia financiera con defensa legal activa.',
+    aboutDesc: 'Nacida en 2018 tras el rescate de Merlín, uniendo balance abierto con defensa activa bajo Ley 21.020.',
     rucTitle: 'Cómo Denunciar con RUC en Fiscalía (Ley 21.020)',
     rucActionBtn: 'Abrir Portal de Alerta Confidencial →',
     docsTitle: 'Guías Oficiales, Contratos y Balance Abierto',
@@ -444,7 +415,6 @@ export const DICT = {
     docFilterLegal: 'Legal y RUC',
     docFilterTrans: 'Transparencia',
 
-    csrModalBadge: 'Responsabilidad Social Empresarial · Verano 2026',
     csrModalTitle: 'Súmate como Auspiciador Local RSE',
     csrModalDesc: 'Apoya el Bingo de Verano en Rancagua y el Galgo-a-thon del 1 de febrero con transparencia a libro abierto.',
     csrOrgLbl: 'Nombre de Empresa u Organización',
@@ -452,7 +422,6 @@ export const DICT = {
     csrEmailLbl: 'Correo de Contacto',
     csrSubmit: 'Confirmar Compromiso RSE',
 
-    artModalBadge: '#RunFreeArt2026 · Concurso Creativo',
     artModalTitle: 'Envía tu Obra a “Run Free”',
     artModalDesc: 'Comparte tu ilustración, afiche o fotografía original. La obra ganadora se estampará en nuestra polera benéfica Otoño 2026.',
     artArtistLbl: 'Nombre o Usuario Artista',
@@ -463,11 +432,8 @@ export const DICT = {
     artGalleryTitle: 'Galería Comunitaria #RunFreeArt2026 en Vivo',
     artGalleryBtn: '+ Enviar Obra',
     donorWallTitle: 'Muro Comunitario · Mensajes para la Manada',
-    donorWallSub: 'Deja un mensaje de aliento para los galgos rescatados y hogares temporales.',
     wallPostBtn: 'Publicar',
-    liveLedgerTitle: 'Registro en Vivo de Sesión (Alertas RUC, Temporales y Adopciones)',
     faqTitle: 'Preguntas Frecuentes (galgos.cl)',
-    adoptModalBadge: 'Ley 21.020 · Adopción Responsable en 4 Pasos',
     adoptModalTitle: 'Postula para Adoptar un Galgo Rescatado',
     adoptModalDesc: 'Cuéntanos sobre tu hogar para coordinar tu entrevista de vinculación con el equipo.',
     adoptNameLbl: 'Nombre Completo',
@@ -500,7 +466,19 @@ export const DICT = {
     phCsrOrg: "ej., Café O'Higgins / Vet Rancagua",
     phCsrEmail: 'alianzas@empresa.cl',
     phArtHandle: '@tuusuario',
-    phArtTitle: 'ej., Carrera Libre al Amanecer'
+    phArtTitle: 'ej., Carrera Libre al Amanecer',
+    labScaleS: 'S (Compacto)',
+    labScaleM: 'M (Estándar)',
+    labScaleL: 'L (Amplio)',
+    labPosTop: 'Pecho Superior',
+    labPosCenter: 'Centro',
+    labPosLow: 'Inferior',
+    artCatDigital: 'Ilustración Digital',
+    artCatPoster: 'Afiche / Diseño Gráfico',
+    artCatPhoto: 'Fotografía',
+    adoptHomeApt: 'Departamento (Vida en Interior)',
+    adoptHomeHouse: 'Casa con Patio Cerrado',
+    adoptHomeRural: 'Parcela o Campo (Cercado)'
   }
 };
 
@@ -537,6 +515,8 @@ export function applyStaticI18n() {
   });
 
   document.querySelectorAll('[data-set-lang]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.setLang === lang);
+    const active = btn.dataset.setLang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
 }

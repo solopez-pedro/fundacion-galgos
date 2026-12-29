@@ -56,7 +56,9 @@ export function renderCampaignHub() {
   }
 
   document.querySelectorAll('[data-ev-filter]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.evFilter === s.eventFilter);
+    const active = btn.dataset.evFilter === s.eventFilter;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 
   const eventsGrid = document.getElementById('summerEventsGrid');
@@ -68,6 +70,7 @@ export function renderCampaignHub() {
     eventsGrid.innerHTML = list.map(ev => {
       const isRsvped = s.rsvpedEventIds.includes(ev.id);
       const isArt = ev.action === 'art';
+      const isFlagshipException = ev.id === 'e1';
       const btnText = isArt
         ? (lang === 'es' ? 'Enviar Obra (#RunFreeArt) →' : 'Submit Artwork (#RunFreeArt) →')
         : (isRsvped
@@ -77,14 +80,16 @@ export function renderCampaignHub() {
       return `
         <article class="glass-card interactive event-card">
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-              <span class="badge-pill ${ev.badgeTone}">${pick(ev.date)}</span>
+            <div class="flex-between gap-xs mb-xs">
+              ${isFlagshipException
+                ? `<span class="status-chip">${pick(ev.date)}</span>`
+                : `<span class="micro-label text-teal">${pick(ev.date)}</span>`}
             </div>
             <h3 style="font-size:1.12rem; margin-bottom:4px;">${pick(ev.title)}</h3>
-            <div class="micro-label" style="color:var(--teal); margin-bottom:8px;">${pick(ev.location)}</div>
-            <p style="font-size:0.84rem; color:var(--text-secondary);">${pick(ev.desc)}</p>
+            <div class="micro-label text-muted mb-xs">${pick(ev.location)}</div>
+            <p class="text-sm text-secondary">${pick(ev.desc)}</p>
           </div>
-          <button type="button" class="btn ${isRsvped ? 'btn-acid' : (isArt ? 'btn-coral' : 'btn-primary')} btn-sm" style="width:100%; margin-top:14px;" data-event-act="${ev.id}">
+          <button type="button" class="btn ${isRsvped ? 'btn-acid' : (isArt ? 'btn-coral' : 'btn-primary')} btn-sm w-full mt-sm" data-event-act="${ev.id}">
             ${btnText}
           </button>
         </article>
@@ -106,27 +111,32 @@ export function renderCampaignHub() {
       <div class="ally-chip ${c.isNew ? 'is-new' : ''}">
         <div>
           <strong style="font-size:0.9rem; display:block;">${c.org} ${c.isNew ? '<span class="new-dot">NEW</span>' : ''}</strong>
-          <small style="color:var(--text-muted); font-size:0.75rem;">${c.tier}</small>
+          <small class="text-xs text-muted">${c.tier}</small>
         </div>
-        <strong style="color:var(--teal); font-size:0.84rem; white-space:nowrap;">${formatCLP(c.amount)}</strong>
+        <strong class="text-teal text-sm tabular-nums" style="white-space:nowrap;">${formatCLP(c.amount)}</strong>
       </div>
     `).join('');
   }
 
   const squadsEl = document.getElementById('volunteerSquadsGrid');
   if (squadsEl) {
-    squadsEl.innerHTML = CAMPAIGN.volunteerSquads.map(sq => `
-      <article class="glass-card interactive squad-card">
-        <div>
-          <span class="badge-pill ${sq.tone}">${pick(sq.badge)}</span>
-          <h4 style="font-size:1.08rem; margin:10px 0 6px;">${pick(sq.title)}</h4>
-          <p style="font-size:0.84rem; color:var(--text-secondary);">${pick(sq.desc)}</p>
-        </div>
-        <button type="button" class="btn btn-glass btn-sm" style="width:100%; margin-top:14px;" data-squad-track="${sq.trackValue}">
-          ${lang === 'es' ? 'Postular a este Equipo →' : 'Apply to This Squad →'}
-        </button>
-      </article>
-    `).join('');
+    squadsEl.innerHTML = CAMPAIGN.volunteerSquads.map(sq => {
+      const isUrgentFoster = sq.id === 'foster';
+      return `
+        <article class="glass-card interactive squad-card">
+          <div>
+            ${isUrgentFoster
+              ? `<span class="status-chip">${pick(sq.badge)}</span>`
+              : `<span class="micro-label text-teal">${pick(sq.badge)}</span>`}
+            <h4 style="font-size:1.08rem; margin:8px 0 6px;">${pick(sq.title)}</h4>
+            <p class="text-sm text-secondary">${pick(sq.desc)}</p>
+          </div>
+          <button type="button" class="btn btn-glass btn-sm w-full mt-sm" data-squad-track="${sq.trackValue}">
+            ${lang === 'es' ? 'Postular a este Equipo →' : 'Apply to This Squad →'}
+          </button>
+        </article>
+      `;
+    }).join('');
 
     squadsEl.querySelectorAll('[data-squad-track]').forEach(btn => {
       btn.addEventListener('click', () => {
